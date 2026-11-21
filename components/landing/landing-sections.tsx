@@ -61,17 +61,26 @@ function ProductShowcase() {
 export function LandingSections() {
   return (
     <>
-      <section id="about" className="relative overflow-hidden bg-[#F5F1E8] px-5 pb-20 pt-24 sm:px-8 lg:pb-28 lg:pt-32">
-        <div className="mx-auto max-w-7xl">
+      <section id="about" className="relative isolate overflow-hidden bg-[#F5F1E8] px-5 pb-20 pt-24 sm:px-8 lg:pb-28 lg:pt-32">
+        <div className="relative z-10 mx-auto max-w-7xl">
           <SectionLabel number="01">About ShareWallet</SectionLabel>
-          <div className="mt-8 grid gap-9 border-b border-zinc-300 pb-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-            <h2 className="max-w-4xl text-5xl font-black leading-[0.9] tracking-[-0.075em] text-[#111116] sm:text-7xl lg:text-[6.4rem]">A smarter way to save together, <span className="bg-[#5145E5] px-2 text-white">support together.</span></h2>
-            <div className="flex flex-col justify-between gap-8 lg:border-l lg:border-zinc-300 lg:pl-12">
-              <p className="max-w-md text-base leading-8 text-zinc-700 sm:text-lg">ShareWallet helps friends, classmates and communities build group savings, manage monthly contributions, and support each other when it matters.</p>
+          <div className="mt-8 grid gap-10 border-b border-zinc-300 pb-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(360px,0.8fr)] lg:gap-16">
+            <div className="min-w-0">
+              <h2 className="max-w-4xl text-[clamp(3rem,6.5vw,6.4rem)] font-black leading-[0.98] tracking-[-0.075em] text-[#111116]">
+                A smarter way to save together,
+              </h2>
+              <span className="mt-2 inline-block max-w-full bg-[#5145E5] px-3 py-1.5 text-[clamp(3rem,6.5vw,6.4rem)] font-black leading-[0.98] tracking-[-0.075em] text-white">
+                support together.
+              </span>
+            </div>
+            <div className="flex min-w-0 flex-col justify-between gap-10 lg:border-l lg:border-zinc-300 lg:pl-12">
+              <p className="max-w-xl text-base leading-8 text-zinc-700 sm:text-lg">
+                ShareWallet helps friends, classmates and communities build group savings, manage monthly contributions, and support each other when it matters.
+              </p>
               <div className="grid grid-cols-3 gap-3 border-t border-zinc-300 pt-5">
-                <div><p className="text-2xl font-black tracking-[-0.06em] sm:text-3xl">400+</p><p className="mt-1 text-[9px] leading-4 text-zinc-500 sm:text-[11px]">Students onboard</p></div>
-                <div className="border-l border-zinc-300 pl-3"><p className="text-2xl font-black tracking-[-0.06em] sm:text-3xl">50+</p><p className="mt-1 text-[9px] leading-4 text-zinc-500 sm:text-[11px]">Groups created</p></div>
-                <div className="border-l border-zinc-300 pl-3"><p className="text-2xl font-black tracking-[-0.06em] sm:text-3xl">₹0</p><p className="mt-1 text-[9px] leading-4 text-zinc-500 sm:text-[11px]">Interest on peer lending</p></div>
+                <div className="min-w-0"><p className="text-2xl font-black tracking-[-0.06em] sm:text-3xl">400+</p><p className="mt-1 text-[9px] leading-4 text-zinc-500 sm:text-[11px]">Students onboard</p></div>
+                <div className="min-w-0 border-l border-zinc-300 pl-3"><p className="text-2xl font-black tracking-[-0.06em] sm:text-3xl">50+</p><p className="mt-1 text-[9px] leading-4 text-zinc-500 sm:text-[11px]">Groups created</p></div>
+                <div className="min-w-0 border-l border-zinc-300 pl-3"><p className="text-2xl font-black tracking-[-0.06em] sm:text-3xl">₹0</p><p className="mt-1 text-[9px] leading-4 text-zinc-500 sm:text-[11px]">Interest on peer lending</p></div>
               </div>
             </div>
           </div>
@@ -81,13 +90,13 @@ export function LandingSections() {
               <div className="absolute inset-0 bg-gradient-to-tr from-[#2114D8]/55 via-transparent to-transparent" />
               <span className="absolute bottom-4 left-4 bg-[#F5F1E8] px-3 py-2 text-[9px] font-bold uppercase tracking-[0.18em] text-zinc-900">Better, together.</span>
             </div>
-            <div className="flex flex-col justify-center gap-0 lg:pl-8">
+            <div className="flex min-w-0 flex-col justify-center gap-0 lg:pl-8">
               <SectionLabel number="02">What you can do</SectionLabel>
               {features.map((feature)=>{const Icon=feature.icon;return <div key={feature.number} className="group flex gap-5 border-b border-zinc-300 py-6 sm:py-7"><span className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#E5E0FF] text-[#5145E5] transition group-hover:bg-[#5145E5] group-hover:text-white"><Icon size={21}/></span><div><div className="flex items-baseline gap-3"><span className="text-[10px] font-bold text-[#5145E5]">{feature.number}</span><h3 className="text-xl font-black tracking-[-0.04em] text-zinc-950 sm:text-2xl">{feature.title}</h3></div><p className="mt-2 max-w-md text-sm leading-6 text-zinc-600">{feature.description}</p></div><ArrowUpRight className="ml-auto mt-1 shrink-0 text-zinc-400 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#5145E5]" size={18}/></div>;})}
             </div>
           </div>
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-20 h-56 w-56 rounded-full border-[36px] border-[#2114D8] opacity-95" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-20 z-0 h-56 w-56 rounded-full border-[28px] border-[#2114D8] opacity-95 sm:-right-24 sm:h-64 sm:w-64 sm:border-[32px]" />
       </section>
 
       <ProductShowcase />
