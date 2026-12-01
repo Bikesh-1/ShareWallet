@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { clientIp, isRateLimited, tooManyRequests } from "@/lib/rateLimit";
 import { sendPasswordResetEmail } from "@/lib/sendEmail";
 
 export async function POST(req: Request) {
@@ -9,6 +10,8 @@ export async function POST(req: Request) {
   };
 
   try {
+    if (await isRateLimited("forgot-ip", clientIp(req.headers), 10, 60 * 60)) return tooManyRequests();
+
     const body = await req.json();
     const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -17,9 +20,13 @@ export async function POST(req: Request) {
 
     const user = await prisma.user.findUnique({
       where: { email },
-      select: { id: true, email: true, isVerfied: true },
+      select: { id: true, email: true },
     });
-    if (!user || !user.isVerfied) return NextResponse.json(genericResponse);
+    // Unverified accounts are allowed so the owner of the mailbox can reclaim
+    // an address that someone else registered.
+    if (!user || (await isRateLimited("forgot-email", email, 3, 60 * 60))) {
+      return NextResponse.json(genericResponse);
+    }
 
     const rawToken = randomBytes(32).toString("hex");
     const tokenHash = createHash("sha256").update(rawToken).digest("hex");

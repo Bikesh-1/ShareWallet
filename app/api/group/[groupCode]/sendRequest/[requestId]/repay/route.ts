@@ -122,6 +122,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ groupCo
     console.error("CREATE LOAN REPAYMENT:", error);
     const message = error instanceof Error ? error.message : "Unable to process repayment.";
     const status = /already pending/i.test(message) ? 409 : /Insufficient|exceeds|not found|approved|outstanding/i.test(message) ? 400 : 500;
-    return NextResponse.json({ error: message }, { status });
+    return NextResponse.json({ error: status === 500 ? "Unable to process repayment." : message }, { status });
   }
 }

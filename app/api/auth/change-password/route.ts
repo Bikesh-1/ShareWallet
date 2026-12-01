@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { isRateLimited, tooManyRequests } from "@/lib/rateLimit";
 
 export async function POST(req: Request) {
   try {
@@ -11,6 +12,8 @@ export async function POST(req: Request) {
     if (!userId) {
       return NextResponse.json({ error: "Unauthorized. Please sign in again." }, { status: 401 });
     }
+
+    if (await isRateLimited("change-password", userId, 10, 15 * 60)) return tooManyRequests();
 
     const body = await req.json();
     const currentPassword = typeof body?.currentPassword === "string" ? body.currentPassword : "";
@@ -39,7 +42,7 @@ export async function POST(req: Request) {
       prisma.passwordResetToken.deleteMany({ where: { userId } }),
     ]);
 
-    return NextResponse.json({ message: "Password changed successfully." });
+    return NextResponse.json({ message: "Password changed successfully. Please sign in again." });
   } catch (error) {
     console.error("CHANGE PASSWORD ERROR:", error);
     return NextResponse.json({ error: "Unable to change password right now." }, { status: 500 });

@@ -41,9 +41,7 @@ export async function GET(req: Request) {
             {
                 success: false,
                 error:
-                    error instanceof Error
-                        ? error.message
-                        : "Cron payout failed",
+                    "Cron payout failed",
             },
             {
                 status: 500,

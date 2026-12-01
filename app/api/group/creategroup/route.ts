@@ -1,5 +1,6 @@
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { publicUserSelect } from "@/lib/publicUser";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 
@@ -63,7 +64,7 @@ export async function GET(req: Request) {
                 },
                 contribution: true,
                 message: true,
-                createdBy: true,
+                createdBy: { select: publicUserSelect },
             },
         });
         if (groupDetails.length === 0) {

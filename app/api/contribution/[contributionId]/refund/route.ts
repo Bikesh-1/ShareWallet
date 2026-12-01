@@ -79,14 +79,10 @@ export async function POST(
   } catch (error) {
     console.error("REFUND ERROR:", error);
 
-    return NextResponse.json(
-      {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Refund failed",
-      },
-      { status: 500 }
-    );
+    if (error instanceof Error && error.message === "Only paid contributions can be refunded") {
+      return NextResponse.json({ error: error.message }, { status: 400 });
+    }
+
+    return NextResponse.json({ error: "Refund failed" }, { status: 500 });
   }
 }

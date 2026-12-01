@@ -1,6 +1,8 @@
 import { Server, Socket } from "socket.io";
 import { decode } from "next-auth/jwt";
 import prisma from "@/lib/prisma";
+import { publicUserSelect } from "@/lib/publicUser";
+import { SOCKET_TOKEN_SALT } from "@/lib/socketToken";
 
 interface GroupPayload { groupCode: string }
 interface MessagePayload { message: string }
@@ -19,7 +21,7 @@ export function registerSocketHandlers(io: Server) {
         return next(new Error("Unauthorized"));
       }
 
-      const token = await decode({ token: authToken, secret });
+      const token = await decode({ token: authToken, secret, salt: SOCKET_TOKEN_SALT });
       const userId = token?.id ?? token?.sub;
 
       if (!userId || typeof userId !== "string") {
@@ -125,7 +127,7 @@ export function registerSocketHandlers(io: Server) {
       try {
         const saved = await prisma.message.create({
           data: { groupId, userId: socket.data.userId, message },
-          include: { user: { include: { userdetails: true } } },
+          include: { user: { select: publicUserSelect } },
         });
         io.to(groupCode).emit("receive-message", saved);
       } catch (error) {

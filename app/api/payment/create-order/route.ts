@@ -162,9 +162,7 @@ export async function POST(req: Request) {
         return NextResponse.json(
             {
                 error:
-                    error instanceof Error
-                        ? error.message
-                        : "Failed to create payment order",
+                    "Failed to create payment order",
             },
             { status: 500 }
         );

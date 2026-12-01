@@ -103,9 +103,7 @@ export async function POST(
     return NextResponse.json(
       {
         error:
-          error instanceof Error
-            ? error.message
-            : "Payout failed",
+          "Payout failed",
       },
       { status: 500 }
     );

@@ -5,7 +5,7 @@ export async function POST(req: Request) {
   try {
     const { token } = await req.json();
 
-    if (!token) {
+    if (typeof token !== "string" || !token) {
       return NextResponse.json(
         { message: "Token is required." },
         { status: 400 }

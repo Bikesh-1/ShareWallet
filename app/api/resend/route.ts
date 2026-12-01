@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { clientIp, isRateLimited, tooManyRequests } from "@/lib/rateLimit";
 import { v4 as uuid } from "uuid";
 import { sendVerificationEmail } from "@/lib/sendEmail";
 
 export async function POST(req: Request) {
     try {
-        const { email } = await req.json();
+        if (await isRateLimited("resend-ip", clientIp(req.headers), 10, 60 * 60)) return tooManyRequests();
+
+        const body = await req.json().catch(() => null);
+        const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
 
         if (!email) {
             return NextResponse.json(
@@ -14,22 +18,20 @@ export async function POST(req: Request) {
             );
         }
 
+        // Same answer whether or not the account exists or is already verified.
+        const genericResponse = {
+            message: "If this account still needs verification, an email has been sent.",
+        };
+        if (await isRateLimited("resend-email", email, 3, 60 * 60)) {
+            return NextResponse.json(genericResponse);
+        }
+
         const user = await prisma.user.findUnique({
             where: { email },
         });
 
-        if (!user) {
-            return NextResponse.json(
-                { message: "User not found." },
-                { status: 404 }
-            );
-        }
-
-        if (user.isVerfied) {
-            return NextResponse.json(
-                { message: "Email is already verified." },
-                { status: 400 }
-            );
+        if (!user || user.isVerfied) {
+            return NextResponse.json(genericResponse);
         }
 
         // Delete old verification tokens
@@ -61,14 +63,7 @@ export async function POST(req: Request) {
             verifyUrl
         );
 
-        return NextResponse.json(
-            {
-                message: "Verification email sent successfully.",
-            },
-            {
-                status: 200,
-            }
-        );
+        return NextResponse.json(genericResponse);
 
     } catch (error) {
         console.error(error);
