@@ -2,6 +2,7 @@ import { encode } from "next-auth/jwt";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import { authOptions } from "@/lib/auth";
+import { SOCKET_TOKEN_SALT } from "@/lib/socketToken";
 
 export const runtime = "nodejs";
 
@@ -18,6 +19,7 @@ export async function GET() {
     const token = await encode({
       token: { sub: userId, id: userId },
       secret,
+      salt: SOCKET_TOKEN_SALT,
       maxAge: 60 * 60,
     });
 

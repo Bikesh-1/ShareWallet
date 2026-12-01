@@ -1,5 +1,6 @@
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { publicUserSelect } from "@/lib/publicUser";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -161,7 +162,7 @@ export async function POST(req: Request, { params, }: { params: Promise<{ groupC
     } catch (error) {
         console.error("CREATE REQUEST ERROR:", error);
         return NextResponse.json(
-            { error: error instanceof Error ? error.message : "Failed to create money request", },
+            { error: "Failed to create money request", },
             { status: 500 }
         );
     }
@@ -219,11 +220,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ groupCod
             },
 
             include: {
-                user: {
-                    include: {
-                        userdetails: true,
-                    },
-                },
+                user: { select: publicUserSelect },
                 approvals: {
                     where: { userId: user.id },
                     select: { status: true },

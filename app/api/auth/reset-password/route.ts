@@ -2,9 +2,12 @@ import { createHash } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { clientIp, isRateLimited, tooManyRequests } from "@/lib/rateLimit";
 
 export async function POST(req: Request) {
   try {
+    if (await isRateLimited("reset-ip", clientIp(req.headers), 20, 60 * 60)) return tooManyRequests();
+
     const body = await req.json();
     const token = typeof body?.token === "string" ? body.token.trim() : "";
     const password = typeof body?.password === "string" ? body.password : "";
@@ -33,8 +36,10 @@ export async function POST(req: Request) {
 
       await tx.user.update({
         where: { id: resetToken.userId },
-        data: { password: passwordHash },
+        // The reset link proves control of the mailbox.
+        data: { password: passwordHash, isVerfied: true },
       });
+      await tx.verificationToken.deleteMany({ where: { userId: resetToken.userId } });
       await tx.passwordResetToken.deleteMany({ where: { userId: resetToken.userId } });
       return true;
     });

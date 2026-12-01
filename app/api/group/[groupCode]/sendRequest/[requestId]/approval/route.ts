@@ -186,7 +186,7 @@ export async function PATCH(
     console.error("APPROVAL PATCH ERROR:", error);
     return NextResponse.json(
       {
-        error: error instanceof Error ? error.message : "Failed to update approval",
+        error: "Failed to update approval",
       },
       { status: 500 }
     );

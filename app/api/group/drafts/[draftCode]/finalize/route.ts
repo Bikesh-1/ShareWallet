@@ -47,6 +47,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ draftCo
     return NextResponse.json({ group: result, message: "Group created successfully." }, { status: 201 });
   } catch (error) {
     console.error("FINALIZE GROUP DRAFT:", error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to create group." }, { status: 500 });
+    if (error instanceof Error && error.message === "This discussion has already been finalized.") {
+      return NextResponse.json({ error: error.message }, { status: 409 });
+    }
+    return NextResponse.json({ error: "Unable to create group." }, { status: 500 });
   }
 }

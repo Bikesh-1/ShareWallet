@@ -21,7 +21,6 @@ export type SentRequest = {
   actionAt: string | null;
   user: {
     id: string;
-    email: string;
     userdetails: UserDetails;
   };
 };

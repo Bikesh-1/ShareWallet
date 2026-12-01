@@ -30,7 +30,7 @@ export async function GET(req: Request) {
         where: { providerReference: orderId, type: "LOAN_REPAYMENT", senderId: user.id, provider: "CASHFREE" },
       });
       if (!repayment || !repayment.requestId || !repayment.groupId) return NextResponse.json({ error: "Repayment not found" }, { status: 404 });
-      if (repayment.status === "PENDING") {
+      if (repayment.status === "PENDING" || repayment.status === "FAILED") {
         if (!cashfreeConfig.clientId || !cashfreeConfig.clientSecret) return NextResponse.json({ error: "Cashfree credentials are not configured" }, { status: 500 });
         const providerResponse = await fetch(`${cashfreeConfig.baseUrl}/pg/orders/${encodeURIComponent(orderId)}`, {
           method: "GET",
@@ -44,7 +44,7 @@ export async function GET(req: Request) {
         if (order.order_status === "PAID" && amountMatches && currencyMatches) {
           await prisma.$transaction(async (tx) => {
             const claimed = await tx.transaction.updateMany({
-              where: { id: repayment.id, status: "PENDING", senderId: user.id, requestId: repayment.requestId, groupId: repayment.groupId, amount: repayment.amount },
+              where: { id: repayment.id, status: { in: ["PENDING", "FAILED"] }, senderId: user.id, requestId: repayment.requestId, groupId: repayment.groupId, amount: repayment.amount },
               data: { status: "SUCCESS" },
             });
             if (claimed.count !== 1) return;
@@ -90,7 +90,7 @@ export async function GET(req: Request) {
 
     // A webhook can be delayed or missed. Confirm the order directly with Cashfree
     // before changing any local payment state.
-    if (transaction.status === "PENDING") {
+    if (transaction.status === "PENDING" || transaction.status === "FAILED") {
       if (!cashfreeConfig.clientId || !cashfreeConfig.clientSecret) {
         return NextResponse.json({ error: "Cashfree credentials are not configured" }, { status: 500 });
       }
@@ -121,7 +121,7 @@ export async function GET(req: Request) {
       if (paid && amountMatches && currencyMatches) {
         await prisma.$transaction(async (tx) => {
           const claimed = await tx.transaction.updateMany({
-            where: { id: transaction.id, status: "PENDING" },
+            where: { id: transaction.id, status: { in: ["PENDING", "FAILED"] } },
             data: { status: "SUCCESS" },
           });
           if (claimed.count !== 1) return;

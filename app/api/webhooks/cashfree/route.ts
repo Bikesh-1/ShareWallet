@@ -45,7 +45,7 @@ export async function POST(req: Request) {
       if (paymentStatus === "SUCCESS") {
         await prisma.$transaction(async (tx) => {
           const claimed = await tx.transaction.updateMany({
-            where: { id: transaction.id, status: "PENDING", requestId: request.id, groupId: request.groupId, senderId: request.userId, amount: transaction.amount },
+            where: { id: transaction.id, status: { in: ["PENDING", "FAILED"] }, requestId: request.id, groupId: request.groupId, senderId: request.userId, amount: transaction.amount },
             data: { status: "SUCCESS" },
           });
           if (claimed.count !== 1) return;
@@ -106,7 +106,8 @@ export async function POST(req: Request) {
     if (paymentStatus === "SUCCESS") {
       await prisma.$transaction(async (tx) => {
         const claimed = await tx.transaction.updateMany({
-          where: { id: transaction.id, status: "PENDING" },
+          // An earlier failed attempt on this order must not block a later success.
+          where: { id: transaction.id, status: { in: ["PENDING", "FAILED"] } },
           data: { status: "SUCCESS" },
         });
         if (claimed.count !== 1) return;

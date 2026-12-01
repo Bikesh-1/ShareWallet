@@ -1,11 +1,13 @@
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { parseCustomerId } from "@/lib/validation";
+import { isRateLimited, tooManyRequests } from "@/lib/rateLimit";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
     try {
-        const { groupCode, coustumerId } = await req.json();
+        const body = await req.json().catch(() => null);
         const session = await getServerSession(authOptions);
         if (!session) {
             return NextResponse.json(
@@ -27,7 +29,15 @@ export async function POST(req: Request) {
             )
         }
 
-        const friend = await prisma.user.findFirst({
+        if (await isRateLimited("add-member", adminUser.id, 30, 10 * 60)) return tooManyRequests();
+
+        const groupCode = typeof body?.groupCode === "string" ? body.groupCode : "";
+        const coustumerId = parseCustomerId(body?.coustumerId);
+        if (!groupCode || !coustumerId) {
+            return NextResponse.json({ error: "Enter a valid group code and customer ID." }, { status: 400 });
+        }
+
+        const friend = await prisma.user.findUnique({
             where: {
                 coustumerId
             }

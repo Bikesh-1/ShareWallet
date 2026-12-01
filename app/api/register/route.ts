@@ -1,5 +1,6 @@
 
 import prisma from "@/lib/prisma";
+import { clientIp, isRateLimited, tooManyRequests } from "@/lib/rateLimit";
 import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 import { v4 as uuid } from "uuid";
@@ -7,6 +8,8 @@ import { sendVerificationEmail } from "@/lib/sendEmail";
 
 export async function POST(req: Request) {
     try {
+        if (await isRateLimited("register-ip", clientIp(req.headers), 10, 60 * 60)) return tooManyRequests();
+
         const { email: rawEmail, password } = await req.json();
         const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
         if (
