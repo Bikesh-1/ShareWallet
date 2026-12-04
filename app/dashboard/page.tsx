@@ -455,8 +455,8 @@ export default function Dashboard() {
       <LoginNavbar />
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
         <aside className="relative z-20 hidden h-full w-[248px] shrink-0 flex-col justify-between border-r border-stone-200 bg-[#F3F0E9] px-4 py-6 lg:flex">
-          <div className="flex flex-col gap-2">
-
+          <div className="flex flex-col gap-1">
+            <p className="mb-5 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">Workspace</p>
             {menuItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -464,12 +464,12 @@ export default function Dashboard() {
                   key={item.id}
                   onClick={() => setPage(item.id)}
                   data-tour={`nav-${item.id}`}
-                  className={`flex cursor-pointer items-center gap-3 rounded-lg px-4 py-3 text-left text-sm font-medium transition-all ${page === item.id
-                    ? "bg-[#15803D] text-white shadow-md"
-                    : "text-[#A3A3A3] hover:bg-[#FFFFFF] hover:text-[#171717]"
+                  className={`flex cursor-pointer items-center gap-3 rounded-md px-3 py-3 text-left text-[13px] font-medium transition-all ${page === item.id
+                    ? "bg-black text-white"
+                    : "text-stone-600 hover:bg-white/70 hover:text-stone-950"
                     }`}
                 >
-                  <Icon size={18} />
+                  <Icon size={17} />
                   {item.label}
                 </button>
               );
