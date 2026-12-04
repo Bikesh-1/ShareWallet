@@ -68,7 +68,7 @@ export default function Group() {
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-zinc-500"><span className="inline-flex items-center gap-1.5"><Users size={14} /> {group.groupmember?.length || 0} members</span><span className="h-1 w-1 rounded-full bg-zinc-300" /><span className="inline-flex items-center gap-1.5"><Wallet size={14} /> Shared savings</span></div>
             <div className="mt-5 flex gap-3 border-t border-[#E5E7EB] pt-4">
               <button onClick={() => router.push(`/group/${group.groupCode}`)} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md bg-black px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-[#166534]">Open group <ArrowUpRight size={15} /></button>
-              <button onClick={() => { setSelectedGroup(group); setOpenPopup(true); }} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-2.5 text-sm font-semibold text-[#166534] transition hover:bg-[#DCFCE7]"><Plus size={15} /> Add member</button>
+              <button onClick={() => { setSelectedGroup(group); setOpenPopup(true); }} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-3 py-2.5 text-sm font-semibold text-[#171717] transition hover:bg-[#F9FAFB]"><Plus size={15} /> Add member</button>
             </div>
           </article>
         ))}
