@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap");
 @import "tailwindcss";
 
 
@@ -252,4 +252,22 @@ button { letter-spacing: -0.01em; }
 }
 [class*="text-emerald-300"], [class*="text-emerald-400"], [class*="text-green-300"], [class*="text-green-400"] {
   color: #57534E !important;
+}
+
+
+/* Refined editorial typography: expressive display + crisp UI text */
+body, button, input, select, textarea {
+  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif !important;
+  letter-spacing: -0.012em;
+  font-feature-settings: "ss01" on;
+}
+h1, h2, h3, h4,
+[class~="font-serif"] {
+  font-family: "DM Serif Display", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.028em !important;
+  line-height: 1.12;
+}
+p, label, li, span {
+  text-rendering: optimizeLegibility;
 }
