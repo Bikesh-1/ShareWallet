@@ -9,7 +9,7 @@ export default function FriendList() {
   if (isError) return <p className="border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error.message}</p>;
 
   return (
-    <section className="w-full border-y border-stone-200 bg-white py-5">
+    <section className="w-full border-y border-stone-200 bg-white px-4 py-5 sm:px-5">
       <div className="mb-3 flex items-end justify-between">
         <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">Your network</p><h2 className="mt-1 font-serif text-2xl text-stone-950">Friends</h2></div>
         <span className="text-xs text-stone-500"><Users size={13} className="mr-1 inline" />{FriendList.length} connected</span>
