@@ -381,46 +381,43 @@ export default function Dashboard() {
     if (page === "profile") return <div className="space-y-6">
       <PanelHeader title="My Profile" description="Your ShareWallet account identity and personal details." />
       {profileLoading ? (
-        <div className="max-w-3xl animate-pulse rounded-3xl border border-[#E5E7EB] bg-[#FFFFFF] p-6 shadow-sm"><div className="h-16 w-16 rounded-2xl bg-zinc-100" /><div className="mt-5 h-5 w-40 rounded bg-zinc-100" /><div className="mt-8 space-y-4">{[1, 2, 3, 4].map((item) => <div key={item} className="h-12 rounded-xl bg-zinc-100" />)}</div></div>
+        <div className="max-w-3xl animate-pulse rounded-2xl border border-zinc-200 bg-white p-6"><div className="h-14 w-14 rounded-xl bg-zinc-100" /><div className="mt-5 h-5 w-40 rounded bg-zinc-100" /><div className="mt-8 grid gap-3 sm:grid-cols-2">{[1, 2, 3, 4].map((item) => <div key={item} className="h-16 rounded-xl bg-zinc-100" />)}</div></div>
       ) : profileError ? (
         <div className="max-w-3xl rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">{profileErrorObj?.message || "Unable to load profile details."}</div>
       ) : profile ? (
-        <section className="group relative max-w-3xl overflow-hidden rounded-3xl border border-[#E5E7EB] bg-[#FFFFFF] shadow-[0_18px_55px_rgba(0,0,0,0.12)]">
-          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#15803D]/10 blur-3xl" />
-          <div className="relative border-b border-[#E5E7EB] px-6 py-7 sm:px-8 sm:py-8">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex min-w-0 items-center gap-4">
-                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-[#DCFCE7] text-3xl font-bold text-[#166534] ring-1 ring-[#15803D]/30 shadow-inner">
-                  {profile.name?.charAt(0)?.toUpperCase() || "U"}
-                </div>
-                <div className="min-w-0">
-                  <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#166534]">Account profile</p>
-                  <h2 className="truncate text-xl font-semibold tracking-tight text-[#171717] sm:text-2xl">{profile.name || "ShareWallet member"}</h2>
-                  <p className="mt-1 text-sm text-zinc-500">ShareWallet member</p>
-                </div>
+        <section className="max-w-3xl overflow-hidden rounded-2xl border border-zinc-200 bg-white">
+          <div className="flex flex-col gap-5 border-b border-zinc-200 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+            <div className="flex min-w-0 items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-2xl font-semibold text-zinc-900">
+                {profile.name?.charAt(0)?.toUpperCase() || "U"}
               </div>
-              <a href="/profile/edit" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#166534] hover:shadow-md focus:outline-none focus:ring-4 focus:ring-white/20">
-                <UserRound size={16} /> Edit profile
-              </a>
+              <div className="min-w-0">
+                <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500">Account profile</p>
+                <h2 className="truncate text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl">{profile.name || "ShareWallet member"}</h2>
+                <p className="mt-1 text-sm text-zinc-500">ShareWallet member</p>
+              </div>
             </div>
+            <a href="/profile/edit" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-black px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2">
+              <UserRound size={16} /> Edit profile
+            </a>
           </div>
 
-          <div className="relative grid gap-3 p-5 sm:grid-cols-2 sm:p-7">
+          <div className="grid gap-3 p-5 sm:grid-cols-2 sm:p-6">
             {[
-              { label: "Full name", value: profile.name || "—", icon: "person" },
-              { label: "Customer ID", value: profile.user?.coustumerId || "—", icon: "id" },
-              { label: "Mobile number", value: profile.mobileNumber || "—", icon: "phone" },
-              { label: "Date of birth", value: profile.dateOfbirth ? new Date(profile.dateOfbirth).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "Not added", icon: "date" },
+              { label: "Full name", value: profile.name || "—" },
+              { label: "Customer ID", value: profile.user?.coustumerId || "—" },
+              { label: "Mobile number", value: profile.mobileNumber || "—" },
+              { label: "Date of birth", value: profile.dateOfbirth ? new Date(profile.dateOfbirth).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "Not added" },
             ].map((item) => (
-              <div key={item.label} className="min-w-0 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF]/[0.035] px-4 py-4 transition duration-200 hover:border-[#E5E7EB] hover:bg-[#FFFFFF]/[0.06]">
-                <p className="text-[11px] font-medium uppercase tracking-[0.13em] text-zinc-500">{item.label}</p>
-                <p className={`mt-2 break-words text-sm font-semibold text-[#171717] sm:text-[15px] ${item.label === "Customer ID" ? "font-mono tracking-wide" : ""}`}>{item.value}</p>
+              <div key={item.label} className="min-w-0 rounded-xl border border-zinc-200 px-4 py-3.5">
+                <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-zinc-500">{item.label}</p>
+                <p className={`mt-2 break-words text-sm font-semibold text-zinc-900 sm:text-[15px] ${item.label === "Customer ID" ? "font-mono tracking-wide" : ""}`}>{item.value}</p>
               </div>
             ))}
           </div>
-          <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] bg-[#F8FAFC] px-6 py-4 sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 px-5 py-4 sm:px-7">
             <p className="text-xs text-zinc-500">Keep your account information up to date.</p>
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-500"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Account details</span>
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-zinc-500"><span className="h-1.5 w-1.5 rounded-full bg-black" /> Account details</span>
           </div>
         </section>
       ) : <EmptyState title="Profile details unavailable" detail="Complete your profile from the dashboard navigation." />}
