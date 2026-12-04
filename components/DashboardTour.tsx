@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, X, Sparkles } from "lucide-react";
 
 const steps = [
   { title: "Welcome to ShareWallet", description: "A quick tour will show you where to manage your savings groups, friends, contributions and account activity.", section: null, target: null },
@@ -60,13 +60,13 @@ export default function DashboardTour() {
       }
       const bounds = element.getBoundingClientRect();
       setRect({
-        top: Math.max(8, bounds.top - 7),
-        left: Math.max(8, bounds.left - 7),
-        width: Math.min(window.innerWidth - 16, bounds.width + 14),
-        height: Math.min(window.innerHeight - 16, bounds.height + 14),
+        top: Math.max(8, bounds.top - 6),
+        left: Math.max(8, bounds.left - 6),
+        width: Math.min(window.innerWidth - 16, bounds.width + 12),
+        height: Math.min(window.innerHeight - 16, bounds.height + 12),
       });
     };
-    timer = window.setTimeout(() => { frame = window.requestAnimationFrame(measure); }, 120);
+    timer = window.setTimeout(() => { frame = window.requestAnimationFrame(measure); }, 140);
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", measure, true);
     return () => {
@@ -83,23 +83,21 @@ export default function DashboardTour() {
   const viewportWidth = typeof window === "undefined" ? 1024 : window.innerWidth;
   const viewportHeight = typeof window === "undefined" ? 768 : window.innerHeight;
   const isSmallScreen = viewportWidth < 640;
-  const cardWidth = Math.min(isSmallScreen ? 340 : 380, viewportWidth - 32);
-  const cardHeight = isSmallScreen ? 270 : 260;
-  const edge = 16;
+  const cardWidth = Math.min(isSmallScreen ? 360 : 400, viewportWidth - 28);
+  const cardHeight = isSmallScreen ? 280 : 270;
+  const edge = 14;
 
-  // Keep the walkthrough beside the highlighted navigation item on desktop.
-  // On mobile, use a compact bottom sheet so it never covers the highlighted tab.
   let cardLeft = Math.max(edge, (viewportWidth - cardWidth) / 2);
   let cardTop = Math.max(edge, (viewportHeight - cardHeight) / 2);
 
   if (rect && !isSmallScreen) {
-    const sidebarRight = rect.left + rect.width;
-    const hasRoomOnRight = viewportWidth - sidebarRight - edge >= cardWidth;
-    cardLeft = hasRoomOnRight
-      ? sidebarRight + edge
+    const rightOfTarget = rect.left + rect.width + 18;
+    const fitsRight = viewportWidth - rightOfTarget - edge >= cardWidth;
+    cardLeft = fitsRight
+      ? rightOfTarget
       : Math.max(edge, Math.min(rect.left, viewportWidth - cardWidth - edge));
     cardTop = Math.max(edge, Math.min(rect.top, viewportHeight - cardHeight - edge));
-  } else if (rect && isSmallScreen) {
+  } else if (rect) {
     cardTop = Math.max(edge, viewportHeight - cardHeight - edge);
     cardLeft = edge;
   }
@@ -109,44 +107,64 @@ export default function DashboardTour() {
       {rect ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed rounded-2xl border-2 border-[#8b80ff] shadow-[0_0_0_9999px_rgba(8,8,18,0.76),0_0_28px_rgba(109,77,254,0.48)] transition-all duration-200"
+          className="pointer-events-none fixed rounded-2xl border-2 border-white shadow-[0_0_0_9999px_rgba(0,0,0,0.78),0_0_0_5px_rgba(255,255,255,0.10),0_0_30px_rgba(255,255,255,0.18)] transition-all duration-300"
           style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }}
         />
       ) : (
-        <div className="absolute inset-0 bg-[#080812]/80" />
+        <div className="absolute inset-0 bg-black/80 backdrop-blur-[2px]" />
       )}
 
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="sharewallet-tour-title"
-        className="fixed z-[102] rounded-2xl border border-white/10 bg-[#11111b] p-4 text-white shadow-2xl sm:p-5"
+        className="fixed z-[102] overflow-y-auto rounded-[26px] border border-white/15 bg-[#090909] p-5 text-white shadow-[0_24px_90px_rgba(0,0,0,0.55)] sm:p-6"
         style={{
           top: cardTop,
           left: cardLeft,
           width: cardWidth,
           maxHeight: viewportHeight - edge * 2,
-          overflowY: "auto",
         }}
       >
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#aaa2ff] sm:text-xs">ShareWallet walkthrough</span>
-          <button type="button" onClick={finish} aria-label="Close walkthrough" className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-white/10 hover:text-white"><X size={18} /></button>
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/65 sm:text-[11px]">
+            <Sparkles size={14} className="text-white" />
+            ShareWallet guide
+          </div>
+          <button type="button" onClick={finish} aria-label="Close walkthrough" className="rounded-full border border-white/10 p-2 text-white/55 transition hover:border-white/30 hover:bg-white/10 hover:text-white">
+            <X size={16} />
+          </button>
         </div>
-        <div className="mb-3 flex gap-1.5" aria-label={`Step ${step + 1} of ${steps.length}`}>
-          {steps.map((item, index) => <span key={item.title} className={`h-1 flex-1 rounded-full ${index <= step ? "bg-[#8175ff]" : "bg-white/15"}`} />)}
+
+        <div className="mb-5 flex items-center gap-3">
+          <div className="flex flex-1 gap-1.5" aria-label={`Step ${step + 1} of ${steps.length}`}>
+            {steps.map((item, index) => (
+              <span key={item.title} className={`h-[3px] flex-1 rounded-full transition-colors duration-300 ${index <= step ? "bg-white" : "bg-white/15"}`} />
+            ))}
+          </div>
+          <span className="shrink-0 font-mono text-[10px] tracking-wider text-white/45">{String(step + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</span>
         </div>
-        <p className="mb-1.5 text-[11px] text-zinc-500">STEP {step + 1} OF {steps.length}</p>
-        <h2 id="sharewallet-tour-title" className="text-lg font-bold tracking-tight sm:text-xl">{current.title}</h2>
-        <p className="mt-2 text-[13px] leading-5 text-zinc-300 sm:text-sm sm:leading-6">{current.description}</p>
-        <div className="mt-5 flex items-center justify-between gap-2">
-          <button type="button" onClick={finish} className="rounded-lg px-2 py-2 text-xs text-zinc-400 transition hover:text-white sm:text-sm">Skip tour</button>
+
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">Step {step + 1}</p>
+        <h2 id="sharewallet-tour-title" className="text-[22px] font-semibold leading-tight tracking-[-0.04em] sm:text-2xl">{current.title}</h2>
+        <p className="mt-3 max-w-[34rem] text-[13px] leading-6 text-white/65 sm:text-sm">{current.description}</p>
+
+        <div className="mt-7 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+          <button type="button" onClick={finish} className="rounded-xl px-2 py-2 text-xs font-medium text-white/45 transition hover:text-white sm:text-sm">Skip tour</button>
           <div className="flex items-center gap-2">
-            {step > 0 && <button type="button" onClick={() => setStep((value) => Math.max(0, value - 1))} className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-3 py-2 text-xs font-medium text-white transition hover:bg-white/10 sm:text-sm"><ArrowLeft size={14} /> Back</button>}
+            {step > 0 && (
+              <button type="button" onClick={() => setStep((value) => Math.max(0, value - 1))} className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-3.5 py-2.5 text-xs font-semibold text-white transition hover:border-white/40 hover:bg-white/5 sm:text-sm">
+                <ArrowLeft size={14} /> Back
+              </button>
+            )}
             {step < steps.length - 1 ? (
-              <button type="button" onClick={() => setStep((value) => Math.min(steps.length - 1, value + 1))} className="inline-flex items-center gap-1 rounded-lg bg-[#6D4DFE] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#5b3de5] sm:px-4 sm:text-sm">Next <ArrowRight size={14} /></button>
+              <button type="button" onClick={() => setStep((value) => Math.min(steps.length - 1, value + 1))} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-black transition hover:bg-white/85 sm:text-sm">
+                Continue <ArrowRight size={14} />
+              </button>
             ) : (
-              <button type="button" onClick={finish} className="inline-flex items-center gap-1 rounded-lg bg-[#6D4DFE] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#5b3de5] sm:px-4 sm:text-sm">Finish <Check size={14} /></button>
+              <button type="button" onClick={finish} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-black transition hover:bg-white/85 sm:text-sm">
+                Finish tour <Check size={14} />
+              </button>
             )}
           </div>
         </div>
