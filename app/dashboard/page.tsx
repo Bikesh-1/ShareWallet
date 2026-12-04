@@ -290,7 +290,7 @@ export default function Dashboard() {
         <section className="rounded-2xl border border-zinc-800 bg-[#101014] p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-semibold text-white">Your Groups</h2>
-            <button onClick={() => setPage("group")} className="text-sm text-black">View all</button>
+            <button onClick={() => setPage("group")} className="text-sm text-[#FFB08A]">View all</button>
           </div>
           {groupsLoading ? <p className="text-sm text-zinc-500">Loading groups…</p> : groupsError ? <p className="text-sm text-red-400">{groupError.message}</p> : groups.length ? <div className="space-y-3">{groups.slice(0, 4).map((group: any) => <div key={group.id} className="flex items-center justify-between rounded-xl border border-zinc-800 p-3"><div><p className="font-medium text-white">{group.groupName}</p><p className="mt-1 text-xs text-zinc-500">{group.groupmember?.length || 0} members · {money(Number(group.monthlyContribution || 0))}/month</p></div><button onClick={() => router.push(`/group/${group.groupCode}`)} className="rounded-lg bg-[#FF6B35] px-3 py-2 text-xs font-semibold text-white">Open</button></div>)}</div> : <EmptyState title="No groups yet" detail="Create a savings group or join one with your friends." />}</section>
         <section className="rounded-2xl border border-zinc-800 bg-[#101014] p-5"><div className="mb-4 flex items-center justify-between"><h2 className="text-lg font-semibold text-white">Recent Activity</h2><button onClick={() => setPage("activity")} className="text-sm text-[#FFB08A]">View all</button></div>{transactionsLoading ? <p className="text-sm text-zinc-500">Loading activity…</p> : transactionRows(transactions.slice(0, 3))}</section>
@@ -313,7 +313,7 @@ export default function Dashboard() {
         <PanelHeader
           title="Payouts"
           description="Track emergency-fund payouts received from your groups and check their payment status."
-          action={<button onClick={refresh} className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 px-4 py-2.5 text-sm text-black"><RefreshCw size={15} /> Refresh</button>}
+          action={<button onClick={refresh} className="inline-flex items-center gap-2 rounded-xl border border-[#444444] px-4 py-2.5 text-sm text-[#F5F5F5] hover:bg-[#222222]"><RefreshCw size={15} /> Refresh</button>}
         />
         <div className="mb-6 grid gap-4 sm:grid-cols-3">
           <StatCard label="Total received" value={money(payoutTotal)} detail="Successfully completed payouts" icon={CheckCircle2} />
@@ -326,7 +326,7 @@ export default function Dashboard() {
 
     if (page === "friend") return <div>
       <PanelHeader title="Friends" description="Connect with people on ShareWallet using their unique customer ID." />
-      <form onSubmit={(e) => { e.preventDefault(); if (!friendCode.trim()) return; addFriendMutation.mutate({ coustumerId: friendCode.trim() }); }} className="mb-6 flex flex-col gap-3 rounded-2xl border border-zinc-800 bg-[#101014] p-4 sm:flex-row"><input value={friendCode} onChange={(e) => setFriendCode(e.target.value)} placeholder="Enter friend customer ID" className="min-w-0 flex-1 rounded-xl border border-zinc-700 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#6d63ef]" /><button disabled={addFriendMutation.isPending || !friendCode.trim()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF6B35] px-5 py-3 text-sm font-semibold text-white disabled:opacity-50"><UserPlus size={16} />{addFriendMutation.isPending ? "Sending…" : "Add friend"}</button></form>
+      <form onSubmit={(e) => { e.preventDefault(); if (!friendCode.trim()) return; addFriendMutation.mutate({ coustumerId: friendCode.trim() }); }} className="mb-6 flex flex-col gap-3 rounded-2xl border border-zinc-800 bg-[#101014] p-4 sm:flex-row"><input value={friendCode} onChange={(e) => setFriendCode(e.target.value)} placeholder="Enter friend customer ID" className="min-w-0 flex-1 rounded-xl border border-zinc-700 bg-black px-4 py-3 text-sm text-white outline-none focus:border-[#FF6B35]" /><button disabled={addFriendMutation.isPending || !friendCode.trim()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF6B35] px-5 py-3 text-sm font-semibold text-white disabled:opacity-50"><UserPlus size={16} />{addFriendMutation.isPending ? "Sending…" : "Add friend"}</button></form>
       <div className="mb-4 flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#101014] px-3"><Search size={17} className="text-zinc-500" /><input value={friendSearch} onChange={(e) => setFriendSearch(e.target.value)} placeholder="Search friends…" className="w-full bg-transparent py-3 text-sm text-white outline-none placeholder:text-zinc-600" /></div>
       {friendsLoading ? <p className="text-zinc-400">Loading friends…</p> : friendsError ? <p className="text-red-400">{friendError.message}</p> : filteredFriends.length ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredFriends.map((friend: any) =>
         <div key={friend.receiver?.coustumerId} className="flex items-center gap-3 rounded-2xl border border-zinc-800 bg-[#101014] p-4">
@@ -347,14 +347,14 @@ export default function Dashboard() {
     </div>;
 
     if (page === "contribution") return <div>
-      <PanelHeader title="Contributions" description="Review your contribution payments and their latest payment status." action={<button onClick={refresh} className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 px-4 py-2.5 text-sm text-black"><RefreshCw size={15} /> Refresh</button>} />
+      <PanelHeader title="Contributions" description="Review your contribution payments and their latest payment status." action={<button onClick={refresh} className="inline-flex items-center gap-2 rounded-xl border border-[#444444] px-4 py-2.5 text-sm text-[#F5F5F5] hover:bg-[#222222]"><RefreshCw size={15} /> Refresh</button>} />
       <div className="mb-5 grid gap-4 sm:grid-cols-3"><StatCard label="Successful contributions" value={money(totalContributed)} detail="Based on successful transactions" icon={CheckCircle2} /><StatCard label="Pending transactions" value={String(pendingTransactions.length)} detail={money(pendingTransactions.reduce((s, t) => s + Number(t.amount || 0), 0)) + " pending amount"} icon={Clock3} /><StatCard label="Total payouts" value={money(totalPayouts)} detail="Successful payouts" icon={CreditCard} /></div>
       <div className="mb-4 flex flex-wrap gap-2">{["ALL", "CONTRIBUTION", "PENDING", "SUCCESS", "FAILED"].map((filter) => <button key={filter} onClick={() => setTransactionFilter(filter)} className={`rounded-lg px-3 py-2 text-xs ${transactionFilter === filter ? "bg-[#FF6B35] text-white" : "border border-zinc-700 text-zinc-400"}`}>{filter === "ALL" ? "All" : filter}</button>)}</div>
       {transactionsLoading ? <p className="text-zinc-400">Loading payments…</p> : transactionsError ? <p className="text-red-400">{transactionsError}</p> : transactionRows(filteredTransactions)}
     </div>;
 
     if (page === "activity") return <div>
-      <PanelHeader title="Activity" description="A chronological timeline of your recent payments and group transactions." action={<button onClick={refresh} className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 px-4 py-2.5 text-sm text-black"><RefreshCw size={15} /> Refresh</button>} />
+      <PanelHeader title="Activity" description="A chronological timeline of your recent payments and group transactions." action={<button onClick={refresh} className="inline-flex items-center gap-2 rounded-xl border border-[#444444] px-4 py-2.5 text-sm text-[#F5F5F5] hover:bg-[#222222]"><RefreshCw size={15} /> Refresh</button>} />
       {transactionsLoading ? <p className="text-zinc-400">Loading activity…</p> : transactionsError ? <p className="text-red-400">{transactionsError}</p> : transactionRows(transactions)}
     </div>;
 
@@ -362,7 +362,7 @@ export default function Dashboard() {
       <PanelHeader title="Notifications" description="Payment updates and important activity from your ShareWallet account." action={
         <div className="flex flex-wrap gap-2">
           {notifications.some((item) => !item.read) && <button onClick={() => markNotificationRead()} className="rounded-xl bg-[#FF6B35] px-3 py-2.5 text-sm font-semibold text-white">Mark all as read</button>}
-          <button onClick={refresh} className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 px-4 py-2.5 text-sm text-black"><RefreshCw size={15} /> Refresh</button>
+          <button onClick={refresh} className="inline-flex items-center gap-2 rounded-xl border border-[#444444] px-4 py-2.5 text-sm text-[#F5F5F5] hover:bg-[#222222]"><RefreshCw size={15} /> Refresh</button>
         </div>} />
       {notificationsLoading ? <p className="text-sm text-zinc-500">Loading notifications…</p> : notificationsError ? <p className="text-sm text-red-500">{notificationsError}</p> : notifications.length ? <div className="space-y-3">
         {notifications.map((item) => <article key={item.id} className={`flex gap-3 rounded-2xl border p-4 ${item.read ? "border-[#333333] bg-[#222222]" : "border-[#FF6B35]/30 bg-[#FF6B35]/5"}`}>
