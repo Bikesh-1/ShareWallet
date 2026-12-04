@@ -17,11 +17,11 @@ export default function Home() {
         <section className="min-w-0">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-stone-200 pb-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">Your shared plans</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6D4DFE]">Your shared plans</p>
               <h2 className="mt-1 font-serif text-3xl tracking-tight text-stone-950 sm:text-4xl">Groups & goals</h2>
               <p className="mt-2 text-sm text-stone-500">A little progress, made together.</p>
             </div>
-            <span className="text-xs text-stone-500">Your workspace <ArrowUpRight size={13} className="ml-1 inline" /></span>
+            <span className="text-xs text-[#6D4DFE]">Your workspace <ArrowUpRight size={13} className="ml-1 inline" /></span>
           </div>
           <Group />
         </section>
