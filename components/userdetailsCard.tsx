@@ -9,7 +9,7 @@ export default function Userdetails() {
   if (isError) return <p className="border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error.message}</p>;
 
   return (
-    <section className="w-full border-y border-stone-200 bg-white py-5 text-stone-900">
+    <section className="w-full border-y border-stone-200 bg-white px-4 py-5 text-stone-900 sm:px-5">
       <div className="flex items-center justify-between">
         <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">Account overview</p><h2 className="mt-1 font-serif text-2xl">Your profile</h2></div>
         <UserRound size={18} className="text-stone-500" />
