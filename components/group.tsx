@@ -41,7 +41,7 @@ export default function Group() {
 
   if (!groups.length) return (
     <div className="rounded-3xl border border-dashed border-[#E5E7EB] bg-[#FFFFFF] px-6 py-14 text-center">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#DCFCE7] text-[#166534]"><Users size={24} /></div>
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-stone-100 text-stone-800"><Users size={24} /></div>
       <h3 className="mt-4 text-lg font-semibold text-[#171717]">Your first group starts here</h3>
       <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-zinc-500">Create a group for a trip, shared goal or monthly savings plan. Invite friends and build it together.</p>
       <button onClick={() => router.push("/creategroup")} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#15803D] px-5 py-3 text-sm font-semibold text-[#171717] transition hover:bg-[#166534]"><Plus size={16} /> Create your first group</button>
@@ -52,22 +52,22 @@ export default function Group() {
     <>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 2xl:grid-cols-2">
         {groups.map((group: any) => (
-          <article key={group.id} className="group flex w-full min-w-0 flex-col rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-6 shadow-lg shadow-black/20 transition duration-200">
+          <article key={group.id} className="group flex w-full min-w-0 flex-col border-y border-stone-200 bg-white p-5 sm:p-6 transition duration-200">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCFCE7] text-[#166534]"><Users size={19} /></span>
-                <div className="min-w-0"><h3 className="truncate text-base font-bold text-[#171717]">{group.groupName}</h3><p className="mt-1 truncate text-[11px] text-zinc-500">ID · {group.groupCode}</p></div>
+                <div className="min-w-0"><h3 className="truncate font-serif text-xl font-medium text-stone-950">{group.groupName}</h3><p className="mt-1 truncate text-[11px] text-zinc-500">ID · {group.groupCode}</p></div>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Active</span>
             </div>
             <p className="mt-4 min-h-10 text-sm leading-5 text-zinc-500">{group.description || "A shared space to save, plan and achieve your goals."}</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[#FFFFFF] p-4"><p className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">Monthly target</p><p className="mt-1 text-lg font-bold text-[#171717]">₹{Number(group.monthlyContribution || 0).toLocaleString("en-IN")}</p></div>
+              <div className="border-y border-stone-200 bg-stone-50 p-4"><p className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">Monthly target</p><p className="mt-1 text-lg font-bold text-[#171717]">₹{Number(group.monthlyContribution || 0).toLocaleString("en-IN")}</p></div>
               <div className="rounded-xl bg-[#FFFFFF] p-4"><p className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">Group target</p><p className="mt-1 text-lg font-bold text-[#171717]">₹{Number(group.totalAmount || 0).toLocaleString("en-IN")}</p></div>
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-zinc-500"><span className="inline-flex items-center gap-1.5"><Users size={14} /> {group.groupmember?.length || 0} members</span><span className="h-1 w-1 rounded-full bg-zinc-300" /><span className="inline-flex items-center gap-1.5"><Wallet size={14} /> Shared savings</span></div>
             <div className="mt-5 flex gap-3 border-t border-[#E5E7EB] pt-4">
-              <button onClick={() => router.push(`/group/${group.groupCode}`)} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#15803D] px-3 py-2.5 text-sm font-semibold text-[#171717] transition hover:bg-[#166534]">Open group <ArrowUpRight size={15} /></button>
+              <button onClick={() => router.push(`/group/${group.groupCode}`)} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-md bg-black px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-[#166534]">Open group <ArrowUpRight size={15} /></button>
               <button onClick={() => { setSelectedGroup(group); setOpenPopup(true); }} className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-2.5 text-sm font-semibold text-[#166534] transition hover:bg-[#DCFCE7]"><Plus size={15} /> Add member</button>
             </div>
           </article>
@@ -76,7 +76,7 @@ export default function Group() {
 
       {openPopup && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] shadow-2xl">
+          <div className="w-full max-w-lg overflow-hidden rounded-xl border border-stone-200 bg-white">
             <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-4 sm:px-6">
               <div><h2 className="text-lg font-bold text-[#171717]">Add group members</h2><p className="mt-1 text-xs text-zinc-500">Invite a friend to {selectedGroup?.groupName}</p></div>
               <button type="button" onClick={() => setOpenPopup(false)} className="rounded-lg px-3 py-2 text-sm text-zinc-500 hover:bg-[#FFFFFF]">Close</button>
@@ -88,7 +88,7 @@ export default function Group() {
                 const friendName = friend.receiver.userdetails?.name ?? "Profile not completed";
                 return (
                   <div key={friendCode} className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] p-3 transition hover:border-[#15803D]">
-                    <div className="flex min-w-0 items-center gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DCFCE7] font-semibold text-[#166534]">{friendName.charAt(0).toUpperCase()}</span><div className="min-w-0"><p className="truncate text-sm font-semibold text-[#171717]">{friendName}</p><p className="mt-0.5 truncate text-xs text-zinc-500">{friendCode}</p></div></div>
+                    <div className="flex min-w-0 items-center gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 font-semibold text-stone-800">{friendName.charAt(0).toUpperCase()}</span><div className="min-w-0"><p className="truncate text-sm font-semibold text-[#171717]">{friendName}</p><p className="mt-0.5 truncate text-xs text-zinc-500">{friendCode}</p></div></div>
                     <button disabled={isAdded || addingFriendId === friendCode} onClick={() => handleAddMember(friendCode)} className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition ${isAdded ? "bg-emerald-50 text-emerald-700" : "bg-[#15803D] text-white hover:bg-[#166534] disabled:opacity-60"}`}>{isAdded ? <span className="inline-flex items-center gap-1"><Check size={13} /> Added</span> : addingFriendId === friendCode ? "Adding..." : "Add"}</button>
                   </div>
                 );
