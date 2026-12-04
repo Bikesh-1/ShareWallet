@@ -11,7 +11,7 @@ export default function FriendList() {
   return (
     <section className="w-full border-y border-stone-200 bg-white px-4 py-5 sm:px-5">
       <div className="mb-3 flex items-end justify-between">
-        <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6D4DFE]">Your network</p><h2 className="mt-1 font-serif text-2xl text-stone-950">Friends</h2></div>
+        <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171717]">Your network</p><h2 className="mt-1 font-serif text-2xl text-stone-950">Friends</h2></div>
         <span className="text-xs text-stone-500"><Users size={13} className="mr-1 inline" />{FriendList.length} connected</span>
       </div>
       {FriendList.length ? <div className="divide-y divide-stone-100">{FriendList.slice(0, 5).map((friend: any) => {
