@@ -44,7 +44,7 @@ export default function Group() {
       <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-stone-100 text-stone-800"><Users size={24} /></div>
       <h3 className="mt-4 text-lg font-semibold text-[#171717]">Your first group starts here</h3>
       <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-zinc-500">Create a group for a trip, shared goal or monthly savings plan. Invite friends and build it together.</p>
-      <button onClick={() => router.push("/creategroup")} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#15803D] px-5 py-3 text-sm font-semibold text-[#171717] transition hover:bg-[#166534]"><Plus size={16} /> Create your first group</button>
+      <button onClick={() => router.push("/creategroup")} className="mt-5 inline-flex items-center gap-2 rounded-md bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#166534]"><Plus size={16} /> Create your first group</button>
     </div>
   );
 
@@ -63,7 +63,7 @@ export default function Group() {
             <p className="mt-4 min-h-10 text-sm leading-5 text-zinc-500">{group.description || "A shared space to save, plan and achieve your goals."}</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="border-y border-stone-200 bg-stone-50 p-4"><p className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">Monthly target</p><p className="mt-1 text-lg font-bold text-[#171717]">₹{Number(group.monthlyContribution || 0).toLocaleString("en-IN")}</p></div>
-              <div className="rounded-xl bg-[#FFFFFF] p-4"><p className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">Group target</p><p className="mt-1 text-lg font-bold text-[#171717]">₹{Number(group.totalAmount || 0).toLocaleString("en-IN")}</p></div>
+              <div className="border-y border-stone-200 bg-stone-50 p-4"><p className="text-[10px] font-medium uppercase tracking-wide text-zinc-500">Group target</p><p className="mt-1 text-lg font-bold text-[#171717]">₹{Number(group.totalAmount || 0).toLocaleString("en-IN")}</p></div>
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-zinc-500"><span className="inline-flex items-center gap-1.5"><Users size={14} /> {group.groupmember?.length || 0} members</span><span className="h-1 w-1 rounded-full bg-zinc-300" /><span className="inline-flex items-center gap-1.5"><Wallet size={14} /> Shared savings</span></div>
             <div className="mt-5 flex gap-3 border-t border-[#E5E7EB] pt-4">
@@ -87,7 +87,7 @@ export default function Group() {
                 const isAdded = selectedGroup?.groupmember?.some((member: any) => member.user.coustumerId === friendCode);
                 const friendName = friend.receiver.userdetails?.name ?? "Profile not completed";
                 return (
-                  <div key={friendCode} className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] p-3 transition hover:border-[#15803D]">
+                  <div key={friendCode} className="flex items-center justify-between gap-3 rounded-lg border border-stone-200 p-3 transition hover:border-stone-500">
                     <div className="flex min-w-0 items-center gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-100 font-semibold text-stone-800">{friendName.charAt(0).toUpperCase()}</span><div className="min-w-0"><p className="truncate text-sm font-semibold text-[#171717]">{friendName}</p><p className="mt-0.5 truncate text-xs text-zinc-500">{friendCode}</p></div></div>
                     <button disabled={isAdded || addingFriendId === friendCode} onClick={() => handleAddMember(friendCode)} className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition ${isAdded ? "bg-emerald-50 text-emerald-700" : "bg-[#15803D] text-white hover:bg-[#166534] disabled:opacity-60"}`}>{isAdded ? <span className="inline-flex items-center gap-1"><Check size={13} /> Added</span> : addingFriendId === friendCode ? "Adding..." : "Add"}</button>
                   </div>
