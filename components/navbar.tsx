@@ -49,7 +49,7 @@ export default function Navbar() {
                 <div className="hidden items-center gap-2 sm:gap-3 md:flex">
                     <button
                         onClick={() => router.push("/signin")}
-                        className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#17171C] transition-colors duration-200 hover:bg-black/[0.045] hover:text-[#4F47EA]"
+                        className="rounded-xl px-4 py-2.5 text-sm font-semibold text-[#17171C] transition-colors duration-200 hover:bg-black/[0.045] hover:text-black"
                     >
                         Login
                     </button>
