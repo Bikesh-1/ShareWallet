@@ -8,6 +8,16 @@
 
 /* ShareWallet interaction polish */
 :root {
+  --sw-background: #111111;
+  --sw-sidebar: #191919;
+  --sw-surface: #222222;
+  --sw-surface-elevated: #2B2B2B;
+  --sw-primary: #FF6B35;
+  --sw-primary-hover: #E95725;
+  --sw-primary-soft: #FFB08A;
+  --sw-text-primary: #F5F5F5;
+  --sw-text-secondary: #A3A3A3;
+  --sw-border: #333333;
   --sw-motion-fast: 160ms;
   --sw-motion-base: 220ms;
   --sw-motion-slow: 320ms;
