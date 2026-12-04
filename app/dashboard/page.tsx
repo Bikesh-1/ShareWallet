@@ -90,13 +90,13 @@ function PanelHeader({
   action?: React.ReactNode 
 }) {
   return (
-    <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-8 flex flex-col gap-4 border-b border-stone-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#166534]">
+        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-stone-500">
           ShareWallet
           </p>
-        <h1 className="text-3xl font-bold tracking-tight text-[#171717]">{title}</h1>
-        <p className="mt-2 text-sm text-zinc-500">{description}</p>
+        <h1 className="font-serif text-4xl font-medium tracking-tight text-stone-950 sm:text-5xl">{title}</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-500">{description}</p>
       </div>
       {action}
     </div>
@@ -115,14 +115,14 @@ function StatCard({
   icon: any 
 }) {
   return (
-    <div className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5">
+    <div className="border-y border-stone-200 bg-white px-5 py-5">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-zinc-500">{label}</p>
-        <span className="rounded-xl bg-[#DCFCE7] p-2 text-[#166534]">
+        <p className="text-xs font-medium uppercase tracking-[0.12em] text-stone-500">{label}</p>
+        <span className="rounded-lg bg-stone-100 p-2 text-stone-800">
         <Icon size={19} />
         </span>
       </div>
-      <p className="mt-4 text-2xl font-bold text-[#171717]">{value}</p>
+      <p className="mt-4 font-serif text-3xl font-medium text-stone-950">{value}</p>
       <p className="mt-1 text-xs text-zinc-500">{detail}</p>
     </div>
   );
@@ -135,8 +135,8 @@ function EmptyState({
   title: string; 
   detail: string 
 }) {
-  return <div className="rounded-2xl border border-dashed border-[#E5E7EB] px-6 py-14 text-center">
-    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-800 text-zinc-500">
+  return <div className="border-y border-dashed border-stone-300 px-6 py-14 text-center">
+    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 text-stone-700">
       <Wallet size={21} />
       </div>
     <h3 className="font-semibold text-[#171717]">
@@ -258,11 +258,11 @@ export default function Dashboard() {
   };
 
   const transactionRows = (items: Transaction[]) => items.length ? (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF]">
+    <div className="overflow-hidden rounded-xl border border-stone-200 bg-white">
       {items.map((item) => (
         <div key={item.id} className="flex flex-col gap-3 border-b border-[#E5E7EB] p-4 last:border-0 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <span className="rounded-xl bg-[#DCFCE7] p-3 text-[#166534]">{item.type === "CONTRIBUTION" ? <ArrowUpRight size={18} /> : item.type === "PAYOUT" ? <ArrowDownLeft size={18} /> : <RefreshCw size={18} />}</span>
+            <span className="rounded-lg bg-stone-100 p-3 text-stone-800">{item.type === "CONTRIBUTION" ? <ArrowUpRight size={18} /> : item.type === "PAYOUT" ? <ArrowDownLeft size={18} /> : <RefreshCw size={18} />}</span>
             <div><p className="font-medium text-[#171717]">{item.type === "PAYOUT" && item.request ? "Money request received" : item.type === "LOAN_REPAYMENT" ? "Loan repayment sent" : item.type.charAt(0) + item.type.slice(1).toLowerCase()}</p><p className="mt-1 text-xs text-zinc-500">{item.group?.groupName || item.request?.reason || "ShareWallet transaction"} · {new Date(item.createdAt).toLocaleString()}</p></div>
           </div>
           <div className="flex items-center justify-between gap-4 sm:justify-end"><span className="font-semibold text-[#171717]">{money(Number(item.amount || 0))}</span>{transactionStatus(item.status)}</div>
@@ -287,7 +287,7 @@ export default function Dashboard() {
         <StatCard label="Pending Payments" value={String(pendingTransactions.length)} detail={money(pendingTransactions.reduce((s, t) => s + Number(t.amount || 0), 0)) + " awaiting status"} icon={Clock3} />
       </div>
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-        <section className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5">
+        <section className="rounded-xl border border-stone-200 bg-white p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-semibold text-[#171717]">Your Groups</h2>
             <button onClick={() => setPage("group")} className="text-sm text-[#166534]">View all</button>
@@ -298,8 +298,8 @@ export default function Dashboard() {
     </div>;
 
     if (page === "group") return <div>
-      <PanelHeader title="Your Groups" description="Manage your savings groups, review contributions and open group workspaces." action={<button onClick={() => router.push("/creategroup")} className="inline-flex items-center gap-2 rounded-xl bg-[#15803D] px-4 py-2.5 text-sm font-semibold text-white"><Plus size={16} /> Create Group</button>} />
-      <div className="mb-5 flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-3"><Search size={17} className="text-zinc-500" /><input value={groupSearch} onChange={(e) => setGroupSearch(e.target.value)} placeholder="Search by group name or code…" className="w-full bg-transparent py-3 text-sm text-[#171717] outline-none placeholder:text-zinc-600" /></div>
+      <PanelHeader title="Your Groups" description="Manage your savings groups, review contributions and open group workspaces." action={<button onClick={() => router.push("/creategroup")} className="inline-flex items-center gap-2 rounded-md bg-black px-4 py-2.5 text-sm font-semibold text-white"><Plus size={16} /> Create Group</button>} />
+      <div className="mb-5 flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-3"><Search size={17} className="text-zinc-500" /><input value={groupSearch} onChange={(e) => setGroupSearch(e.target.value)} placeholder="Search by group name or code…" className="w-full bg-transparent py-3 text-sm text-[#171717] outline-none placeholder:text-zinc-600" /></div>
       {groupsLoading ? <p className="text-zinc-500">Loading groups…</p> : groupsError ? <p className="text-red-400">{groupError.message}</p> : filteredGroups.length ? <div className="grid gap-4 lg:grid-cols-2">{filteredGroups.map((group: any) => <article key={group.id} className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5"><div className="flex items-start justify-between gap-3"><div><h2 className="text-lg font-semibold text-[#171717]">{group.groupName}</h2><p className="mt-1 text-xs text-zinc-500">Code: {group.groupCode}</p></div><span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">Joined</span></div><p className="mt-4 min-h-10 text-sm text-zinc-500">{group.description || "No group description added."}</p><div className="my-4 grid grid-cols-2 gap-3"><div className="rounded-xl bg-[#F8FAFC] p-3"><p className="text-xs text-zinc-500">Monthly contribution</p><p className="mt-1 font-semibold text-[#171717]">{money(Number(group.monthlyContribution || 0))}</p></div><div className="rounded-xl bg-[#F8FAFC] p-3"><p className="text-xs text-zinc-500">Total contributions</p><p className="mt-1 font-semibold text-[#171717]">{money(Number(group.totalAmount || 0))}</p></div><div className="rounded-xl bg-[#F8FAFC] p-3"><p className="text-xs text-zinc-500">Members</p><p className="mt-1 font-semibold text-[#171717]">{group.groupmember?.length || 0}</p></div><div className="rounded-xl bg-[#F8FAFC] p-3"><p className="text-xs text-zinc-500">Monthly due date</p><p className="mt-1 font-semibold text-[#171717]">{group.dueDate ? new Date(group.dueDate).toLocaleDateString() : "Not set"}</p></div></div><button onClick={() => router.push(`/group/${group.groupCode}`)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#15803D] py-2.5 text-sm font-semibold text-[#171717]">Open group workspace <ExternalLink size={15} /></button></article>)}</div> : <EmptyState title="No matching groups" detail="Try another search or create a new savings group." />}
     </div>;
 
@@ -326,7 +326,7 @@ export default function Dashboard() {
 
     if (page === "friend") return <div>
       <PanelHeader title="Friends" description="Connect with people on ShareWallet using their unique customer ID." />
-      <form onSubmit={(e) => { e.preventDefault(); if (!friendCode.trim()) return; addFriendMutation.mutate({ coustumerId: friendCode.trim() }); }} className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 sm:flex-row"><input value={friendCode} onChange={(e) => setFriendCode(e.target.value)} placeholder="Enter friend customer ID" className="min-w-0 flex-1 rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#171717] outline-none focus:border-[#15803D]" /><button disabled={addFriendMutation.isPending || !friendCode.trim()} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#15803D] px-5 py-3 text-sm font-semibold text-white disabled:opacity-50"><UserPlus size={16} />{addFriendMutation.isPending ? "Sending…" : "Add friend"}</button></form>
+      <form onSubmit={(e) => { e.preventDefault(); if (!friendCode.trim()) return; addFriendMutation.mutate({ coustumerId: friendCode.trim() }); }} className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 sm:flex-row"><input value={friendCode} onChange={(e) => setFriendCode(e.target.value)} placeholder="Enter friend customer ID" className="min-w-0 flex-1 rounded-xl border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#171717] outline-none focus:border-[#15803D]" /><button disabled={addFriendMutation.isPending || !friendCode.trim()} className="inline-flex items-center justify-center gap-2 rounded-md bg-black px-5 py-3 text-sm font-semibold text-white disabled:opacity-50"><UserPlus size={16} />{addFriendMutation.isPending ? "Sending…" : "Add friend"}</button></form>
       <div className="mb-4 flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-3"><Search size={17} className="text-zinc-500" /><input value={friendSearch} onChange={(e) => setFriendSearch(e.target.value)} placeholder="Search friends…" className="w-full bg-transparent py-3 text-sm text-[#171717] outline-none placeholder:text-zinc-600" /></div>
       {friendsLoading ? <p className="text-zinc-500">Loading friends…</p> : friendsError ? <p className="text-red-400">{friendError.message}</p> : filteredFriends.length ? <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredFriends.map((friend: any) =>
         <div key={friend.receiver?.coustumerId} className="flex items-center gap-3 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-4">
@@ -361,7 +361,7 @@ export default function Dashboard() {
     if (page === "notification") return <div>
       <PanelHeader title="Notifications" description="Payment updates and important activity from your ShareWallet account." action={
         <div className="flex flex-wrap gap-2">
-          {notifications.some((item) => !item.read) && <button onClick={() => markNotificationRead()} className="rounded-xl bg-[#15803D] px-3 py-2.5 text-sm font-semibold text-[#171717]">Mark all as read</button>}
+          {notifications.some((item) => !item.read) && <button onClick={() => markNotificationRead()} className="rounded-md bg-black px-3 py-2.5 text-sm font-semibold text-white">Mark all as read</button>}
           <button onClick={refresh} className="inline-flex items-center gap-2 rounded-xl border border-[#E5E7EB] px-4 py-2.5 text-sm text-[#171717] hover:bg-[#FFFFFF]"><RefreshCw size={15} /> Refresh</button>
         </div>} />
       {notificationsLoading ? <p className="text-sm text-zinc-500">Loading notifications…</p> : notificationsError ? <p className="text-sm text-red-500">{notificationsError}</p> : notifications.length ? <div className="space-y-3">
@@ -451,10 +451,10 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="flex h-screen min-h-screen flex-col overflow-hidden bg-[#F8FAFC]">
+    <div className="flex h-screen min-h-screen flex-col overflow-hidden bg-[#FAF9F6]">
       <LoginNavbar />
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        <aside className="relative z-20 hidden h-full w-64 shrink-0 flex-col justify-between bg-[#FFFFFF] border-r border-[#E5E7EB] p-2 lg:flex">
+        <aside className="relative z-20 hidden h-full w-[248px] shrink-0 flex-col justify-between border-r border-stone-200 bg-[#F3F0E9] px-4 py-6 lg:flex">
           <div className="flex flex-col gap-2">
 
             {menuItems.map((item) => {
@@ -478,12 +478,12 @@ export default function Dashboard() {
           <Sidebarmsg />
         </aside>
 
-        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-8">
-          <div className="mb-5 flex justify-end">
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-[#FAF9F6] p-4 pb-24 sm:p-6 sm:pb-24 lg:p-10 lg:pb-10">
+          <div className="mb-6 flex justify-end">
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event("sharewallet:start-tour"))}
-              className="group inline-flex items-center gap-2 rounded-full border border-[#15803D] bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#166534] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#15803D]/30 focus:ring-offset-2 focus:ring-offset-[#F8FAFC]"
+              className="group inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-800 transition hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2"
             >
               <Compass size={16} /> Take Tour
             </button>
@@ -491,7 +491,7 @@ export default function Dashboard() {
           {renderContent()}
         </main>
 
-        <nav aria-label="Mobile dashboard navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#E5E7EB] bg-[#FFFFFF]/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur lg:hidden">
+        <nav aria-label="Mobile dashboard navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-stone-200 bg-[#FAF9F6]/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur lg:hidden">
           {menuItems.slice(0, 5).map((item) => {
             const Icon = item.icon;
             return (
@@ -500,9 +500,9 @@ export default function Dashboard() {
                 type="button"
                 onClick={() => setPage(item.id)}
                 data-tour={`nav-${item.id}`}
-                className={`flex min-w-0 flex-col items-center gap-1 rounded-lg px-1 py-2 text-[10px] font-medium transition ${page === item.id ? "text-[#171717]" : "text-zinc-500"}`}
+                className={`flex min-w-0 flex-col items-center gap-1 rounded-lg px-1 py-2 text-[10px] font-medium transition ${page === item.id ? "text-stone-950" : "text-stone-500"}`}
               >
-                <span className={`rounded-lg p-1.5 ${page === item.id ? "bg-[#15803D] text-white" : ""}`}><Icon size={18} /></span>
+                <span className={`rounded-lg p-1.5 ${page === item.id ? "bg-black text-white" : ""}`}><Icon size={18} /></span>
                 <span className="truncate">{item.label}</span>
               </button>
             );
