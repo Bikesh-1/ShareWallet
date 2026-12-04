@@ -451,10 +451,10 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="flex h-screen min-h-screen flex-col overflow-hidden bg-[#FAF9F6]">
+    <div className="flex h-screen min-h-screen flex-col overflow-hidden bg-[#FFFFFF]">
       <LoginNavbar />
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        <aside className="relative z-20 hidden h-full w-[248px] shrink-0 flex-col justify-between border-r border-stone-200 bg-[#F3F0E9] px-4 py-6 lg:flex">
+        <aside className="relative z-20 hidden h-full w-[248px] shrink-0 flex-col justify-between border-r border-stone-200 bg-[#FFFFFF] px-4 py-6 lg:flex">
           <div className="flex flex-col gap-1">
             <p className="mb-5 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">Workspace</p>
             {menuItems.map((item) => {
@@ -478,7 +478,7 @@ export default function Dashboard() {
           <Sidebarmsg />
         </aside>
 
-        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-[#FAF9F6] p-4 pb-24 sm:p-6 sm:pb-24 lg:p-10 lg:pb-10">
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-[#FFFFFF] p-4 pb-24 sm:p-6 sm:pb-24 lg:p-10 lg:pb-10">
           <div className="mb-6 flex justify-end">
             <button
               type="button"
@@ -491,7 +491,7 @@ export default function Dashboard() {
           {renderContent()}
         </main>
 
-        <nav aria-label="Mobile dashboard navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-stone-200 bg-[#FAF9F6]/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur lg:hidden">
+        <nav aria-label="Mobile dashboard navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-stone-200 bg-[#FFFFFF]/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur lg:hidden">
           {menuItems.slice(0, 5).map((item) => {
             const Icon = item.icon;
             return (
