@@ -69,7 +69,7 @@ export default function LoginNavbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex h-[76px] w-full shrink-0 items-center justify-between border-b border-[#E5E7EB] bg-[#FFFFFF] px-3 backdrop-blur-md sm:px-5 lg:px-7">
+      <header className="sticky top-0 z-40 flex h-[68px] w-full shrink-0 items-center justify-between border-b border-stone-200 bg-[#FAF9F6] px-3 sm:px-5 lg:px-7">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
@@ -114,7 +114,7 @@ export default function LoginNavbar() {
           <button
             type="button"
             onClick={() => router.push("/creategroup")}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#15803D] px-3 py-2.5 text-sm font-semibold text-[#171717] hover:bg-[#166534] shadow-sm transition  sm:px-4"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-black px-3 py-2.5 text-sm font-semibold text-white transition  sm:px-4"
           >
             <Plus size={16} />
             <span className="hidden xs:inline sm:inline">Create Group</span>
@@ -139,7 +139,7 @@ export default function LoginNavbar() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="absolute left-3 right-3 top-[68px] z-50 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-3 shadow-xl lg:hidden">
+          <div className="absolute left-3 right-3 top-[68px] z-50 rounded-xl border border-stone-200 bg-white p-3 lg:hidden">
             <button
               type="button"
               onClick={() => { setPopup(true); setMobileMenuOpen(false); }}
@@ -169,7 +169,7 @@ export default function LoginNavbar() {
 
       {popup && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-6 text-[#171717] shadow-2xl sm:p-8">
+          <div className="w-full max-w-md rounded-xl border border-stone-200 bg-white p-6 text-[#171717] sm:p-8">
             <h2 className="text-center text-2xl font-bold text-[#171717]">Complete Your Profile</h2>
             <p className="mt-2 text-center text-sm text-[#A3A3A3]">Fill in your details to continue.</p>
             <form onSubmit={handleUserdetails} className="mt-6 flex flex-col gap-5">
@@ -186,7 +186,7 @@ export default function LoginNavbar() {
                 <input required type="tel" inputMode="numeric" pattern="[0-9]{10}" maxLength={10} placeholder="9876543210" value={mobileNumber} onChange={(e) => setMobileNumber(e.target.value.replace(/\\D/g, "").slice(0, 10))} className="w-full rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-3 py-2.5 text-sm text-[#171717] outline-none transition focus:border-[#15803D]" />
               </div>
               <div className="mt-1 flex gap-3">
-                <button disabled={mutation.isPending} type="submit" className="flex-1 rounded-xl bg-[#15803D] px-3 py-2.5 text-sm font-semibold text-[#171717] hover:bg-[#166534] transition disabled:opacity-60">{mutation.isPending ? "Saving..." : "Save Details"}</button>
+                <button disabled={mutation.isPending} type="submit" className="flex-1 rounded-xl bg-black px-3 py-2.5 text-sm font-semibold text-white hover:bg-stone-800 transition disabled:opacity-60">{mutation.isPending ? "Saving..." : "Save Details"}</button>
                 <button type="button" onClick={() => setPopup(false)} className="flex-1 rounded-xl border border-[#E5E7EB] px-3 py-2.5 text-sm font-medium text-[#171717] transition hover:bg-[#E5E7EB]">Cancel</button>
               </div>
             </form>
