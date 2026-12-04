@@ -30,15 +30,15 @@ import SettingsSection from "@/components/dashboard/SettingsSection";
 import DashboardTour from "@/components/DashboardTour";
 
 const menuItems = [
-  { id: "home", label: "Home", icon: House },
+  { id: "home", label: "Overview", icon: House },
   { id: "group", label: "Groups", icon: Users },
-  { id: "payout", label: "Payout", icon: CreditCard },
+  { id: "contribution", label: "Contributions", icon: Wallet },
+  { id: "payout", label: "Payouts", icon: CreditCard },
   { id: "friend", label: "Friends", icon: Users },
-  { id: "contribution", label: "Contribution", icon: Wallet },
   { id: "activity", label: "Activity", icon: Activity },
   { id: "notification", label: "Notifications", icon: Bell },
   { id: "profile", label: "Profile", icon: UserRound },
-  { id: "setting", label: "Setting", icon: Settings },
+  { id: "setting", label: "Settings", icon: Settings },
 ];
 
 type Transaction = {
