@@ -298,3 +298,20 @@ input:focus, select:focus, textarea:focus {
 /* Final monochrome brand treatment */
 :root { --sw-accent: #111111; --sw-accent-soft: #F4F4F5; --sw-accent-border: #E4E4E7; }
 ::selection { background: #E5E7EB; color: #111111; }
+
+
+/* Pure white surfaces throughout ShareWallet */
+:root {
+  --sw-background: #FFFFFF;
+  --sw-sidebar: #FFFFFF;
+  --sw-surface: #FFFFFF;
+  --sw-surface-elevated: #FFFFFF;
+}
+html, body {
+  background: #FFFFFF !important;
+}
+[class*="bg-[#FAF9F6]"],
+[class*="bg-[#F3F0E9]"],
+[class*="bg-[#F1EFEA]"] {
+  background-color: #FFFFFF !important;
+}
