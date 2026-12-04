@@ -11,13 +11,13 @@ export default function Userdetails() {
   return (
     <section className="w-full border-y border-stone-200 bg-white px-4 py-5 text-stone-900 sm:px-5">
       <div className="flex items-center justify-between">
-        <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6D4DFE]">Account overview</p><h2 className="mt-1 font-serif text-2xl">Your profile</h2></div>
+        <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171717]">Account overview</p><h2 className="mt-1 font-serif text-2xl">Your profile</h2></div>
         <UserRound size={18} className="text-stone-500" />
       </div>
       {userdetails ? (
         <>
           <div className="mt-5 border-y border-stone-200 py-4">
-            <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6D4DFE]"><Wallet size={13} /> ShareWallet balance</div>
+            <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#171717]"><Wallet size={13} /> ShareWallet balance</div>
             <p className="mt-2 font-serif text-4xl tracking-tight text-stone-950">₹{Number(userdetails.user.walletBalance || 0).toLocaleString("en-IN")}</p>
             <p className="mt-1 text-xs text-stone-500">Money received from approved group requests</p>
           </div>
