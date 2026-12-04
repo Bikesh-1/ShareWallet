@@ -25,11 +25,11 @@ export default function Welcomemsg() {
   };
 
   return (
-    <section className="flex min-h-[156px] w-full items-center rounded-2xl border border-zinc-200 bg-white px-5 py-5 text-zinc-900 sm:px-6">
+    <section className="flex min-h-[156px] w-full items-center border-y border-stone-200 bg-white px-5 py-5 text-zinc-900 sm:px-6">
       <div className="min-w-0">
-        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-500">Your ShareWallet</p>
+        <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-stone-500">Your ShareWallet</p>
         <p className="text-sm text-zinc-500">Welcome back,</p>
-        <h1 className="mt-0.5 truncate text-2xl font-semibold tracking-tight sm:text-[27px]">{userdetails.name}</h1>
+        <h1 className="mt-0.5 truncate font-serif text-3xl font-medium tracking-tight sm:text-4xl">{userdetails.name}</h1>
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
           <span className="text-zinc-500">Customer ID</span>
           <span className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 font-mono text-zinc-800">{customerId}</span>
