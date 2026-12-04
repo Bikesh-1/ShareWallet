@@ -107,7 +107,7 @@ export default function DashboardTour() {
       {rect ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed rounded-2xl border-2 border-white shadow-[0_0_0_9999px_rgba(0,0,0,0.78),0_0_0_5px_rgba(255,255,255,0.10),0_0_30px_rgba(255,255,255,0.18)] transition-all duration-300"
+          className="pointer-events-none fixed rounded-2xl border-2 border-[#FF6B35] shadow-[0_0_0_9999px_rgba(0,0,0,0.78),0_0_0_5px_rgba(255,107,53,0.10),0_0_30px_rgba(255,107,53,0.18)] transition-all duration-300"
           style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }}
         />
       ) : (
@@ -158,11 +158,11 @@ export default function DashboardTour() {
               </button>
             )}
             {step < steps.length - 1 ? (
-              <button type="button" onClick={() => setStep((value) => Math.min(steps.length - 1, value + 1))} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-black transition hover:bg-white/85 sm:text-sm">
+              <button type="button" onClick={() => setStep((value) => Math.min(steps.length - 1, value + 1))} className="inline-flex items-center gap-2 rounded-xl bg-[#FF6B35] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#E95725] sm:text-sm">
                 Continue <ArrowRight size={14} />
               </button>
             ) : (
-              <button type="button" onClick={finish} className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-black transition hover:bg-white/85 sm:text-sm">
+              <button type="button" onClick={finish} className="inline-flex items-center gap-2 rounded-xl bg-[#FF6B35] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#E95725] sm:text-sm">
                 Finish tour <Check size={14} />
               </button>
             )}
