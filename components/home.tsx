@@ -15,11 +15,11 @@ export default function Home() {
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm shadow-zinc-200/50">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#4F47EA]/10 text-[#4F47EA]"><Users size={20} /></span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#073B3A]/10 text-[#073B3A]"><Users size={20} /></span>
           <div><p className="text-xs font-medium text-zinc-500">Your community</p><p className="mt-0.5 text-sm font-semibold text-zinc-900">Groups & friends</p></div>
         </div>
         <div className="flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm shadow-zinc-200/50">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#4F47EA]/10 text-[#4F47EA]"><Wallet size={20} /></span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#073B3A]/10 text-[#073B3A]"><Wallet size={20} /></span>
           <div><p className="text-xs font-medium text-zinc-500">Your money, together</p><p className="mt-0.5 text-sm font-semibold text-zinc-900">Simple group savings</p></div>
         </div>
         <div className="flex items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm shadow-zinc-200/50">
@@ -31,8 +31,8 @@ export default function Home() {
       <div className="grid grid-cols-1 items-start gap-7 xl:grid-cols-[minmax(0,1fr)_350px] 2xl:gap-9">
         <section className="min-w-0">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#6D63EF]">Your workspace</p><h2 className="mt-1 text-2xl font-bold tracking-tight text-[#101014] sm:text-[28px]">Your Groups</h2><p className="mt-1 text-sm text-zinc-500">Keep your plans moving, together.</p></div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live overview</span>
+            <div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#073B3A]">Your workspace</p><h2 className="mt-1 text-2xl font-bold tracking-tight text-[#0D2929] sm:text-[28px]">Your Groups</h2><p className="mt-1 text-sm text-zinc-500">Keep your plans moving, together.</p></div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600"><span className="h-1.5 w-1.5 rounded-full bg-[#B8F28B]" /> Live overview</span>
           </div>
           <Group />
         </section>
@@ -40,8 +40,8 @@ export default function Home() {
         <aside className="min-w-0 space-y-6 xl:sticky xl:top-6">
           <Userdetails />
           <FriendList />
-          <div className="rounded-2xl border border-[#e5e3ff] bg-gradient-to-br from-[#f7f6ff] to-white p-5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4F47EA] text-white"><ArrowUpRight size={18} /></div>
+          <div className="rounded-2xl border border-[#dce8df] bg-gradient-to-br from-[#F5F7F2] to-white p-5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#073B3A] text-white"><ArrowUpRight size={18} /></div>
             <h3 className="mt-4 font-semibold text-zinc-900">Better together</h3>
             <p className="mt-1 text-sm leading-6 text-zinc-500">Invite people you trust and make your next savings goal a shared one.</p>
           </div>
