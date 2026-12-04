@@ -390,7 +390,7 @@ export default function Dashboard() {
           <div className="relative border-b border-white/10 px-6 py-7 sm:px-8 sm:py-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-center gap-4">
-                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-[#FF6B35]/20 text-3xl font-bold text-[#FFB08A] ring-1 ring-[#4F47EA]/30 shadow-inner">
+                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-2xl bg-[#FF6B35]/20 text-3xl font-bold text-[#FFB08A] ring-1 ring-[#FF6B35]/30 shadow-inner">
                   {profile.name?.charAt(0)?.toUpperCase() || "U"}
                 </div>
                 <div className="min-w-0">
