@@ -177,3 +177,14 @@ body {
 [class*="ring-[#15803D]"] {
   --tw-ring-color: #9CA3AF !important;
 }
+
+
+/* Remove elevation from every card and surface across the app */
+[class*="shadow"],
+[style*="box-shadow"] {
+  box-shadow: none !important;
+}
+
+[class*="drop-shadow"] {
+  filter: none !important;
+}
