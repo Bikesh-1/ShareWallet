@@ -275,17 +275,17 @@ p, label, li, span {
 
 /* ShareWallet accent palette: crisp white with restrained violet */
 :root {
-  --sw-accent: #6D4DFE;
-  --sw-accent-soft: #F0EDFF;
-  --sw-accent-border: #DDD6FF;
+  --sw-accent: #111111;
+  --sw-accent-soft: #F4F4F5;
+  --sw-accent-border: #E4E4E7;
 }
 ::selection {
-  background: #DDD6FF;
-  color: #24105F;
+  background: #E5E7EB;
+  color: #171717;
 }
 input:focus, select:focus, textarea:focus {
-  border-color: var(--sw-accent) !important;
-  outline-color: var(--sw-accent);
+  border-color: #71717A !important;
+  outline-color: #71717A;
 }
 [class*="bg-[#15803D]"], [class*="bg-[#166534]"] {
   background-color: #111111 !important;
@@ -293,3 +293,8 @@ input:focus, select:focus, textarea:focus {
 [class*="text-[#166534]"], [class*="text-[#15803D]"] {
   color: var(--sw-accent) !important;
 }
+
+
+/* Final monochrome brand treatment */
+:root { --sw-accent: #111111; --sw-accent-soft: #F4F4F5; --sw-accent-border: #E4E4E7; }
+::selection { background: #E5E7EB; color: #111111; }
