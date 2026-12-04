@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 
@@ -257,15 +257,15 @@ button { letter-spacing: -0.01em; }
 
 /* Refined editorial typography: expressive display + crisp UI text */
 body, button, input, select, textarea {
-  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif !important;
+  font-family: "Manrope", sans-serif !important;
   letter-spacing: -0.012em;
   font-feature-settings: "ss01" on;
 }
 h1, h2, h3, h4,
 [class~="font-serif"] {
-  font-family: "DM Serif Display", Georgia, serif !important;
-  font-weight: 400 !important;
-  letter-spacing: -0.028em !important;
+  font-family: "Space Grotesk", sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.045em !important;
   line-height: 1.12;
 }
 p, label, li, span {
