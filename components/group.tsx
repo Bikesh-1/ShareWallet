@@ -44,7 +44,7 @@ export default function Group() {
       <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FF6B35]/15 text-[#FF8A5B]"><Users size={24} /></div>
       <h3 className="mt-4 text-lg font-semibold text-[#F5F5F5]">Your first group starts here</h3>
       <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-zinc-500">Create a group for a trip, shared goal or monthly savings plan. Invite friends and build it together.</p>
-      <button onClick={() => router.push("/creategroup")} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#073B3A] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0D2929]"><Plus size={16} /> Create your first group</button>
+      <button onClick={() => router.push("/creategroup")} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#FF6B35] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#E95725]"><Plus size={16} /> Create your first group</button>
     </div>
   );
 
