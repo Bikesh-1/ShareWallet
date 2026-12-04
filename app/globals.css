@@ -271,3 +271,25 @@ h1, h2, h3, h4,
 p, label, li, span {
   text-rendering: optimizeLegibility;
 }
+
+
+/* ShareWallet accent palette: crisp white with restrained violet */
+:root {
+  --sw-accent: #6D4DFE;
+  --sw-accent-soft: #F0EDFF;
+  --sw-accent-border: #DDD6FF;
+}
+::selection {
+  background: #DDD6FF;
+  color: #24105F;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--sw-accent) !important;
+  outline-color: var(--sw-accent);
+}
+[class*="bg-[#15803D]"], [class*="bg-[#166534]"] {
+  background-color: #111111 !important;
+}
+[class*="text-[#166534]"], [class*="text-[#15803D]"] {
+  color: var(--sw-accent) !important;
+}
