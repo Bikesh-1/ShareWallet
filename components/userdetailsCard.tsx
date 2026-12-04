@@ -9,12 +9,12 @@ export default function Userdetails() {
   if (isError) return <p className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">{error.message}</p>;
 
   return (
-    <section className="w-full rounded-2xl border border-zinc-800 bg-[#090909] p-5 text-white shadow-[0_16px_40px_rgba(20,16,45,0.10)] sm:p-6">
+    <section className="w-full rounded-2xl border border-[#244544] bg-[#0D2929] p-5 text-white shadow-[0_16px_40px_rgba(20,16,45,0.10)] sm:p-6">
       <div className="flex items-center justify-between"><div><p className="text-[10px] font-bold uppercase tracking-[0.24em] text-zinc-500">Account overview</p><h2 className="mt-1 text-lg font-semibold text-white">Your profile</h2></div><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.06] text-zinc-300"><UserRound size={17} /></span></div>
       {userdetails ? (
         <>
-          <div className="mt-5 rounded-xl border border-[#4F47EA]/35 bg-[linear-gradient(135deg,rgba(79,71,234,0.20),rgba(79,71,234,0.06))] p-4">
-            <div className="flex items-center gap-2 text-xs font-medium text-violet-200"><Wallet size={14} /> SHAREWALLET BALANCE</div>
+          <div className="mt-5 rounded-xl border border-[#B8F28B]/25 bg-[linear-gradient(135deg,rgba(184,242,139,0.16),rgba(184,242,139,0.04))] p-4">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#DDF5C7]"><Wallet size={14} /> SHAREWALLET BALANCE</div>
             <p className="mt-2 text-3xl font-bold tracking-tight text-white">₹{Number(userdetails.user.walletBalance || 0).toLocaleString("en-IN")}</p>
             <p className="mt-1 text-[11px] leading-5 text-zinc-400">Money received from approved group requests</p>
           </div>
