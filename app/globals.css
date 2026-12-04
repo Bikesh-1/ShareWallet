@@ -8,16 +8,16 @@
 
 /* ShareWallet interaction polish */
 :root {
-  --sw-background: #111111;
-  --sw-sidebar: #191919;
-  --sw-surface: #222222;
-  --sw-surface-elevated: #2B2B2B;
-  --sw-primary: #FF6B35;
-  --sw-primary-hover: #E95725;
-  --sw-primary-soft: #FFB08A;
-  --sw-text-primary: #F5F5F5;
-  --sw-text-secondary: #A3A3A3;
-  --sw-border: #333333;
+  --sw-background: #F8FAFC;
+  --sw-sidebar: #FFFFFF;
+  --sw-surface: #FFFFFF;
+  --sw-surface-elevated: #F8FAFC;
+  --sw-primary: #15803D;
+  --sw-primary-hover: #166534;
+  --sw-primary-soft: #DCFCE7;
+  --sw-text-primary: #171717;
+  --sw-text-secondary: #6B7280;
+  --sw-border: #E5E7EB;
   --sw-motion-fast: 160ms;
   --sw-motion-base: 220ms;
   --sw-motion-slow: 320ms;
@@ -25,7 +25,7 @@
 }
 
 body {
-  background-color: #F5F5F5;
+  background-color: #F8FAFC;
 }
 
 html {
