@@ -146,3 +146,62 @@ dialog[open],
     transform: translateY(0);
   }
 }
+
+
+/* ShareWallet monochrome theme */
+:root {
+  --sw-background: #080808;
+  --sw-sidebar: #0f0f0f;
+  --sw-surface: #111111;
+  --sw-surface-elevated: #181818;
+  --sw-primary: #ffffff;
+  --sw-primary-hover: #e5e5e5;
+  --sw-primary-soft: #262626;
+  --sw-text-primary: #ffffff;
+  --sw-text-secondary: #a3a3a3;
+  --sw-border: #2a2a2a;
+}
+
+body {
+  background-color: #080808 !important;
+  color: #ffffff;
+}
+
+/* Convert existing light surfaces and green accents without changing layout. */
+[class*="bg-[#FFFFFF]"],
+[class*="bg-[#FFFFFF]/"],
+[class~="bg-white"],
+[class*="bg-white/"] {
+  background-color: #111111 !important;
+}
+[class*="bg-[#F8FAFC]"],
+[class*="bg-[#F8FAFC]/"] {
+  background-color: #080808 !important;
+}
+[class*="bg-[#DCFCE7]"],
+[class*="bg-emerald-50"],
+[class*="bg-green-"] {
+  background-color: #242424 !important;
+}
+[class*="bg-[#15803D]"],
+[class*="bg-[#166534]"],
+[class*="bg-green-500"],
+[class*="bg-emerald-500"] {
+  background-color: #ffffff !important;
+  color: #080808 !important;
+}
+[class*="text-[#171717]"],
+[class*="text-[#166534]"],
+[class*="text-[#15803D]"],
+[class*="text-emerald-"],
+[class*="text-green-"] {
+  color: #ffffff !important;
+}
+[class*="border-[#E5E7EB]"],
+[class*="border-green-"],
+[class*="border-emerald-"] {
+  border-color: #303030 !important;
+}
+[class*="ring-[#15803D]"] {
+  --tw-ring-color: #737373 !important;
+}
