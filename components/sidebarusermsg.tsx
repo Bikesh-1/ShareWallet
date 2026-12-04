@@ -21,8 +21,8 @@ export default function Sidebarmsg() {
     return (
         <div>
             {userdetails ? (
-                <div className="border-t border-[#dadada] bg-black p-4 flex items-center justify-center gap-4">
-                    <div className="h-10 w-10 rounded-full bg-[#4F47EA]/15 border border-white flex items-center justify-center text-[#dadada] font-bold">
+                <div className="border-t border-[#333333] bg-[#191919] p-4 flex items-center justify-center gap-4">
+                    <div className="h-10 w-10 rounded-full bg-[#FF6B35]/15 border border-[#FF6B35]/30 flex items-center justify-center text-[#dadada] font-bold">
                         {userdetails.name.charAt(0).toUpperCase()}
                     </div>
                     <div>
