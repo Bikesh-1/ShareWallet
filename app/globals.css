@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 
@@ -188,3 +188,39 @@ body {
 [class*="drop-shadow"] {
   filter: none !important;
 }
+
+
+/* ShareWallet editorial design system */
+:root {
+  --sw-background: #FAF9F6;
+  --sw-sidebar: #F3F0E9;
+  --sw-surface: #FFFFFF;
+  --sw-primary: #111111;
+  --sw-text-primary: #171717;
+  --sw-text-secondary: #78716C;
+  --sw-border: #E7E2D9;
+}
+body {
+  background: #FAF9F6 !important;
+  color: #171717;
+  font-family: "DM Sans", sans-serif;
+}
+h1, h2, h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: -0.035em;
+}
+[class*="shadow"], [style*="box-shadow"] { box-shadow: none !important; }
+[class*="drop-shadow"] { filter: none !important; }
+[class*="bg-gradient-to"] { background-image: none !important; background-color: #FFFFFF !important; }
+[class*="from-[#"], [class*="via-[#"], [class*="to-[#"] { --tw-gradient-from: transparent !important; --tw-gradient-to: transparent !important; }
+[class*="bg-[#15803D]"], [class*="bg-[#166534]"], [class*="bg-green-500"], [class*="bg-emerald-500"] {
+  background-color: #111111 !important;
+  color: #FFFFFF !important;
+}
+[class*="bg-[#DCFCE7]"], [class*="bg-emerald-50"], [class*="bg-green-"] {
+  background-color: #F1EFEA !important;
+}
+[class*="text-[#166534]"], [class*="text-[#15803D]"], [class*="text-emerald-"], [class*="text-green-"] {
+  color: #292524 !important;
+}
+[class*="border-green-"], [class*="border-emerald-"] { border-color: #D6D0C6 !important; }
