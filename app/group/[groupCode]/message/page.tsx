@@ -82,7 +82,7 @@ export default function MessagePage() {
         <div className="min-h-screen bg-white text-stone-950">
             <LoginNavbar />
 
-            <main className="mx-auto flex min-h-[calc(100dvh-64px)] w-full max-w-[1600px] flex-col gap-5 bg-white px-4 py-5 sm:px-6 lg:flex-row lg:gap-8 lg:px-10 lg:py-8">
+            <main className="mx-auto flex h-[calc(100dvh-64px)] min-h-0 w-full max-w-[1600px] flex-col gap-4 overflow-hidden bg-white px-4 py-4 sm:px-6 lg:flex-row lg:gap-8 lg:px-10 lg:py-6">
                 {/* Compact, expandable group details on mobile */}
                 <details className="w-full border-y border-stone-200 bg-white px-1 py-4 lg:hidden">
                     <summary className="cursor-pointer list-none flex items-center justify-between gap-3">
@@ -102,7 +102,7 @@ export default function MessagePage() {
                 </aside>
 
                 {/* Chat panel */}
-                <section className="flex min-h-[min(720px,calc(100dvh-150px))] w-full flex-1 flex-col overflow-hidden border border-stone-200 bg-white lg:min-h-[78vh]">
+                <section className="flex min-h-0 w-full flex-1 flex-col overflow-hidden border border-stone-200 bg-white">
                     <header className="flex items-center justify-between gap-3 border-b border-stone-200 bg-white px-4 py-4 sm:px-6 sm:py-5">
                         <div className="min-w-0">
                             <div className="mb-1 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500"><MessageCircle size={13} /> Group conversation</div><h1 className="truncate font-serif text-2xl font-medium tracking-tight text-stone-950 sm:text-3xl">{groupDetails?.groupName || "Group chat"}</h1>
