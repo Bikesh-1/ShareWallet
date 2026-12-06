@@ -41,58 +41,44 @@ export default function Creategroup() {
   }
 
   return (
-    <div className="min-h-screen w-full relative bg-white">
-      <div
-                className="absolute inset-0 z-0"
-                style={{
-                    backgroundImage: `linear-gradient(to right, rgba(0,0,0,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.15) 1px, transparent 1px)`,
-                    backgroundSize: "20px 20px",
-                    backgroundPosition: "0 0, 0 0",
-                    maskImage: `repeating-linear-gradient(to right,black 0px,black 3px,transparent 3px,transparent 8px),
-                    repeating-linear-gradient(to bottom,black 0px,black 3px,transparent 3px,transparent 8px),
-                    radial-gradient(ellipse 80% 80% at 0% 0%, #000 50%, transparent 90%)`,
-                    WebkitMaskImage: `repeating-linear-gradient(to right,black 0px,black 3px,transparent 3px,transparent 8px),repeating-linear-gradient(to bottom,black 0px,black 3px,transparent 3px,transparent 8px),radial-gradient(ellipse 80% 80% at 0% 0%, #000 50%, transparent 90%)`,
-                    maskComposite: "intersect",
-                    WebkitMaskComposite: "source-in",
-                }}
-            />
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-white text-stone-950">
       <LoginNavbar />
-      <main className="relative z-10 mx-auto flex min-h-[calc(100vh-72px)] w-full max-w-6xl items-center justify-center px-4 py-8">
-        <section className="w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-          <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
-            <aside className="bg-black p-6 text-white sm:p-9">
-              <p className="text-sm font-semibold text-gray-300">CREATE A SAVINGS GROUP</p>
-              <h1 className="mt-3 text-3xl font-bold">Start with your people.</h1>
-              <p className="mt-4 text-sm leading-6 text-gray-300">Select friends from your ShareWallet friend list. A private discussion will open first, so everyone can talk through the plan before the group is created.</p>
-              <div className="mt-8 space-y-4 text-sm">
-                <div className="flex gap-3"><span className="font-bold text-[#6D5DFB]">01</span><span>Add friends to the discussion</span></div>
+      <main className="relative z-10 mx-auto flex min-h-[calc(100vh-72px)] w-full max-w-[1440px] items-center justify-center px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+        <section className="w-full overflow-hidden border-y border-stone-200 bg-white">
+          <div className="grid lg:grid-cols-[0.8fr_1.2fr]">
+            <aside className="flex flex-col justify-between bg-black p-6 text-white sm:p-9 lg:min-h-[620px] lg:p-10">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-stone-400">ShareWallet / New circle</p>
+              <h1 className="mt-5 max-w-sm font-serif text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl">Start with your people.</h1>
+              <p className="mt-5 max-w-md text-sm leading-7 text-stone-300">Select friends from your ShareWallet friend list. A private discussion will open first, so everyone can talk through the plan before the group is created.</p>
+              <div className="mt-10 space-y-5 text-sm">
+                <div className="flex gap-3"><span className="font-mono text-xs font-semibold text-stone-400">01</span><span>Add friends to the discussion</span></div>
                 <div className="flex gap-3"><span className="font-bold text-[#6D5DFB]">02</span><span>Discuss contributions and repayment terms</span></div>
                 <div className="flex gap-3"><span className="font-bold text-[#6D5DFB]">03</span><span>You finalize the details and create the group</span></div>
               </div>
-              <p className="mt-10 border-t border-white/20 pt-5 text-xs text-gray-400">No actual savings group or financial activity is created during this discussion.</p>
+              <p className="mt-10 border-t border-white/20 pt-5 text-xs leading-6 text-stone-400">No actual savings group or financial activity is created during this discussion.</p>
             </aside>
-            <div className="p-5 sm:p-8">
-              <div className="flex items-center justify-between gap-3">
-                <div><h2 className="text-2xl font-bold text-black">Choose friends</h2><p className="mt-1 text-sm text-gray-500">Select who should join the pre-group discussion.</p></div>
-                <span className="rounded-full bg-[#F0EEFF] px-3 py-1 text-sm font-semibold ">{selected.length} selected</span>
+            <div className="p-5 sm:p-8 lg:p-10">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">Step 01 / Invite</p><h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-stone-950">Choose your people</h2><p className="mt-2 text-sm leading-6 text-stone-500">Select friends to join the conversation before your group is created.</p></div>
+                <span className="inline-flex w-fit rounded-md border border-stone-200 px-3 py-2 text-xs font-semibold text-stone-700">{selected.length} selected</span>
               </div>
-              <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search friends..." className="mt-6 w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-black outline-none transition focus:border-[#4F47EA]" />
-              <div className="mt-4 max-h-[390px] min-h-[180px] space-y-2 overflow-y-auto">
-                {loading ? <p className="py-12 text-center text-sm text-gray-500">Loading friends...</p> :
-                  filteredFriends.length === 0 ? <p className="py-12 text-center text-sm text-gray-500">{friends.length ? "No friends match your search." : "Your friend list is empty. Add friends first, then come back here."}</p> :
+              <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search friends..." className="mt-7 w-full rounded-md border border-stone-300 bg-white px-4 py-3.5 text-sm text-stone-950 outline-none transition placeholder:text-stone-400 focus:border-black focus:ring-1 focus:ring-black" />
+              <div className="mt-4 max-h-[430px] min-h-[200px] space-y-1 overflow-y-auto pr-1">
+                {loading ? <p className="py-12 text-center text-sm text-stone-500">Loading friends…</p> :
+                  filteredFriends.length === 0 ? <p className="py-12 text-center text-sm text-stone-500">{friends.length ? "No friends match your search." : "Your friend list is empty. Add friends first, then come back here."}</p> :
                   filteredFriends.map(({ receiver }) => {
                     const name = receiver.userdetails?.name || receiver.coustumerId;
                     const checked = selected.includes(receiver.id);
-                    return <button type="button" key={receiver.id} onClick={() => toggleFriend(receiver.id)} className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${checked ? "border-[#4F47EA] bg-[#F5F3FF]" : "border-gray-200 hover:border-gray-400"}`}>
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-100 text-sm font-bold text-gray-700">{receiver.userdetails?.profilephoto ? <img src={receiver.userdetails.profilephoto} alt="" className="h-full w-full object-cover" /> : name.slice(0, 1).toUpperCase()}</span>
-                      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-gray-900">{name}</span><span className="block text-xs text-gray-500">{receiver.coustumerId}</span></span>
-                      <span className={`flex h-5 w-5 items-center justify-center rounded border text-xs ${checked ? "border-[#4F47EA] bg-[#4F47EA] text-white" : "border-gray-300"}`}>{checked ? "✓" : ""}</span>
+                    return <button type="button" key={receiver.id} onClick={() => toggleFriend(receiver.id)} className={`flex w-full items-center gap-3 rounded-md border p-3.5 text-left transition ${checked ? "border-black bg-stone-50" : "border-stone-200 hover:border-stone-400"}`}>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-stone-100 text-sm font-semibold text-stone-700">{receiver.userdetails?.profilephoto ? <img src={receiver.userdetails.profilephoto} alt="" className="h-full w-full object-cover" /> : name.slice(0, 1).toUpperCase()}</span>
+                      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-stone-950">{name}</span><span className="block text-xs text-stone-500">{receiver.coustumerId}</span></span>
+                      <span className={`flex h-5 w-5 items-center justify-center rounded-sm border text-xs ${checked ? "border-black bg-black text-white" : "border-stone-300"}`}>{checked ? "✓" : ""}</span>
                     </button>;
                   })}
               </div>
-              <div className="mt-6 flex flex-col-reverse gap-3 border-t border-gray-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <button type="button" onClick={() => router.back()} className="rounded-lg border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50">Back</button>
-                <button type="button" onClick={startDiscussion} disabled={starting || loading || !selected.length} className="rounded-lg bg-black px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">{starting ? "Opening discussion..." : "Start discussion"}</button>
+              <div className="mt-7 flex flex-col-reverse gap-3 border-t border-stone-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <button type="button" onClick={() => router.back()} className="rounded-md border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-700 transition hover:bg-stone-50">Back</button>
+                <button type="button" onClick={startDiscussion} disabled={starting || loading || !selected.length} className="rounded-md bg-black px-6 py-3 text-sm font-semibold text-white transition hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-40">{starting ? "Opening discussion..." : "Start discussion"}</button>
               </div>
             </div>
           </div>
