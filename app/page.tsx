@@ -6,7 +6,6 @@ import gsap from "gsap";
 import type { MouseEvent } from "react";
 import Navbar from "../components/navbar";
 import { AnimatedText } from "@/components/ui/animated-underline-text-one";
-import { LandingSections } from "../components/landing/landing-sections";
 
 export default function Home() {
   const router = useRouter();
@@ -119,8 +118,6 @@ export default function Home() {
         <p className="hero-note caveat pointer-events-none absolute left-8 top-[55%] hidden -rotate-12 text-left text-2xl text-gray-400 lg:block xl:left-20">Small<br />steps<br />Big futures</p>
         <p className="hero-note caveat pointer-events-none absolute right-8 top-28 hidden -rotate-12 text-left text-2xl text-gray-400 lg:block xl:right-20">Better<br />together</p>
       </section>
-
-      <LandingSections />
     </main>
   );
 }
