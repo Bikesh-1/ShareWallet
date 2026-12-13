@@ -32,15 +32,13 @@ export default function Home() {
         .from(".sw-word", { yPercent: 105, rotate: 2, opacity: 0, stagger: 0.1, duration: 0.85 }, "-=0.25")
         .from(".sw-copy, .sw-actions", { y: 18, opacity: 0, stagger: 0.1, duration: 0.6 }, "-=0.35")
         .from(".sw-product", { y: 26, opacity: 0, scale: 0.98, duration: 0.85 }, "-=0.45");
-      gsap.utils.toArray<HTMLElement>(".sw-reveal").forEach((item) => {
-        gsap.from(item, {
-          y: 32,
-          opacity: 0,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: undefined,
-          scrollTrigger: { trigger: item, start: "top 88%", once: true },
-        });
+      gsap.from(".sw-reveal", {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: "power3.out",
+        delay: 0.25,
       });
       gsap.to(".sw-orbit", { rotate: 360, duration: 42, repeat: -1, ease: "none" });
       gsap.to(".sw-float-a", { y: -10, duration: 3.1, repeat: -1, yoyo: true, ease: "sine.inOut" });
