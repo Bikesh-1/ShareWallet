@@ -1,9 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 @import "tailwindcss";
 
-
-.caveat{
-  font-family: "Caveat", cursive;
-}
 
 /* ShareWallet interaction polish */
 :root {
@@ -202,10 +199,10 @@ body {
 body {
   background: #FAF9F6 !important;
   color: #171717;
-  font-family: "DM Sans", sans-serif;
+
 }
 h1, h2, h3 {
-  font-family: "Playfair Display", Georgia, serif;
+
   letter-spacing: -0.035em;
 }
 [class*="shadow"], [style*="box-shadow"] { box-shadow: none !important; }
@@ -256,13 +253,13 @@ button { letter-spacing: -0.01em; }
 
 /* Refined editorial typography: expressive display + crisp UI text */
 body, button, input, select, textarea {
-  font-family: "Manrope", sans-serif !important;
+
   letter-spacing: -0.012em;
-  font-feature-settings: "ss01" on;
+
 }
 h1, h2, h3, h4,
 [class~="font-serif"] {
-  font-family: "Space Grotesk", sans-serif !important;
+
   font-weight: 600 !important;
   letter-spacing: -0.045em !important;
   line-height: 1.12;
@@ -315,29 +312,11 @@ html, body {
   background-color: #FFFFFF !important;
 }
 
-
-
-
-/* One consistent typeface across every ShareWallet route and component */
-:root {
-  --font-jakarta: var(--font-plus-jakarta);
-}
-
+/* Single global typeface: Google Sans */
 html,
 body,
 body *,
 body *::before,
 body *::after {
-  font-family: var(--font-jakarta), sans-serif !important;
+  font-family: "Google Sans", sans-serif !important;
 }
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-jakarta), sans-serif !important;
-  letter-spacing: -0.035em;
-}
-
