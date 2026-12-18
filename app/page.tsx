@@ -62,6 +62,31 @@ export default function Home() {
             Grow <span className="text-[#4F47EA]">Together.</span>
           </h1>
         </div>
+        <p className="mt-2 max-w-2xl text-center text-base leading-relaxed text-neutral-600 sm:text-lg">
+          Make saving effortless with ShareWallet. Create groups, contribute together,
+          and build a shared financial safety net with the people who matter most.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/signup"
+            className="group inline-flex items-center gap-2 rounded-full bg-black px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-neutral-800"
+          >
+            Get Started
+            <ArrowUpRight
+              size={16}
+              className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </Link>
+
+          <Link
+            href="#features"
+            className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-7 py-3.5 text-sm font-semibold text-black transition-all duration-200 hover:border-black"
+          >
+            Learn More
+            <ArrowUpRight size={16} />
+          </Link>
+        </div>
+
       </div>
     </main>
   );
