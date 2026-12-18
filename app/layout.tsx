@@ -48,7 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={plusJakartaSans.className}>
+      <body className={plusJakartaSans.variable}>
         <QueryProvider>
           <RouteTransition>{children}</RouteTransition>
           <Toaster position="top-right" richColors closeButton duration={3000} />
