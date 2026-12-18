@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
 
-import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import QueryProvider from "@/providers/QueryProvider";
 import RouteTransition from "@/components/RouteTransition";
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sharewallet.live"),
@@ -48,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={plusJakartaSans.variable}>
+      <body>
         <QueryProvider>
           <RouteTransition>{children}</RouteTransition>
           <Toaster position="top-right" richColors closeButton duration={3000} />
