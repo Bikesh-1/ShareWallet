@@ -15,14 +15,14 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://sharewallet.live"),
   title: {
-    default: "ShareWallet — Make room for better tomorrows",
+    default: "ShareWallet - Make room for better tomorrows",
     template: "%s | ShareWallet",
   },
   description:
     "Bring people together around shared savings goals. Organise contributions, follow group progress and make plans happen with ShareWallet.",
   applicationName: "ShareWallet",
   openGraph: {
-    title: "ShareWallet — Make room for better tomorrows",
+    title: "ShareWallet - Make room for better tomorrows",
     description:
       "A clearer, simpler place to organise group savings and work towards shared goals.",
     siteName: "ShareWallet",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ShareWallet — Make room for better tomorrows",
+    title: "ShareWallet - Make room for better tomorrows",
     description:
       "Organise shared savings goals and keep your group moving together.",
   },
