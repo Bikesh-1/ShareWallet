@@ -1,13 +1,14 @@
 
 import Navbar from '@/components/navbar';
 import Grainient from '../components/Grainient';
+import Section1 from './Homepage/section-1';
 
 export default function Home() {
   return (
     <div className="w-full min-h-screen bg-[#fafafa] flex items-center justify-center p-3 md:p-5 flex-col gap-8 overflow-x-hidden relative">
       
       <Navbar/>
-      {/* Hero Section */}
+
       <div className="w-full h-[90vh] min-h-[550px] bg-[#121212] rounded-4xl overflow-hidden">
 
         <div className="w-full h-full relative rounded-2xl overflow-hidden">
@@ -83,9 +84,7 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="w-full h-[90vh] min-h-[550px] bg-[#fafafa] rounded-4xl overflow-hidden flex items-center justify-center">
-
-      </div>
+      <Section1/>
     </div>
   );
 }
