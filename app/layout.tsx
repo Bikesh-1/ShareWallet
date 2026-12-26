@@ -4,7 +4,12 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import QueryProvider from "@/providers/QueryProvider";
 import RouteTransition from "@/components/RouteTransition";
-
+import { Anton } from "next/font/google";
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-anton",
+});
 export const metadata: Metadata = {
   metadataBase: new URL("https://sharewallet.live"),
   title: {
@@ -41,7 +46,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
+      <body className={anton.variable}>
         <QueryProvider>
           <RouteTransition>{children}</RouteTransition>
           <Toaster position="top-right" richColors closeButton duration={3000} />
