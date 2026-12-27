@@ -99,7 +99,7 @@ export default function LoginNavbar() {
             className={`hidden rounded-xl border px-3 py-2 text-sm font-medium transition sm:inline-flex ${userDetails?.isprofileCompleted
               ? "cursor-not-allowed border-[#E5E7EB] bg-[#FFFFFF] text-[#A3A3A3]"
               : "border-[#E5E7EB] bg-[#FFFFFF] text-[#171717] hover:bg-zinc-50"
-            }`}
+              }`}
           >
             {userDetails?.isprofileCompleted ? "Details Added" : "Add Details"}
           </button>
@@ -110,10 +110,10 @@ export default function LoginNavbar() {
           >
             <span className="absolute inset-0 -z-10 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />
             <span className="relative z-10 inline-flex items-center gap-2 transition-colors duration-500 group-hover:text-[#171717]">
-                <MessageCircle size={16} />
-            Discussions
+              <MessageCircle size={16} />
+              Discussions
             </span>
-            
+
           </button>
           <button
             type="button"
@@ -122,17 +122,17 @@ export default function LoginNavbar() {
           >
             <span className="absolute inset-0 -z-10 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />
             <span className="relative z-10 inline-flex items-center gap-2 transition-colors duration-500 group-hover:text-[#171717]">
-                <Plus size={16} />
-            <span className="hidden xs:inline sm:inline">Create Group</span>
-            <span className="sm:hidden">Create</span>
+              <Plus size={16} />
+              <span className="hidden xs:inline sm:inline">Create Group</span>
+              <span className="sm:hidden">Create</span>
             </span>
-            
+
           </button>
           <button
             type="button"
             onClick={openNotifications}
             aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
-            className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] text-[#171717] transition hover:bg-zinc-50"
+            className="relative inline-flex h-10 w-10 items-center justify-center border border-[#E5E7EB] bg-[#FFFFFF] text-[#171717] transition hover:bg-zinc-50"
           >
             <Bell size={18} />
             {unreadCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-[#171717]">{unreadCount > 99 ? "99+" : unreadCount}</span>}
@@ -140,9 +140,13 @@ export default function LoginNavbar() {
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: "/signin" })}
-            className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-3 py-2 text-sm font-medium text-[#171717] transition hover:bg-[#E5E7EB] sm:px-4"
+            className="group relative isolate overflow-hidden border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#171717] transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97] sm:px-4"
           >
-            Logout
+            <span className="absolute inset-0 -z-10 translate-y-full bg-[#121212] transition-transform duration-500 ease-out group-hover:translate-y-0" />
+
+            <span className="relative z-10 transition-colors duration-500 group-hover:text-white">
+              Logout
+            </span>
           </button>
         </div>
 

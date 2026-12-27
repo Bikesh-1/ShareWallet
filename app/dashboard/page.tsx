@@ -497,9 +497,14 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event("sharewallet:start-tour"))}
-              className="group inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-800 transition hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2"
+              className="group relative isolate inline-flex items-center gap-2 overflow-hidden border border-stone-300 bg-white px-4 py-2.5 text-xs font-medium text-stone-800 transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97] focus:outline-none focus:ring-2 focus:ring-stone-400 focus:ring-offset-2"
             >
-              <Compass size={16} /> Take Tour
+              <span className="absolute inset-0 -z-10 translate-y-full bg-[#121212] transition-transform duration-500 ease-out group-hover:translate-y-0" />
+
+              <span className="relative z-10 inline-flex items-center gap-2 transition-colors duration-500 group-hover:text-white">
+                <Compass size={16} />
+                Take Tour
+              </span>
             </button>
           </div>
           {renderContent()}

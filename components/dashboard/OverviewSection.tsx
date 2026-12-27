@@ -146,8 +146,16 @@ export default function OverviewSection({
         title={`Welcome back${profile?.name ? `, ${profile.name.split(" ")[0]}` : ""}.`}
         description="A clear view of your shared savings, wallet and recent activity."
         action={
-          <button onClick={() => router.push("/creategroup")} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-black px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800">
-            <Users size={16} /> Create group
+          <button
+            onClick={() => router.push("/creategroup")}
+            className="group relative isolate inline-flex min-h-10 items-center justify-center gap-2 overflow-hidden bg-[#121212] px-4 py-2.5 text-sm font-medium text-white transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97]"
+          >
+            <span className="absolute inset-0 -z-10 translate-y-full bg-[#fafafa] transition-transform duration-500 ease-out group-hover:translate-y-0" />
+
+            <span className="relative z-10 inline-flex items-center gap-2 transition-colors duration-500 group-hover:text-[#171717]">
+              <Users size={16} />
+              Create group
+            </span>
           </button>
         }
       />
