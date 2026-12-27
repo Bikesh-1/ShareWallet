@@ -284,30 +284,6 @@ export default function Dashboard() {
         onNavigate={setPage}
       />
     );
-    if (page === "home__unused") return <div className="space-y-7">
-      <div className="rounded-2xl border border-[#E5E7EB] bg-gradient-to-br from-[#15142b] to-[#FFFFFF] p-6 sm:p-8">
-        <p className="text-sm text-zinc-500">Welcome back,</p>
-        <h1 className="mt-1 text-3xl font-bold text-[#171717]">{profile?.name || "ShareWallet member"}</h1>
-        <p className="mt-2 max-w-xl text-sm text-zinc-500">Your savings, groups and contributions — all in one place.</p>
-        <div className="mt-5 inline-flex items-center gap-2 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-xs text-zinc-300">Customer ID <span className="font-mono text-[#171717]">{profile?.user?.coustumerId || "—"}</span></div>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="My Groups" value={String(groups.length)} detail="Groups you are a member of" icon={Users} />
-        <StatCard label="Friends" value={String(friends.length)} detail="Connected friends" icon={UserRound} />
-        <StatCard label="Contributions Paid" value={money(totalContributed)} detail="Successful contribution transactions" icon={Wallet} />
-        <StatCard label="Pending Payments" value={String(pendingTransactions.length)} detail={money(pendingTransactions.reduce((s, t) => s + Number(t.amount || 0), 0)) + " awaiting status"} icon={Clock3} />
-      </div>
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-        <section className="rounded-xl border border-stone-200 bg-white p-5">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-[#171717]">Your Groups</h2>
-            <button onClick={() => setPage("group")} className="text-sm text-[#166534]">View all</button>
-          </div>
-          {groupsLoading ? <p className="text-sm text-zinc-500">Loading groups…</p> : groupsError ? <p className="text-sm text-red-400">{groupError.message}</p> : groups.length ? <div className="space-y-3">{groups.slice(0, 4).map((group: any) => <div key={group.id} className="flex items-center justify-between rounded-xl border border-[#E5E7EB] p-3"><div><p className="font-medium text-[#171717]">{group.groupName}</p><p className="mt-1 text-xs text-zinc-500">{group.groupmember?.length || 0} members · {money(Number(group.monthlyContribution || 0))}/month</p></div><button onClick={() => router.push(`/group/${group.groupCode}`)} className="rounded-lg bg-[#15803D] px-3 py-2 text-xs font-semibold text-white">Open</button></div>)}</div> : <EmptyState title="No groups yet" detail="Create a savings group or join one with your friends." />}</section>
-        <section className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5"><div className="mb-4 flex items-center justify-between"><h2 className="text-lg font-semibold text-[#171717]">Recent Activity</h2><button onClick={() => setPage("activity")} className="text-sm text-[#166534]">View all</button></div>{transactionsLoading ? <p className="text-sm text-zinc-500">Loading activity…</p> : transactionRows(transactions.slice(0, 3))}</section>
-      </div>
-    </div>;
-
     if (page === "group") return <div>
       <PanelHeader title="Your Groups" description="Manage your savings groups, review contributions and open group workspaces." action={<button onClick={() => router.push("/creategroup")} className="inline-flex items-center gap-2 rounded-md bg-black px-4 py-2.5 text-sm font-semibold text-white"><Plus size={16} /> Create Group</button>} />
       <div className="mb-5 flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-3"><Search size={17} className="text-zinc-500" /><input value={groupSearch} onChange={(e) => setGroupSearch(e.target.value)} placeholder="Search by group name or code…" className="w-full bg-transparent py-3 text-sm text-[#171717] outline-none placeholder:text-zinc-600" /></div>
