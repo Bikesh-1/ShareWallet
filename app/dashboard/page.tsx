@@ -499,33 +499,76 @@ export default function Dashboard() {
           {renderContent()}
         </main>
 
-        <nav
-          aria-label="Dashboard navigation"
-          className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-24px)] max-w-max -translate-x-1/2 rounded-full border border-stone-200/80 bg-white/90 p-2 shadow-[0_12px_45px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+        
+<nav
+  aria-label="Dashboard navigation"
+  className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-24px)] max-w-max -translate-x-1/2 rounded-full border border-stone-200/20 bg-[#121212] p-2 shadow-[0_12px_45px_rgba(0,0,0,0.25)] backdrop-blur-xl"
+>
+  <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    {menuItems.map((item) => {
+      const Icon = item.icon;
+      const isActive = page === item.id;
+
+      return (
+        <button
+          key={item.id}
+          type="button"
+          onClick={() => setPage(item.id)}
+          data-tour={`nav-${item.id}`}
+          aria-current={isActive ? "page" : undefined}
+          title={item.label}
+          className={`
+            group relative isolate flex shrink-0 items-center gap-2
+            overflow-hidden rounded-full px-3 py-3
+            text-xs font-medium
+            transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
+            sm:px-4
+            ${
+              isActive
+                ? "text-black"
+                : "text-white hover:text-black"
+            }
+          `}
         >
-          <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {menuItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setPage(item.id)}
-                  data-tour={`nav-${item.id}`}
-                  aria-current={page === item.id ? "page" : undefined}
-                  title={item.label}
-                  className={`flex shrink-0 items-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-300 sm:px-4 ${page === item.id
-                      ? "bg-[#121212] text-white shadow-md"
-                      : "text-stone-500 hover:bg-stone-100 hover:text-black"
-                    }`}
-                >
-                  <Icon size={18} strokeWidth={2} />
-                  <span className="hidden sm:inline">{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
+          {/* Sliding active background */}
+          <span
+            className={`
+              absolute inset-0 -z-10 rounded-full
+              bg-[#D8CCFF]
+              transition-all duration-500
+              ease-[cubic-bezier(0.22,1,0.36,1)]
+              ${
+                isActive
+                  ? "scale-100 opacity-100"
+                  : "scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100"
+              }
+            `}
+          />
+
+          {/* Icon */}
+          <Icon
+            size={18}
+            strokeWidth={2}
+            className={`
+              relative z-10 transition-transform duration-500
+              ${
+                isActive
+                  ? "scale-110"
+                  : "group-hover:scale-110"
+              }
+            `}
+          />
+
+          {/* Label */}
+          <span className="relative z-10 hidden sm:inline">
+            {item.label}
+          </span>
+        </button>
+      );
+    })}
+  </div>
+</nav>
+
       </div>
       <DashboardTour />
     </div>
