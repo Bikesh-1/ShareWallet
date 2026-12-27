@@ -1,0 +1,221 @@
+"use client";
+
+import { useMemo } from "react";
+import { useRouter } from "next/navigation";
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  Bell,
+  CalendarClock,
+  CheckCircle2,
+  ChevronRight,
+  Clock3,
+  CreditCard,
+  Users,
+  Wallet,
+} from "lucide-react";
+import PanelHeader from "./PanelHeader";
+import StatCard from "./StatCard";
+import EmptyState from "./EmptyState";
+
+type Transaction = {
+  id: string;
+  amount: number | string;
+  type: "CONTRIBUTION" | "PAYOUT" | "REFUND" | "LOAN_REPAYMENT";
+  status: "PENDING" | "SUCCESS" | "FAILED" | "REFUNDED";
+  createdAt: string;
+  group?: { groupName?: string; groupCode?: string } | null;
+  request?: { reason?: string; month?: string } | null;
+};
+
+type Group = {
+  id: string;
+  groupName: string;
+  groupCode: string;
+  description?: string | null;
+  monthlyContribution?: number | string;
+  totalAmount?: number | string;
+  dueDate?: string | null;
+  groupmember?: unknown[];
+};
+
+type Notification = { id: string; title: string; message: string; read: boolean; createdAt: string };
+
+type Profile = {
+  name?: string;
+  mobileNumber?: string;
+  user?: { coustumerId?: string; walletBalance?: number | string; email?: string };
+};
+
+type OverviewSectionProps = {
+  profile?: Profile | null;
+  groups: Group[];
+  friends: unknown[];
+  transactions: Transaction[];
+  notifications: Notification[];
+  loading: boolean;
+  onNavigate: (page: string) => void;
+};
+
+const money = (value: number) =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value || 0);
+
+function StatusPill({ status }: { status: Transaction["status"] }) {
+  const styles: Record<Transaction["status"], string> = {
+    SUCCESS: "bg-zinc-900 text-white",
+    PENDING: "bg-amber-50 text-amber-800",
+    FAILED: "bg-red-50 text-red-700",
+    REFUNDED: "bg-zinc-100 text-zinc-700",
+  };
+  const label = status === "SUCCESS" ? "Completed" : status === "PENDING" ? "Pending" : status === "FAILED" ? "Failed" : "Refunded";
+  return <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${styles[status]}`}>{label}</span>;
+}
+
+function TransactionRow({ item }: { item: Transaction }) {
+  const Icon = item.type === "CONTRIBUTION" ? ArrowUpRight : item.type === "PAYOUT" ? ArrowDownLeft : CreditCard;
+  const title = item.type === "CONTRIBUTION"
+    ? "Contribution"
+    : item.type === "PAYOUT"
+      ? "Payout received"
+      : item.type === "LOAN_REPAYMENT"
+        ? "Loan repayment"
+        : "Refund";
+  return (
+    <div className="flex items-center gap-3 border-b border-zinc-100 py-3 last:border-0">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700"><Icon size={16} /></span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-medium text-zinc-900">{title}</p>
+        <p className="mt-0.5 truncate text-xs text-zinc-500">{item.group?.groupName || item.request?.reason || "ShareWallet transaction"} · {new Date(item.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })}</p>
+      </div>
+      <div className="shrink-0 text-right">
+        <p className="text-sm font-semibold tabular-nums text-zinc-900">{money(Number(item.amount || 0))}</p>
+        <div className="mt-1"><StatusPill status={item.status} /></div>
+      </div>
+    </div>
+  );
+}
+
+export default function OverviewSection({
+  profile,
+  groups,
+  friends,
+  transactions,
+  notifications,
+  loading,
+  onNavigate,
+}: OverviewSectionProps) {
+  const router = useRouter();
+  const totals = useMemo(() => {
+    const successful = transactions.filter((item) => item.status === "SUCCESS");
+    const pending = transactions.filter((item) => item.status === "PENDING");
+    return {
+      contributions: successful.filter((item) => item.type === "CONTRIBUTION").reduce((sum, item) => sum + Number(item.amount || 0), 0),
+      payouts: successful.filter((item) => item.type === "PAYOUT").reduce((sum, item) => sum + Number(item.amount || 0), 0),
+      pendingCount: pending.length,
+      pendingAmount: pending.reduce((sum, item) => sum + Number(item.amount || 0), 0),
+    };
+  }, [transactions]);
+
+  const customerId = profile?.user?.coustumerId || "—";
+  const walletBalance = Number(profile?.user?.walletBalance || 0);
+  const unreadCount = notifications.filter((item) => !item.read).length;
+
+  return (
+    <div className="space-y-7">
+      <PanelHeader
+        eyebrow="YOUR FINANCIAL SPACE"
+        title={`Welcome back${profile?.name ? `, ${profile.name.split(" ")[0]}` : ""}.`}
+        description="A clear view of your shared savings, wallet and recent activity."
+        action={
+          <button onClick={() => router.push("/creategroup")} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-black px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800">
+            <Users size={16} /> Create group
+          </button>
+        }
+      />
+
+      <section className="grid gap-4 rounded-xl border border-zinc-200 bg-white p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
+        <div className="min-w-0">
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500"><Wallet size={15} /> Personal wallet balance</p>
+          <p className="mt-3 text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">{money(walletBalance)}</p>
+          <p className="mt-2 text-xs text-zinc-500">Available balance in your ShareWallet account</p>
+        </div>
+        <div className="border-t border-zinc-200 pt-4 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Your customer ID</p>
+          <p className="mt-2 font-mono text-sm font-semibold tracking-wide text-zinc-900">{customerId}</p>
+          <button
+            type="button"
+            onClick={async () => {
+              if (customerId === "—") return;
+              try {
+                await navigator.clipboard.writeText(customerId);
+                const { toast } = await import("sonner");
+                toast.success("Customer ID copied");
+              } catch {
+                const { toast } = await import("sonner");
+                toast.error("Could not copy customer ID");
+              }
+            }}
+            className="mt-2 text-xs font-semibold text-zinc-700 underline underline-offset-4 hover:text-black"
+          >
+            Copy ID
+          </button>
+        </div>
+      </section>
+
+      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard label="My groups" value={String(groups.length)} detail="Savings groups you belong to" icon={Users} />
+        <StatCard label="Connected friends" value={String(friends.length)} detail="People in your ShareWallet network" icon={Users} />
+        <StatCard label="Total contributions" value={money(totals.contributions)} detail="Successfully paid contributions" icon={ArrowUpRight} />
+        <StatCard label="Pending payments" value={String(totals.pendingCount)} detail={`${money(totals.pendingAmount)} awaiting confirmation`} icon={Clock3} />
+      </section>
+
+      <section className="grid gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)]">
+        <div className="min-w-0 border-y border-zinc-200 bg-white px-4 py-5 sm:px-5">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Shared plans</p><h2 className="mt-1 text-xl font-semibold text-zinc-950">Your groups</h2></div>
+            <button onClick={() => onNavigate("group")} className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-black">View all <ChevronRight size={14} /></button>
+          </div>
+          {loading ? <div className="space-y-3 py-3"><div className="h-14 animate-pulse rounded-lg bg-zinc-100" /><div className="h-14 animate-pulse rounded-lg bg-zinc-100" /></div> : groups.length ? (
+            <div className="divide-y divide-zinc-100">
+              {groups.slice(0, 4).map((group) => (
+                <div key={group.id} className="flex items-center gap-3 py-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700"><Users size={17} /></span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-zinc-900">{group.groupName}</p>
+                    <p className="mt-0.5 text-xs text-zinc-500">{group.groupmember?.length || 0} members · {money(Number(group.monthlyContribution || 0))}/month</p>
+                  </div>
+                  <button onClick={() => router.push(`/group/${group.groupCode}`)} className="rounded-md border border-zinc-200 px-3 py-2 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-50">Open</button>
+                </div>
+              ))}
+            </div>
+          ) : <EmptyState title="No groups yet" detail="Create a group for a shared goal or monthly savings plan." />}
+        </div>
+
+        <div className="min-w-0 border-y border-zinc-200 bg-white px-4 py-5 sm:px-5">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Money movement</p><h2 className="mt-1 text-xl font-semibold text-zinc-950">Recent activity</h2></div>
+            <button onClick={() => onNavigate("activity")} className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-black">All activity <ChevronRight size={14} /></button>
+          </div>
+          {loading ? <div className="space-y-4 py-3"><div className="h-12 animate-pulse bg-zinc-100" /><div className="h-12 animate-pulse bg-zinc-100" /></div> : transactions.length ? (
+            <div>{transactions.slice(0, 5).map((item) => <TransactionRow key={item.id} item={item} />)}</div>
+          ) : <EmptyState title="No activity yet" detail="Your successful and pending transactions will show up here." />}
+        </div>
+      </section>
+
+      <section className="grid gap-4 sm:grid-cols-3">
+        <button onClick={() => onNavigate("payout")} className="flex items-center justify-between border border-zinc-200 bg-white p-4 text-left transition hover:border-zinc-400">
+          <span><span className="block text-xs text-zinc-500">Payouts received</span><strong className="mt-1 block text-lg text-zinc-950">{money(totals.payouts)}</strong></span>
+          <ArrowDownLeft size={18} className="text-zinc-500" />
+        </button>
+        <button onClick={() => onNavigate("notification")} className="flex items-center justify-between border border-zinc-200 bg-white p-4 text-left transition hover:border-zinc-400">
+          <span><span className="block text-xs text-zinc-500">Unread notifications</span><strong className="mt-1 block text-lg text-zinc-950">{unreadCount}</strong></span>
+          <Bell size={18} className="text-zinc-500" />
+        </button>
+        <button onClick={() => onNavigate("contribution")} className="flex items-center justify-between border border-zinc-200 bg-white p-4 text-left transition hover:border-zinc-400">
+          <span><span className="block text-xs text-zinc-500">Contributions completed</span><strong className="mt-1 block text-lg text-zinc-950">{money(totals.contributions)}</strong></span>
+          <CheckCircle2 size={18} className="text-zinc-500" />
+        </button>
+      </section>
+    </div>
+  );
+}
