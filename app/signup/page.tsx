@@ -50,7 +50,7 @@ export default function Signup() {
 
     return (
         <div className="relative min-h-screen w-full overflow-x-hidden bg-[#fafafa] text-black flex items-center">
-            <div className="h-screen w-1/2  flex items-center justify-center">
+            <div className="hidden h-screen w-1/2 items-center justify-center md:flex">
                 <div className="relative w-full h-full min-h-[550px] bg-[#121212] overflow-hidden">
 
                     <Grainient
@@ -101,7 +101,7 @@ export default function Signup() {
 
                 </div>
             </div>
-            <div className="w-1/2 h-screen">
+            <div className="min-h-screen w-full md:w-1/2">
                 
 <main className="relative z-10 flex min-h-screen w-full items-center justify-center px-6 py-10 sm:px-10 lg:px-14">
     <section className="w-full max-w-[480px] text-[#121212]">
