@@ -316,3 +316,53 @@ body {
   font-family: var(--font-anton), sans-serif !important;
   font-weight: 400 !important;
 }
+
+/* Responsive safeguards only — preserve existing page styling. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  pre,
+  code {
+    overflow-wrap: anywhere;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+
+  [role="dialog"],
+  dialog[open] {
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  input,
+  select,
+  textarea {
+    min-width: 0;
+  }
+}
