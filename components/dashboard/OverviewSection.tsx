@@ -6,7 +6,6 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   Bell,
-  CalendarClock,
   CheckCircle2,
   ChevronRight,
   Clock3,
@@ -120,6 +119,18 @@ export default function OverviewSection({
   const walletBalance = Number(profile?.user?.walletBalance || 0);
   const unreadCount = notifications.filter((item) => !item.read).length;
 
+  const copyCustomerId = async () => {
+    if (customerId === "—") return;
+    try {
+      await navigator.clipboard.writeText(customerId);
+      const { toast } = await import("sonner");
+      toast.success("Customer ID copied");
+    } catch {
+      const { toast } = await import("sonner");
+      toast.error("Could not copy customer ID");
+    }
+  };
+
   return (
     <div className="space-y-7">
       <PanelHeader
@@ -133,7 +144,7 @@ export default function OverviewSection({
         }
       />
 
-      <section className="grid gap-4 rounded-xl border border-zinc-200 bg-white p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
+      <section className="grid gap-5 rounded-xl border border-zinc-200 bg-white p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500"><Wallet size={15} /> Personal wallet balance</p>
           <p className="mt-3 text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">{money(walletBalance)}</p>
@@ -142,23 +153,7 @@ export default function OverviewSection({
         <div className="border-t border-zinc-200 pt-4 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Your customer ID</p>
           <p className="mt-2 font-mono text-sm font-semibold tracking-wide text-zinc-900">{customerId}</p>
-          <button
-            type="button"
-            onClick={async () => {
-              if (customerId === "—") return;
-              try {
-                await navigator.clipboard.writeText(customerId);
-                const { toast } = await import("sonner");
-                toast.success("Customer ID copied");
-              } catch {
-                const { toast } = await import("sonner");
-                toast.error("Could not copy customer ID");
-              }
-            }}
-            className="mt-2 text-xs font-semibold text-zinc-700 underline underline-offset-4 hover:text-black"
-          >
-            Copy ID
-          </button>
+          <button type="button" onClick={copyCustomerId} className="mt-2 text-xs font-semibold text-zinc-700 underline underline-offset-4 hover:text-black">Copy ID</button>
         </div>
       </section>
 
@@ -202,7 +197,7 @@ export default function OverviewSection({
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid gap-3 sm:grid-cols-3">
         <button onClick={() => onNavigate("payout")} className="flex items-center justify-between border border-zinc-200 bg-white p-4 text-left transition hover:border-zinc-400">
           <span><span className="block text-xs text-zinc-500">Payouts received</span><strong className="mt-1 block text-lg text-zinc-950">{money(totals.payouts)}</strong></span>
           <ArrowDownLeft size={18} className="text-zinc-500" />
