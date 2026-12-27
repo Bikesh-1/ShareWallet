@@ -16,6 +16,7 @@ import {
 import PanelHeader from "./PanelHeader";
 import StatCard from "./StatCard";
 import EmptyState from "./EmptyState";
+import Grainient from "../Grainient";
 
 type Transaction = {
   id: string;
@@ -80,8 +81,8 @@ function TransactionRow({ item }: { item: Transaction }) {
         ? "Loan repayment"
         : "Refund";
   return (
-    <div className="flex items-center gap-3 border-b border-zinc-100 py-3 last:border-0">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700"><Icon size={16} /></span>
+    <div className="flex items-center gap-3 border-b border-stone-100 py-3 last:border-0">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-zinc-800"><Icon size={16} /></span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium text-zinc-900">{title}</p>
         <p className="mt-0.5 truncate text-xs text-zinc-500">{item.group?.groupName || item.request?.reason || "ShareWallet transaction"} · {new Date(item.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short" })}</p>
@@ -151,16 +152,44 @@ export default function OverviewSection({
         }
       />
 
-      <section className="grid gap-5 rounded-xl border border-zinc-200 bg-white p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
-        <div className="min-w-0">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500"><Wallet size={15} /> Personal wallet balance</p>
-          <p className="mt-3 text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">{money(walletBalance)}</p>
-          <p className="mt-2 text-xs text-zinc-500">Available balance in your ShareWallet account</p>
+      <section className="relative isolate overflow-hidden rounded-xl bg-[#121212] text-white">
+        <div className="absolute inset-0 -z-10 opacity-90">
+          <Grainient
+            dpr={1}
+            style={{ width: "100%", height: "100%" }}
+            colors={["#100b1f", "#241344", "#4f47ea", "#7657f6", "#a78bfa"]}
+            angle={55}
+            flow={0.8}
+            silk={0.35}
+            grainAmount={0.08}
+            type="linear"
+            bands={1}
+            softness={1}
+            scale={1}
+            speed={0.35}
+            grainSize={1.2}
+            grainAnimated
+            contrast={1}
+            saturation={1}
+            variation={0}
+            interactive
+            stir={1}
+            clickSwirl
+            intro
+            lightMode={false}
+          />
         </div>
-        <div className="border-t border-zinc-200 pt-4 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Your customer ID</p>
-          <p className="mt-2 font-mono text-sm font-semibold tracking-wide text-zinc-900">{customerId}</p>
-          <button type="button" onClick={copyCustomerId} className="mt-2 text-xs font-semibold text-zinc-700 underline underline-offset-4 hover:text-black">Copy ID</button>
+        <div className="relative grid gap-6 p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-7">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65"><Wallet size={14} /> Personal wallet balance</p>
+            <p className="mt-3 font-anton text-4xl tracking-wide text-white sm:text-5xl">{money(walletBalance)}</p>
+            <p className="mt-2 text-xs text-white/65">Available balance in your ShareWallet account</p>
+          </div>
+          <div className="border-t border-white/20 pt-4 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">Your customer ID</p>
+            <p className="mt-2 font-mono text-sm font-semibold tracking-wide text-white">{customerId}</p>
+            <button type="button" onClick={copyCustomerId} className="mt-2 text-xs font-semibold text-white underline underline-offset-4 hover:text-white/70">Copy ID</button>
+          </div>
         </div>
       </section>
 
@@ -172,7 +201,7 @@ export default function OverviewSection({
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)]">
-        <div className="min-w-0 border-y border-zinc-200 bg-white px-4 py-5 sm:px-5">
+        <div className="min-w-0 rounded-xl border border-stone-200 bg-white px-4 py-5 sm:px-5">
           <div className="mb-3 flex items-center justify-between gap-3">
             <div><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Shared plans</p><h2 className="mt-1 text-xl font-semibold text-zinc-950">Your groups</h2></div>
             <button onClick={() => onNavigate("group")} className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-black">View all <ChevronRight size={14} /></button>
@@ -181,12 +210,12 @@ export default function OverviewSection({
             <div className="divide-y divide-zinc-100">
               {safeGroups.slice(0, 4).map((group) => (
                 <div key={group.id} className="flex items-center gap-3 py-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700"><Users size={17} /></span>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-zinc-800"><Users size={17} /></span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-zinc-900">{group.groupName}</p>
                     <p className="mt-0.5 text-xs text-zinc-500">{group.groupmember?.length || 0} members · {money(Number(group.monthlyContribution || 0))}/month</p>
                   </div>
-                  <button onClick={() => router.push(`/group/${group.groupCode}`)} className="rounded-md border border-zinc-200 px-3 py-2 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-50">Open</button>
+                  <button onClick={() => router.push(`/group/${group.groupCode}`)} className="rounded-lg border border-stone-200 px-3 py-2 text-xs font-semibold text-zinc-900 transition hover:border-black hover:bg-stone-50">Open</button>
                 </div>
               ))}
             </div>
@@ -205,7 +234,7 @@ export default function OverviewSection({
       </section>
 
       <section className="grid gap-3 sm:grid-cols-3">
-        <button onClick={() => onNavigate("payout")} className="flex items-center justify-between border border-zinc-200 bg-white p-4 text-left transition hover:border-zinc-400">
+        <button onClick={() => onNavigate("payout")} className="flex items-center justify-between rounded-lg border border-stone-200 bg-white p-4 text-left transition hover:border-black hover:bg-stone-50">
           <span><span className="block text-xs text-zinc-500">Payouts received</span><strong className="mt-1 block text-lg text-zinc-950">{money(totals.payouts)}</strong></span>
           <ArrowDownLeft size={18} className="text-zinc-500" />
         </button>
