@@ -456,8 +456,12 @@ export default function Dashboard() {
   };
 
   const renderContent = () => {
-    const Section = sectionComponents[page as keyof typeof sectionComponents] || OverviewSection;
-    return <Section>{renderSectionContent()}</Section>;
+    // OverviewSection needs its live query data as props. Avoid wrapping it
+    // in another instance that receives no data.
+    if (page === "home") return renderSectionContent();
+
+    const Section = sectionComponents[page as keyof typeof sectionComponents];
+    return Section ? <Section>{renderSectionContent()}</Section> : renderSectionContent();
   };
 
   return (
