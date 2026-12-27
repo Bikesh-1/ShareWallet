@@ -1,9 +1,7 @@
 "use client";
 
 import LoginNavbar from "../../components/loginNavbar";
-import Home from "../../components/home";
 import Sidebarmsg from "../../components/sidebarusermsg";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -19,7 +17,10 @@ import { useFriendList } from "@/hooks/useFriendList";
 import { useUserDetails } from "@/hooks/useUserDetails";
 import { createFriend } from "@/services/friend.service";
 import { useRouter } from "next/navigation";
-import HomeSection from "@/components/dashboard/HomeSection";
+import OverviewSection from "@/components/dashboard/OverviewSection";
+import PanelHeader from "@/components/dashboard/PanelHeader";
+import StatCard from "@/components/dashboard/StatCard";
+import EmptyState from "@/components/dashboard/EmptyState";
 import GroupsSection from "@/components/dashboard/GroupsSection";
 import FriendsSection from "@/components/dashboard/FriendsSection";
 import ContributionSection from "@/components/dashboard/ContributionSection";
@@ -272,7 +273,17 @@ export default function Dashboard() {
   ) : <EmptyState title="No transactions yet" detail="Your contribution and payment records will appear here." />;
 
   const renderSectionContent = () => {
-    if (page === "home") return <Home />;
+    if (page === "home") return (
+      <OverviewSection
+        profile={profile}
+        groups={groups as any[]}
+        friends={friends as any[]}
+        transactions={transactions}
+        notifications={notifications}
+        loading={groupsLoading || friendsLoading || transactionsLoading || profileLoading}
+        onNavigate={setPage}
+      />
+    );
     if (page === "home__unused") return <div className="space-y-7">
       <div className="rounded-2xl border border-[#E5E7EB] bg-gradient-to-br from-[#15142b] to-[#FFFFFF] p-6 sm:p-8">
         <p className="text-sm text-zinc-500">Welcome back,</p>
@@ -461,7 +472,7 @@ export default function Dashboard() {
   };
 
   const sectionComponents = {
-    home: HomeSection,
+    home: OverviewSection,
     group: GroupsSection,
     friend: FriendsSection,
     contribution: ContributionSection,
@@ -473,17 +484,17 @@ export default function Dashboard() {
   };
 
   const renderContent = () => {
-    const Section = sectionComponents[page as keyof typeof sectionComponents] || HomeSection;
+    const Section = sectionComponents[page as keyof typeof sectionComponents] || OverviewSection;
     return <Section>{renderSectionContent()}</Section>;
   };
 
   return (
-    <div className="flex h-screen min-h-screen flex-col overflow-hidden bg-[#f4f4f4]">
+    <div className="flex h-screen min-h-screen flex-col overflow-hidden bg-white">
       <LoginNavbar />
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        <aside className="relative z-20 hidden h-full w-[248px] shrink-0 flex-col justify-between border-r border-stone-200 bg-[#f4f4f4] px-4 py-6 lg:flex">
+        <aside className="relative z-20 hidden h-full w-[248px] shrink-0 flex-col justify-between border-r border-zinc-200 bg-white px-4 py-6 lg:flex">
           <div className="flex flex-col gap-1">
-            <p className="mb-5 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">Workspace</p>
+            <p className="mb-5 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">Workspace</p>
             {menuItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -493,7 +504,7 @@ export default function Dashboard() {
                   data-tour={`nav-${item.id}`}
                   className={`flex cursor-pointer items-center gap-3 rounded-md px-3 py-3 text-left text-[13px] font-medium transition-all ${page === item.id
                     ? "bg-black text-white"
-                    : "text-stone-600 hover:bg-white/70 hover:text-stone-950"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
                     }`}
                 >
                   <Icon size={17} />
@@ -505,7 +516,7 @@ export default function Dashboard() {
           <Sidebarmsg />
         </aside>
 
-        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-[#f4f4f4] p-4 pb-24 sm:p-6 sm:pb-24 lg:p-10 lg:pb-10">
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-white p-4 pb-24 sm:p-6 sm:pb-24 lg:p-10 lg:pb-10">
           <div className="mb-6 flex justify-end">
             <button
               type="button"
@@ -518,7 +529,7 @@ export default function Dashboard() {
           {renderContent()}
         </main>
 
-        <nav aria-label="Mobile dashboard navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-stone-200 bg-[#FFFFFF]/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur lg:hidden">
+        <nav aria-label="Mobile dashboard navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-stone-200 bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur lg:hidden">
           {menuItems.slice(0, 5).map((item) => {
             const Icon = item.icon;
             return (
