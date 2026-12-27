@@ -96,28 +96,35 @@ function TransactionRow({ item }: { item: Transaction }) {
 
 export default function OverviewSection({
   profile,
-  groups,
-  friends,
-  transactions,
-  notifications,
+  groups = [],
+  friends = [],
+  transactions = [],
+  notifications = [],
   loading,
   onNavigate,
 }: OverviewSectionProps) {
   const router = useRouter();
+
+  // Queries can briefly return undefined before their first response.
+  // Normalize incoming collections so the overview remains safe while loading.
+  const safeGroups = Array.isArray(groups) ? groups : [];
+  const safeFriends = Array.isArray(friends) ? friends : [];
+  const safeTransactions = Array.isArray(transactions) ? transactions : [];
+  const safeNotifications = Array.isArray(notifications) ? notifications : [];
   const totals = useMemo(() => {
-    const successful = transactions.filter((item) => item.status === "SUCCESS");
-    const pending = transactions.filter((item) => item.status === "PENDING");
+    const successful = safeTransactions.filter((item) => item.status === "SUCCESS");
+    const pending = safeTransactions.filter((item) => item.status === "PENDING");
     return {
       contributions: successful.filter((item) => item.type === "CONTRIBUTION").reduce((sum, item) => sum + Number(item.amount || 0), 0),
       payouts: successful.filter((item) => item.type === "PAYOUT").reduce((sum, item) => sum + Number(item.amount || 0), 0),
       pendingCount: pending.length,
       pendingAmount: pending.reduce((sum, item) => sum + Number(item.amount || 0), 0),
     };
-  }, [transactions]);
+  }, [safeTransactions]);
 
   const customerId = profile?.user?.coustumerId || "—";
   const walletBalance = Number(profile?.user?.walletBalance || 0);
-  const unreadCount = notifications.filter((item) => !item.read).length;
+  const unreadCount = safeNotifications.filter((item) => !item.read).length;
 
   const copyCustomerId = async () => {
     if (customerId === "—") return;
@@ -158,8 +165,8 @@ export default function OverviewSection({
       </section>
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="My groups" value={String(groups.length)} detail="Savings groups you belong to" icon={Users} />
-        <StatCard label="Connected friends" value={String(friends.length)} detail="People in your ShareWallet network" icon={Users} />
+        <StatCard label="My groups" value={String(safeGroups.length)} detail="Savings groups you belong to" icon={Users} />
+        <StatCard label="Connected friends" value={String(safeFriends.length)} detail="People in your ShareWallet network" icon={Users} />
         <StatCard label="Total contributions" value={money(totals.contributions)} detail="Successfully paid contributions" icon={ArrowUpRight} />
         <StatCard label="Pending payments" value={String(totals.pendingCount)} detail={`${money(totals.pendingAmount)} awaiting confirmation`} icon={Clock3} />
       </section>
@@ -170,9 +177,9 @@ export default function OverviewSection({
             <div><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Shared plans</p><h2 className="mt-1 text-xl font-semibold text-zinc-950">Your groups</h2></div>
             <button onClick={() => onNavigate("group")} className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-black">View all <ChevronRight size={14} /></button>
           </div>
-          {loading ? <div className="space-y-3 py-3"><div className="h-14 animate-pulse rounded-lg bg-zinc-100" /><div className="h-14 animate-pulse rounded-lg bg-zinc-100" /></div> : groups.length ? (
+          {loading ? <div className="space-y-3 py-3"><div className="h-14 animate-pulse rounded-lg bg-zinc-100" /><div className="h-14 animate-pulse rounded-lg bg-zinc-100" /></div> : safeGroups.length ? (
             <div className="divide-y divide-zinc-100">
-              {groups.slice(0, 4).map((group) => (
+              {safeGroups.slice(0, 4).map((group) => (
                 <div key={group.id} className="flex items-center gap-3 py-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-700"><Users size={17} /></span>
                   <div className="min-w-0 flex-1">
@@ -191,8 +198,8 @@ export default function OverviewSection({
             <div><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Money movement</p><h2 className="mt-1 text-xl font-semibold text-zinc-950">Recent activity</h2></div>
             <button onClick={() => onNavigate("activity")} className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-black">All activity <ChevronRight size={14} /></button>
           </div>
-          {loading ? <div className="space-y-4 py-3"><div className="h-12 animate-pulse bg-zinc-100" /><div className="h-12 animate-pulse bg-zinc-100" /></div> : transactions.length ? (
-            <div>{transactions.slice(0, 5).map((item) => <TransactionRow key={item.id} item={item} />)}</div>
+          {loading ? <div className="space-y-4 py-3"><div className="h-12 animate-pulse bg-zinc-100" /><div className="h-12 animate-pulse bg-zinc-100" /></div> : safeTransactions.length ? (
+            <div>{safeTransactions.slice(0, 5).map((item) => <TransactionRow key={item.id} item={item} />)}</div>
           ) : <EmptyState title="No activity yet" detail="Your successful and pending transactions will show up here." />}
         </div>
       </section>
