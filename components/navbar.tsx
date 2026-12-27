@@ -110,7 +110,6 @@ export default function Navbar() {
 
         <button className="group relative isolate overflow-hidden bg-black text-[#fafafa] px-4 sm:px-5 py-2 text-sm sm:text-base font-medium transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97]">
           <span className="absolute inset-0 -z-10 translate-y-full bg-[#fafafa] transition-transform duration-500 ease-out group-hover:translate-y-0" />
-
           <span className="relative z-10 inline-flex items-center gap-2 transition-colors duration-500 group-hover:text-[#171717]">
             Get Started →
           </span>

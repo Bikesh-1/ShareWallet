@@ -47,14 +47,14 @@ type Transaction = {
   type: "CONTRIBUTION" | "PAYOUT" | "REFUND" | "LOAN_REPAYMENT";
   status: "PENDING" | "SUCCESS" | "FAILED" | "REFUNDED";
   createdAt: string;
-  group?: { 
-    id: string; 
-    groupName?: string; 
-    groupCode?: string 
+  group?: {
+    id: string;
+    groupName?: string;
+    groupCode?: string
   } | null;
-  request?: { 
-    reason?: string; 
-    month?: string 
+  request?: {
+    reason?: string;
+    month?: string
   } | null;
 };
 
@@ -65,36 +65,36 @@ type NotificationItem = {
   type: string;
   read: boolean;
   createdAt: string;
-  group?: { 
-    id: string; 
-    groupName: string; 
-    groupCode: string 
+  group?: {
+    id: string;
+    groupName: string;
+    groupCode: string
   } | null;
-  request?: { 
-    id: string; 
-    reason: string; 
-    amount: string; 
-    status: string 
+  request?: {
+    id: string;
+    reason: string;
+    amount: string;
+    status: string
   } | null;
 };
 
 const money = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value || 0);
 
-function PanelHeader({ 
-  title, 
-  description, 
-  action 
-}: { 
-  title: string; 
-  description: string; 
-  action?: React.ReactNode 
+function PanelHeader({
+  title,
+  description,
+  action
+}: {
+  title: string;
+  description: string;
+  action?: React.ReactNode
 }) {
   return (
     <div className="mb-8 flex flex-col gap-4 border-b border-stone-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-stone-500">
           ShareWallet
-          </p>
+        </p>
         <h1 className="font-serif text-4xl font-medium tracking-tight text-stone-950 sm:text-5xl">{title}</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-500">{description}</p>
       </div>
@@ -103,23 +103,23 @@ function PanelHeader({
   );
 }
 
-function StatCard({ 
-  label, 
-  value, 
-  detail, 
-  icon: Icon 
-}: { 
-  label: string; 
-  value: string; 
-  detail: string; 
-  icon: any 
+function StatCard({
+  label,
+  value,
+  detail,
+  icon: Icon
+}: {
+  label: string;
+  value: string;
+  detail: string;
+  icon: any
 }) {
   return (
     <div className="border-y border-stone-200 bg-white px-5 py-5">
       <div className="flex items-center justify-between">
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-stone-500">{label}</p>
         <span className="rounded-lg bg-stone-100 p-2 text-stone-800">
-        <Icon size={19} />
+          <Icon size={19} />
         </span>
       </div>
       <p className="mt-4 font-serif text-3xl font-medium text-stone-950">{value}</p>
@@ -128,23 +128,23 @@ function StatCard({
   );
 }
 
-function EmptyState({ 
-  title, 
-  detail 
-}: { 
-  title: string; 
-  detail: string 
+function EmptyState({
+  title,
+  detail
+}: {
+  title: string;
+  detail: string
 }) {
   return <div className="border-y border-dashed border-stone-300 px-6 py-14 text-center">
     <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-stone-100 text-stone-700">
       <Wallet size={21} />
-      </div>
+    </div>
     <h3 className="font-semibold text-[#171717]">
       {title}
-      </h3>
-      <p className="mt-1 text-sm text-zinc-500">
-        {detail}
-        </p>
+    </h3>
+    <p className="mt-1 text-sm text-zinc-500">
+      {detail}
+    </p>
   </div>;
 }
 
@@ -171,19 +171,19 @@ export default function Dashboard() {
   });
   const transactionsError = transactionsQueryError?.message || "";
 
-  const { 
+  const {
     data: notifications = [], isPending: notificationsLoading, error: notificationsQueryError } = useQuery<NotificationItem[]>({
-    queryKey: ["notifications"],
-    queryFn: async () => {
-      const response = await fetch("/api/notifications", { cache: "no-store" });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Could not load notifications");
-      return data.notifications || [];
-    },
-    staleTime: 5_000,
-    refetchInterval: 15_000,
-    refetchIntervalInBackground: false,
-  });
+      queryKey: ["notifications"],
+      queryFn: async () => {
+        const response = await fetch("/api/notifications", { cache: "no-store" });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not load notifications");
+        return data.notifications || [];
+      },
+      staleTime: 5_000,
+      refetchInterval: 15_000,
+      refetchIntervalInBackground: false,
+    });
   const notificationsError = notificationsQueryError?.message || "";
 
   const { data: groups = [], isPending: groupsLoading, isError: groupsError, error: groupError } = useGroupDetails();
@@ -381,9 +381,17 @@ export default function Dashboard() {
     if (page === "profile") return <div className="space-y-6">
       <PanelHeader title="My Profile" description="Your ShareWallet account identity and personal details." />
       {profileLoading ? (
-        <div className="max-w-3xl animate-pulse rounded-2xl border border-zinc-200 bg-white p-6"><div className="h-14 w-14 rounded-xl bg-zinc-100" /><div className="mt-5 h-5 w-40 rounded bg-zinc-100" /><div className="mt-8 grid gap-3 sm:grid-cols-2">{[1, 2, 3, 4].map((item) => <div key={item} className="h-16 rounded-xl bg-zinc-100" />)}</div></div>
+        <div className="max-w-3xl animate-pulse rounded-2xl border border-zinc-200 bg-white p-6">
+          <div className="h-14 w-14 rounded-xl bg-zinc-100" />
+          <div className="mt-5 h-5 w-40 rounded bg-zinc-100" />
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {[1, 2, 3, 4].map((item) => <div key={item} className="h-16 rounded-xl bg-zinc-100" />
+            )}
+          </div>
+        </div>
       ) : profileError ? (
-        <div className="max-w-3xl rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">{profileErrorObj?.message || "Unable to load profile details."}</div>
+        <div className="max-w-3xl rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">{profileErrorObj?.message || "Unable to load profile details."}
+        </div>
       ) : profile ? (
         <section className="max-w-3xl overflow-hidden rounded-2xl border border-zinc-200 bg-white">
           <div className="flex flex-col gap-5 border-b border-zinc-200 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-7">
@@ -426,9 +434,28 @@ export default function Dashboard() {
     return <div>
       <PanelHeader title="Settings" description="Account access and security controls." />
       <div className="max-w-2xl space-y-4">
-        <div className="flex items-start gap-4 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5"><ShieldCheck className="mt-1 text-emerald-400" size={22} /><div><h2 className="font-semibold text-[#171717]">Account security</h2><p className="mt-1 text-sm text-zinc-500">Your account uses the existing authenticated ShareWallet session. Sign out when you finish using a shared device.</p></div></div>
-        <div className="flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="font-semibold text-[#171717]">Sign out</h2><p className="mt-1 text-sm text-zinc-500">End your current ShareWallet session on this device.</p></div><button onClick={() => signOut({ callbackUrl: "/signin" })} className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-2.5 text-sm font-semibold text-red-300"><LogOut size={16} /> Sign out</button></div>
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="font-semibold text-[#171717]">Change password</h2><p className="mt-1 text-sm text-zinc-500">Update your password after confirming your current password.</p></div><a href="/change-password" className="inline-flex items-center justify-center rounded-xl bg-[#15803D] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#166534]">Change password</a></div>
+        <div className="flex items-start gap-4 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5">
+          <ShieldCheck className="mt-1 text-emerald-400" size={22} />
+          <div>
+            <h2 className="font-semibold text-[#171717]">Account security</h2>
+            <p className="mt-1 text-sm text-zinc-500">Your account uses the existing authenticated ShareWallet session. Sign out when you finish using a shared device.</p>
+          </div>
+        </div>
+        <div className="flex flex-col gap-4 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-semibold text-[#171717]">Sign out</h2>
+            <p className="mt-1 text-sm text-zinc-500">End your current ShareWallet session on this device.</p>
+          </div>
+          <button onClick={() => signOut({ callbackUrl: "/signin" })} className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-2.5 text-sm font-semibold text-red-300">
+            <LogOut size={16} /> Sign out</button>
+        </div>
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-semibold text-[#171717]">Change password</h2>
+            <p className="mt-1 text-sm text-zinc-500">Update your password after confirming your current password.</p>
+          </div>
+          <a href="/change-password" className="inline-flex items-center justify-center rounded-xl bg-[#15803D] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#166534]">Change password</a>
+        </div>
       </div>
     </div>;
   };
@@ -451,10 +478,10 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="flex h-screen min-h-screen flex-col overflow-hidden bg-[#FFFFFF]">
+    <div className="flex h-screen min-h-screen flex-col overflow-hidden bg-[#f4f4f4]">
       <LoginNavbar />
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        <aside className="relative z-20 hidden h-full w-[248px] shrink-0 flex-col justify-between border-r border-stone-200 bg-[#FFFFFF] px-4 py-6 lg:flex">
+        <aside className="relative z-20 hidden h-full w-[248px] shrink-0 flex-col justify-between border-r border-stone-200 bg-[#f4f4f4] px-4 py-6 lg:flex">
           <div className="flex flex-col gap-1">
             <p className="mb-5 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500">Workspace</p>
             {menuItems.map((item) => {
@@ -478,7 +505,7 @@ export default function Dashboard() {
           <Sidebarmsg />
         </aside>
 
-        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-[#FFFFFF] p-4 pb-24 sm:p-6 sm:pb-24 lg:p-10 lg:pb-10">
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-[#f4f4f4] p-4 pb-24 sm:p-6 sm:pb-24 lg:p-10 lg:pb-10">
           <div className="mb-6 flex justify-end">
             <button
               type="button"

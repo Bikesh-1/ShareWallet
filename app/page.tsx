@@ -107,7 +107,6 @@ export default function Home() {
 
             {/* Buttons */}
             <div className="flex flex-col min-[400px]:flex-row items-center justify-center gap-4 mt-7 sm:mt-9 w-full sm:w-auto">
-
               <button className="group relative isolate overflow-hidden bg-[#171717] text-white px-5 py-2.5 text-sm sm:text-base md:text-[17px] font-medium transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97]">
                 <span className="absolute inset-0 -z-10 translate-y-full bg-[#fafafa] transition-transform duration-500 ease-out group-hover:translate-y-0" />
                 <span className="relative z-10 transition-colors duration-500 group-hover:text-black">

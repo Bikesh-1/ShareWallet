@@ -106,19 +106,27 @@ export default function LoginNavbar() {
           <button
             type="button"
             onClick={() => router.push("/group-draft")}
-            className="hidden items-center justify-center gap-2 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] px-3 py-2.5 text-sm font-semibold text-[#171717] transition hover:bg-[#E5E7EB] sm:inline-flex"
+            className="group relative isolate overflow-hidden bg-black text-white px-4 sm:px-5 py-2 text-sm sm:text-base font-medium transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97] border border-[#121212]"
           >
-            <MessageCircle size={16} />
+            <span className="absolute inset-0 -z-10 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />
+            <span className="relative z-10 inline-flex items-center gap-2 transition-colors duration-500 group-hover:text-[#171717]">
+                <MessageCircle size={16} />
             Discussions
+            </span>
+            
           </button>
           <button
             type="button"
             onClick={() => router.push("/creategroup")}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-black px-3 py-2.5 text-sm font-semibold text-white transition  sm:px-4"
+            className="group relative isolate overflow-hidden bg-black text-[#fafafa] px-4 sm:px-5 py-2 text-sm sm:text-base font-medium transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97] border border-[#121212]"
           >
-            <Plus size={16} />
+            <span className="absolute inset-0 -z-10 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />
+            <span className="relative z-10 inline-flex items-center gap-2 transition-colors duration-500 group-hover:text-[#171717]">
+                <Plus size={16} />
             <span className="hidden xs:inline sm:inline">Create Group</span>
             <span className="sm:hidden">Create</span>
+            </span>
+            
           </button>
           <button
             type="button"
