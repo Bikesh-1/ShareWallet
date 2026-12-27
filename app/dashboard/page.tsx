@@ -5,12 +5,7 @@ import { useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import {
-  House, Users, Wallet, Activity, UserRound, Settings, Bell,
-  Search, Plus, ExternalLink, RefreshCw,
-  CheckCircle2, Clock3, XCircle, ArrowDownLeft, ArrowUpRight,
-  ShieldCheck, LogOut, UserPlus, CreditCard, Compass
-} from "lucide-react";
+import { House, Users, Wallet, Activity, UserRound, Settings, Bell, Search, Plus, ExternalLink, RefreshCw, CheckCircle2, Clock3, XCircle, ArrowDownLeft, ArrowUpRight, ShieldCheck, LogOut, UserPlus, CreditCard, Compass } from "lucide-react";
 import { useGroupDetails } from "@/hooks/useGroupDetails";
 import { useFriendList } from "@/hooks/useFriendList";
 import { useUserDetails } from "@/hooks/useUserDetails";
@@ -77,11 +72,7 @@ type NotificationItem = {
 
 const money = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value || 0);
 
-function PanelHeader({
-  title,
-  description,
-  action
-}: {
+function PanelHeader({ title, description, action }: {
   title: string;
   description: string;
   action?: React.ReactNode
@@ -100,12 +91,7 @@ function PanelHeader({
   );
 }
 
-function StatCard({
-  label,
-  value,
-  detail,
-  icon: Icon
-}: {
+function StatCard({ label, value, detail, icon: Icon }: {
   label: string;
   value: string;
   detail: string;
@@ -125,10 +111,7 @@ function StatCard({
   );
 }
 
-function EmptyState({
-  title,
-  detail
-}: {
+function EmptyState({ title, detail }: {
   title: string;
   detail: string
 }) {
@@ -250,7 +233,9 @@ export default function Dashboard() {
 
   const transactionStatus = (status: string) => {
     const style = status === "SUCCESS" ? "text-emerald-400 bg-emerald-400/10" : status === "FAILED" ? "text-red-400 bg-red-400/10" : status === "REFUNDED" ? "text-orange-300 bg-orange-300/10" : "text-amber-300 bg-amber-300/10";
+
     const Icon = status === "SUCCESS" ? CheckCircle2 : status === "FAILED" ? XCircle : Clock3;
+
     return <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs ${style}`}><Icon size={13} />{status}</span>;
   };
 
@@ -259,10 +244,24 @@ export default function Dashboard() {
       {items.map((item) => (
         <div key={item.id} className="flex flex-col gap-3 border-b border-[#E5E7EB] p-4 last:border-0 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <span className="rounded-lg bg-stone-100 p-3 text-stone-800">{item.type === "CONTRIBUTION" ? <ArrowUpRight size={18} /> : item.type === "PAYOUT" ? <ArrowDownLeft size={18} /> : <RefreshCw size={18} />}</span>
-            <div><p className="font-medium text-[#171717]">{item.type === "PAYOUT" && item.request ? "Money request received" : item.type === "LOAN_REPAYMENT" ? "Loan repayment sent" : item.type.charAt(0) + item.type.slice(1).toLowerCase()}</p><p className="mt-1 text-xs text-zinc-500">{item.group?.groupName || item.request?.reason || "ShareWallet transaction"} · {new Date(item.createdAt).toLocaleString()}</p></div>
+            <span className="rounded-lg bg-stone-100 p-3 text-stone-800">
+              {item.type === "CONTRIBUTION" ? <ArrowUpRight size={18} /> : item.type === "PAYOUT" ? <ArrowDownLeft size={18} /> : <RefreshCw size={18} />}
+            </span>
+            <div>
+              <p className="font-medium text-[#171717]">
+                {item.type === "PAYOUT" && item.request ? "Money request received" : item.type === "LOAN_REPAYMENT" ? "Loan repayment sent" : item.type.charAt(0) + item.type.slice(1).toLowerCase()}
+              </p>
+              <p className="mt-1 text-xs text-zinc-500">
+                {item.group?.groupName || item.request?.reason || "ShareWallet transaction"} · {new Date(item.createdAt).toLocaleString()}
+              </p>
+            </div>
           </div>
-          <div className="flex items-center justify-between gap-4 sm:justify-end"><span className="font-semibold text-[#171717]">{money(Number(item.amount || 0))}</span>{transactionStatus(item.status)}</div>
+          <div className="flex items-center justify-between gap-4 sm:justify-end">
+            <span className="font-semibold text-[#171717]">
+              {money(Number(item.amount || 0))}
+            </span>
+            {transactionStatus(item.status)}
+          </div>
         </div>
       ))}
     </div>
@@ -281,8 +280,23 @@ export default function Dashboard() {
       />
     );
     if (page === "group") return <div>
-      <PanelHeader title="Your Groups" description="Manage your savings groups, review contributions and open group workspaces." action={<button onClick={() => router.push("/creategroup")} className="inline-flex items-center gap-2 rounded-md bg-black px-4 py-2.5 text-sm font-semibold text-white"><Plus size={16} /> Create Group</button>} />
-      <div className="mb-5 flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-3"><Search size={17} className="text-zinc-500" /><input value={groupSearch} onChange={(e) => setGroupSearch(e.target.value)} placeholder="Search by group name or code…" className="w-full bg-transparent py-3 text-sm text-[#171717] outline-none placeholder:text-zinc-600" /></div>
+      <PanelHeader
+        title="Your Groups" description="Manage your savings groups, review contributions and open group workspaces." action={
+          <button
+            onClick={() => router.push("/creategroup")}
+            className="inline-flex items-center gap-2 rounded-md bg-black px-4 py-2.5 text-sm font-semibold text-white">
+            <Plus size={16} />
+            Create Group
+          </button>
+        } />
+      <div className="mb-5 flex items-center gap-2 rounded-lg border border-stone-200 bg-white px-3">
+        <Search size={17} className="text-zinc-500" />
+        <input
+          value={groupSearch}
+          onChange={(e) => setGroupSearch(e.target.value)}
+          placeholder="Search by group name or code…"
+          className="w-full bg-transparent py-3 text-sm text-[#171717] outline-none placeholder:text-zinc-600" />
+      </div>
       {groupsLoading ? <p className="text-zinc-500">Loading groups…</p> : groupsError ? <p className="text-red-400">{groupError.message}</p> : filteredGroups.length ? <div className="grid gap-4 lg:grid-cols-2">{filteredGroups.map((group: any) => <article key={group.id} className="rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF] p-5"><div className="flex items-start justify-between gap-3"><div><h2 className="text-lg font-semibold text-[#171717]">{group.groupName}</h2><p className="mt-1 text-xs text-zinc-500">Code: {group.groupCode}</p></div><span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs text-emerald-300">Joined</span></div><p className="mt-4 min-h-10 text-sm text-zinc-500">{group.description || "No group description added."}</p><div className="my-4 grid grid-cols-2 gap-3"><div className="rounded-xl bg-[#F8FAFC] p-3"><p className="text-xs text-zinc-500">Monthly contribution</p><p className="mt-1 font-semibold text-[#171717]">{money(Number(group.monthlyContribution || 0))}</p></div><div className="rounded-xl bg-[#F8FAFC] p-3"><p className="text-xs text-zinc-500">Total contributions</p><p className="mt-1 font-semibold text-[#171717]">{money(Number(group.totalAmount || 0))}</p></div><div className="rounded-xl bg-[#F8FAFC] p-3"><p className="text-xs text-zinc-500">Members</p><p className="mt-1 font-semibold text-[#171717]">{group.groupmember?.length || 0}</p></div><div className="rounded-xl bg-[#F8FAFC] p-3"><p className="text-xs text-zinc-500">Monthly due date</p><p className="mt-1 font-semibold text-[#171717]">{group.dueDate ? new Date(group.dueDate).toLocaleDateString() : "Not set"}</p></div></div><button onClick={() => router.push(`/group/${group.groupCode}`)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#15803D] py-2.5 text-sm font-semibold text-[#171717]">Open group workspace <ExternalLink size={15} /></button></article>)}</div> : <EmptyState title="No matching groups" detail="Try another search or create a new savings group." />}
     </div>;
 
@@ -500,11 +514,10 @@ export default function Dashboard() {
                   data-tour={`nav-${item.id}`}
                   aria-current={page === item.id ? "page" : undefined}
                   title={item.label}
-                  className={`flex shrink-0 items-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-300 sm:px-4 ${
-                    page === item.id
+                  className={`flex shrink-0 items-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-300 sm:px-4 ${page === item.id
                       ? "bg-[#121212] text-white shadow-md"
                       : "text-stone-500 hover:bg-stone-100 hover:text-black"
-                  }`}
+                    }`}
                 >
                   <Icon size={18} strokeWidth={2} />
                   <span className="hidden sm:inline">{item.label}</span>
