@@ -40,7 +40,6 @@ export default function Section1() {
     return () => ctx.revert();
   }, []);
 
-  // Infinite Scroller Animation
   useEffect(() => {
     const ticker = tickerRef.current;
     if (!ticker) return;
@@ -71,62 +70,44 @@ export default function Section1() {
   return (
     <div
       ref={sectionRef}
-      className="w-full min-h-screen bg-[#fafafa] flex items-center justify-center flex-col overflow-hidden relative uppercase font-anton font-bold text-5xl sm:text-6xl md:text-8xl lg:text-9xl text-[#121212] tracking-wide px-4"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[#fafafa] px-3 pb-36 pt-12 text-3xl font-anton font-bold uppercase tracking-wide text-[#121212] min-[390px]:text-4xl sm:px-4 sm:text-6xl md:text-8xl lg:text-9xl"
     >
-      <div className="absolute bottom-12 left-0 w-full overflow-hidden">
-        <p className="text-sm font-sans font-normal normal-case text-[#777] text-center mb-6">
+      <div className="absolute bottom-8 left-0 w-full overflow-hidden sm:bottom-12">
+        <p className="mb-4 px-3 text-center font-sans text-xs font-normal normal-case text-[#777] sm:mb-6 sm:text-sm">
           Everything you need to save better, together.
         </p>
 
         <div ref={tickerRef} className="flex w-max items-center">
           {[0, 1].map((group) => (
-            <div key={group} className="flex shrink-0 items-center gap-16 md:gap-24 pr-16 md:pr-24 justify-center p-2 ">
+            <div key={group} className="flex shrink-0 items-center justify-center gap-8 pr-8 sm:gap-16 sm:pr-16 md:gap-24 md:pr-24">
               {tickerItems.map((item, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-4 whitespace-nowrap"
-                >
-                  <span className="text-4xl md:text-5xl">
-                    {item.emoji}
-                  </span>
-
-                  <span className=" font-sans font-semibold text-2xl md:text-4xl tracking-tight text-[#777] normal-case">
+                <div key={i} className="flex items-center gap-3 whitespace-nowrap sm:gap-4">
+                  <span className="text-3xl sm:text-4xl md:text-5xl">{item.emoji}</span>
+                  <span className="font-sans text-lg font-semibold normal-case tracking-tight text-[#777] sm:text-2xl md:text-4xl">
                     {item.text}
                   </span>
                 </div>
               ))}
             </div>
           ))}
-        </div> 
-
-
-
-
-        
+        </div>
       </div>
-      <h1 className="flex flex-wrap justify-center gap-x-[0.22em] overflow-hidden">
+
+      <h1 className="flex max-w-full flex-wrap justify-center gap-x-[0.22em] overflow-hidden text-center">
         {heading1.split(" ").map((word, i) => (
           <span key={i} className="inline-block overflow-hidden">
-            <span className="reveal-text inline-block">
-              {word}
-            </span>
+            <span className="reveal-text inline-block">{word}</span>
           </span>
         ))}
       </h1>
 
-      {/* Second Heading */}
-      <h1 className="flex flex-wrap justify-center gap-x-[0.22em] overflow-hidden">
+      <h1 className="flex max-w-full flex-wrap justify-center gap-x-[0.22em] overflow-hidden text-center">
         {heading2.split(" ").map((word, i) => (
           <span key={i} className="inline-block overflow-hidden">
-            <span className="reveal-text inline-block">
-              {word}
-            </span>
+            <span className="reveal-text inline-block">{word}</span>
           </span>
         ))}
       </h1>
-
-      {/* Infinite Scroller */}
-      
     </div>
   );
 }
