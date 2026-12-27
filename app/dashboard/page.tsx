@@ -1,7 +1,6 @@
 "use client";
 
 import LoginNavbar from "../../components/loginNavbar";
-import Sidebarmsg from "../../components/sidebarusermsg";
 import { useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -468,31 +467,7 @@ export default function Dashboard() {
     <div className="flex h-screen min-h-screen flex-col overflow-hidden bg-white">
       <LoginNavbar />
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        <aside className="relative z-20 hidden h-full w-[248px] shrink-0 flex-col justify-between border-r border-zinc-200 bg-white px-4 py-6 lg:flex">
-          <div className="flex flex-col gap-1">
-            <p className="mb-5 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">Workspace</p>
-            {menuItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setPage(item.id)}
-                  data-tour={`nav-${item.id}`}
-                  className={`flex cursor-pointer items-center gap-3 rounded-md px-3 py-3 text-left text-[13px] font-medium transition-all ${page === item.id
-                    ? "bg-black text-white"
-                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
-                    }`}
-                >
-                  <Icon size={17} />
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-          <Sidebarmsg />
-        </aside>
-
-        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-white p-4 pb-24 sm:p-6 sm:pb-24 lg:p-10 lg:pb-10">
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain bg-white p-4 pb-36 sm:p-6 sm:pb-36 lg:p-10 lg:pb-36">
           <div className="mb-6 flex justify-end">
             <button
               type="button"
@@ -510,22 +485,33 @@ export default function Dashboard() {
           {renderContent()}
         </main>
 
-        <nav aria-label="Mobile dashboard navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-stone-200 bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur lg:hidden">
-          {menuItems.slice(0, 5).map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setPage(item.id)}
-                data-tour={`nav-${item.id}`}
-                className={`flex min-w-0 flex-col items-center gap-1 rounded-lg px-1 py-2 text-[10px] font-medium transition ${page === item.id ? "text-stone-950" : "text-stone-500"}`}
-              >
-                <span className={`rounded-lg p-1.5 ${page === item.id ? "bg-black text-white" : ""}`}><Icon size={18} /></span>
-                <span className="truncate">{item.label}</span>
-              </button>
-            );
-          })}
+        <nav
+          aria-label="Dashboard navigation"
+          className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-24px)] max-w-max -translate-x-1/2 rounded-full border border-stone-200/80 bg-white/90 p-2 shadow-[0_12px_45px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+        >
+          <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {menuItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setPage(item.id)}
+                  data-tour={`nav-${item.id}`}
+                  aria-current={page === item.id ? "page" : undefined}
+                  title={item.label}
+                  className={`flex shrink-0 items-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-300 sm:px-4 ${
+                    page === item.id
+                      ? "bg-[#121212] text-white shadow-md"
+                      : "text-stone-500 hover:bg-stone-100 hover:text-black"
+                  }`}
+                >
+                  <Icon size={18} strokeWidth={2} />
+                  <span className="hidden sm:inline">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </nav>
       </div>
       <DashboardTour />
