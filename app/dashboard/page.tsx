@@ -502,9 +502,9 @@ export default function Dashboard() {
         
 <nav
   aria-label="Dashboard navigation"
-  className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-24px)] max-w-max -translate-x-1/2 rounded-full border border-stone-200/20 bg-[#121212] p-2 shadow-[0_12px_45px_rgba(0,0,0,0.25)] backdrop-blur-xl"
+  className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-24px)] max-w-[calc(100vw-24px)] -translate-x-1/2 rounded-full border border-stone-200/20 bg-[#121212] p-2 shadow-[0_12px_45px_rgba(0,0,0,0.25)] backdrop-blur-xl"
 >
-  <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+  <div className="flex w-full items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
     {menuItems.map((item) => {
       const Icon = item.icon;
       const isActive = page === item.id;
