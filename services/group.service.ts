@@ -12,8 +12,12 @@ async function readJsonResponse<T>(res: Response): Promise<T> {
     return res.json() as Promise<T>;
 }
 
+// The group collection is served by the GET handler in this route.
 export async function getGroupList(): Promise<Group[]> {
-    const res = await fetch("/api/group/creategroup");
+    const res = await fetch("/api/group/creategroup", {
+        method: "GET",
+        cache: "no-store",
+    });
     const data = await readJsonResponse<{ message?: string; error?: string; groupDetails: Group[] }>(res);
     if (!res.ok) throw new Error(data.error || data.message || "Failed to fetch groups");
     return data.groupDetails;
