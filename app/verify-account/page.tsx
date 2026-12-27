@@ -2,22 +2,16 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2, CheckCircle2, XCircle } from "lucide-react";
-import Navbar from "@/components/navbar";
+import { Loader2, CheckCircle2, XCircle, ArrowUpRight } from "lucide-react";
+import Grainient from "../../components/Grainient";
 
 function VerifyAccountContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
-
     const token = searchParams.get("token");
 
-    const [status, setStatus] = useState<
-        "loading" | "success" | "error"
-    >("loading");
-
-    const [message, setMessage] = useState(
-        "Verifying your email..."
-    );
+    const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
+    const [message, setMessage] = useState("Verifying your email...");
 
     useEffect(() => {
         async function verifyEmail() {
@@ -30,12 +24,8 @@ function VerifyAccountContent() {
             try {
                 const res = await fetch("/api/verify", {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        token,
-                    }),
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ token }),
                 });
 
                 const data = await res.json();
@@ -43,16 +33,10 @@ function VerifyAccountContent() {
                 if (res.ok) {
                     setStatus("success");
                     setMessage(data.message);
-
-                    setTimeout(() => {
-                        router.push("/signin");
-                    }, 2500);
+                    setTimeout(() => router.push("/signin"), 2500);
                 } else {
                     setStatus("error");
-                    setMessage(
-                        data.message ||
-                        "Verification failed."
-                    );
+                    setMessage(data.message || "Verification failed.");
                 }
             } catch {
                 setStatus("error");
@@ -64,105 +48,157 @@ function VerifyAccountContent() {
     }, [token, router]);
 
     return (
-        <div className="min-h-screen w-full relative bg-white text-black flex items-center justify-center">
-            
-            <div
-                className="absolute inset-0 z-0"
-                style={{
-                    backgroundImage:
-                        `linear-gradient(to right, rgba(0,0,0,0.15) 1px, transparent 1px),
-                         linear-gradient(to bottom, rgba(0,0,0,0.15) 1px, transparent 1px)`,
-                    backgroundSize: "20px 20px",
-                    backgroundPosition: "0 0, 0 0",
-                    maskImage:
-                        `repeating-linear-gradient(to right,black 0px,black 3px,transparent 3px,transparent 8px),
-                         repeating-linear-gradient(to bottom,black 0px,black 3px,transparent 3px,transparent 8px),
-                         radial-gradient(ellipse 60% 60% at 50% 50%, #000 30%, transparent 70%)`,
-                    WebkitMaskImage:
-                        `repeating-linear-gradient(to right,black 0px,black 3px,transparent 3px,transparent 8px),
-                         repeating-linear-gradient(to bottom,black 0px,black 3px,transparent 3px,transparent 8px),
-                         radial-gradient(ellipse 60% 60% at 50% 50%, #000 30%, transparent 70%)`,
-                    maskComposite: "intersect",
-                    WebkitMaskComposite: "source-in",
-                }}
-            />
+        <div className="relative flex min-h-screen w-full items-center overflow-x-hidden bg-[#fafafa] text-black">
+            {/* Left visual section — same look as sign in and sign up */}
+            <div className="hidden h-screen w-1/2 items-center justify-center md:flex">
+                <div className="relative h-full min-h-[550px] w-full overflow-hidden bg-[#121212]">
+                    <Grainient
+                        dpr={1}
+                        style={{ width: "100%", height: "100%" }}
+                        colors={["#100b1f", "#241344", "#4f47ea", "#7657f6", "#a78bfa"]}
+                        angle={55}
+                        flow={0.8}
+                        silk={0.35}
+                        grainAmount={0.08}
+                        type="linear"
+                        bands={1}
+                        softness={1}
+                        scale={1}
+                        speed={1}
+                        grainSize={1.2}
+                        grainAnimated
+                        contrast={1}
+                        saturation={1}
+                        variation={0}
+                        interactive
+                        stir={1}
+                        clickSwirl
+                        intro
+                        lightMode={false}
+                    />
 
-            <div>
-                <Navbar />
+                    <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-8 text-start">
+                        <span className="mb-6 bg-[#171717] px-5 py-2.5 text-xs uppercase tracking-[4px] text-white">
+                            One Last Step
+                        </span>
 
-                <div className="w-105 rounded-lg border text-white bg-black p-8 relative z-20">
+                        <h1 className="font-anton text-5xl uppercase leading-tight tracking-tight text-white md:text-7xl">
+                            Verify.
+                            <br />
+                            Get Started.
+                        </h1>
 
-                    <div className="flex justify-center">
-                        {status === "loading" && (
-                            <Loader2
-                                className="animate-spin text-white"
-                                size={55}
-                            />
-                        )}
+                        <p className="mt-6 max-w-md text-sm leading-relaxed text-white/70 md:text-base">
+                            Confirm your email address to secure your account
+                            and start saving, contributing and growing together
+                            with ShareWallet.
+                        </p>
+                    </div>
+                </div>
+            </div>
 
-                        {status === "success" && (
-                            <CheckCircle2
-                                className="text-green-500"
-                                size={55}
-                            />
-                        )}
+            {/* Right status section */}
+            <main className="relative z-10 flex min-h-screen w-full items-center justify-center px-6 py-10 sm:px-10 md:w-1/2 lg:px-14">
+                <section className="w-full max-w-[480px] text-[#121212]">
+                    <div className="mb-9">
+                        <span className="text-[11px] font-semibold uppercase tracking-[3px] text-stone-400">
+                            ACCOUNT VERIFICATION
+                        </span>
 
-                        {status === "error" && (
-                            <XCircle
-                                className="text-red-500"
-                                size={55}
-                            />
-                        )}
+                        <h1 className="mt-3 font-anton text-4xl uppercase tracking-wide sm:text-5xl">
+                            {status === "loading"
+                                ? "Verifying Email."
+                                : status === "success"
+                                    ? "You're Verified."
+                                    : "Verification Failed."}
+                        </h1>
+
+                        <p className="mt-3 text-sm leading-relaxed text-stone-500">
+                            {status === "loading"
+                                ? "Please wait while we confirm your email address."
+                                : status === "success"
+                                    ? "Your email address has been successfully verified. You can now sign in to your account."
+                                    : "We couldn't verify your email address. The link may be invalid or expired."}
+                        </p>
                     </div>
 
-                    <h1 className="text-2xl font-bold text-center mt-6">
-                        {status === "loading"
-                            ? "Verifying..."
-                            : status === "success"
-                                ? "Email Verified"
-                                : "Verification Failed"}
-                    </h1>
+                    <div className="flex items-start gap-4 border border-stone-200 bg-white p-5">
+                        <div className="mt-0.5 shrink-0">
+                            {status === "loading" && (
+                                <Loader2 className="animate-spin text-black" size={25} />
+                            )}
+                            {status === "success" && (
+                                <CheckCircle2 className="text-emerald-600" size={25} />
+                            )}
+                            {status === "error" && (
+                                <XCircle className="text-red-500" size={25} />
+                            )}
+                        </div>
 
-                    <p className="text-center text-stone-400 mt-4">
-                        {message}
-                    </p>
+                        <div>
+                            <p className="text-sm font-semibold">
+                                {status === "loading"
+                                    ? "Checking your account"
+                                    : status === "success"
+                                        ? "Email verified successfully"
+                                        : "We couldn't complete verification"}
+                            </p>
+                            <p role={status === "error" ? "alert" : "status"} className="mt-1 text-sm leading-relaxed text-stone-500">
+                                {message}
+                            </p>
+                        </div>
+                    </div>
 
                     {status === "success" && (
                         <button
-                            onClick={() =>
-                                router.push("/signin")
-                            }
-                            className="mt-8 w-full text-black border border-[#dadada] bg-white px-2 py-2 rounded-lg text-[15px] font-medium cursor-pointer"
+                            type="button"
+                            onClick={() => router.push("/signin")}
+                            className="mt-8 flex w-full items-center justify-center bg-black px-4 py-4 text-sm font-semibold text-white transition hover:bg-stone-800"
                         >
-                            Continue to Login
+                            Continue to Sign In
+                            <ArrowUpRight className="ml-2" size={17} />
                         </button>
                     )}
 
                     {status === "error" && (
-                        <>
+                        <div className="mt-8 space-y-3">
                             <button
-                                onClick={() =>
-                                    router.push(
-                                        "/verify-email"
-                                    )
-                                }
-                                className="mt-8 w-full text-black border border-[#dadada] bg-white px-2 py-2 rounded-lg text-[15px] font-medium cursor-pointer"
+                                type="button"
+                                onClick={() => router.push("/verify-email")}
+                                className="flex w-full items-center justify-center bg-black px-4 py-4 text-sm font-semibold text-white transition hover:bg-stone-800"
                             >
                                 Resend Verification Email
+                                <ArrowUpRight className="ml-2" size={17} />
                             </button>
 
                             <button
-                                onClick={() =>
-                                    router.push("/signup")
-                                }
-                                className="mt-3 w-full rounded-lg border border-white px-3 py-2 text-[15px] font-medium cursor-pointer"
+                                type="button"
+                                onClick={() => router.push("/signup")}
+                                className="w-full border border-stone-200 bg-white px-4 py-3.5 text-sm font-semibold text-black transition hover:bg-stone-100"
                             >
-                                Back to Signup
+                                Back to Sign Up
                             </button>
-                        </>
+                        </div>
                     )}
-                </div>
-            </div>
+
+                    <div className="mt-8 flex items-center justify-center gap-2 text-sm">
+                        <span className="text-stone-500">Already verified?</span>
+                        <button
+                            type="button"
+                            onClick={() => router.push("/signin")}
+                            className="font-bold text-black underline underline-offset-4 transition hover:text-stone-500"
+                        >
+                            Sign in
+                        </button>
+                    </div>
+
+                    <div className="mt-12 border-t border-stone-200 pt-5 text-center">
+                        <p className="text-[10px] uppercase tracking-[2px] text-stone-400">
+                            © 2026 ShareWallet. All rights reserved.
+                        </p>
+                    </div>
+                </section>
+            </main>
         </div>
     );
 }
@@ -171,11 +207,8 @@ export default function VerifyAccountPage() {
     return (
         <Suspense
             fallback={
-                <div className="min-h-screen flex items-center justify-center bg-white">
-                    <Loader2
-                        className="animate-spin text-black"
-                        size={45}
-                    />
+                <div className="flex min-h-screen items-center justify-center bg-[#fafafa]">
+                    <Loader2 className="animate-spin text-black" size={40} />
                 </div>
             }
         >
