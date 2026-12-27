@@ -18,9 +18,6 @@ import { useUserDetails } from "@/hooks/useUserDetails";
 import { createFriend } from "@/services/friend.service";
 import { useRouter } from "next/navigation";
 import OverviewSection from "@/components/dashboard/OverviewSection";
-import PanelHeader from "@/components/dashboard/PanelHeader";
-import StatCard from "@/components/dashboard/StatCard";
-import EmptyState from "@/components/dashboard/EmptyState";
 import GroupsSection from "@/components/dashboard/GroupsSection";
 import FriendsSection from "@/components/dashboard/FriendsSection";
 import ContributionSection from "@/components/dashboard/ContributionSection";
@@ -448,7 +445,6 @@ export default function Dashboard() {
   };
 
   const sectionComponents = {
-    home: OverviewSection,
     group: GroupsSection,
     friend: FriendsSection,
     contribution: ContributionSection,
