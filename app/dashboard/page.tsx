@@ -518,11 +518,11 @@ export default function Dashboard() {
           aria-current={isActive ? "page" : undefined}
           title={item.label}
           className={`
-            group relative isolate flex shrink-0 items-center gap-2
+            group relative isolate flex h-11 shrink-0 items-center justify-center gap-2
             overflow-hidden rounded-full px-3 py-3
             text-xs font-medium
             transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
-            sm:px-4
+            hover:px-4 focus-visible:px-4
             ${
               isActive
                 ? "text-black"
@@ -560,7 +560,17 @@ export default function Dashboard() {
           />
 
           {/* Label */}
-          <span className="relative z-10 hidden sm:inline">
+          <span
+            className={`
+              relative z-10 whitespace-nowrap
+              max-w-0 -translate-x-1 overflow-hidden opacity-0
+              transition-all duration-500
+              ease-[cubic-bezier(0.22,1,0.36,1)]
+              group-hover:max-w-28 group-hover:translate-x-0 group-hover:opacity-100
+              group-focus-visible:max-w-28 group-focus-visible:translate-x-0 group-focus-visible:opacity-100
+              ${isActive ? "max-w-28 translate-x-0 opacity-100" : ""}
+            `}
+          >
             {item.label}
           </span>
         </button>
