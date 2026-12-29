@@ -2,19 +2,26 @@
 
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { useParams } from "next/navigation";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import LoginNavbar from "@/components/loginNavbar";
-import { useContributionDetail, useGroupContribution } from "@/hooks/useGroupContribution";
+import {
+  useContributionDetail,
+  useGroupContribution,
+} from "@/hooks/useGroupContribution";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { contribution } from "@/services/contribution.service";
 import { toast } from "sonner";
 import { sendRequest, updateRequestApproval } from "@/services/request.service";
 import type { SendRequestPayload } from "@/types/request";
 import { useGroupRequests } from "@/hooks/useGroupRequests";
-
-
-
+import {
+  ArrowUpRight,
+  Copy,
+  Plus,
+  MessageCircle,
+  IndianRupee,
+  X,
+} from "lucide-react";
 
 export default function GroupPage() {
   const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
@@ -24,7 +31,9 @@ export default function GroupPage() {
   const [openRequest, setOpenRequest] = useState(false);
   const [portalMounted, setPortalMounted] = useState(false);
   useEffect(() => setPortalMounted(true), []);
-  const [activityFilter, setActivityFilter] = useState<"ALL" | "CONTRIBUTIONS" | "REQUESTS">("ALL");
+  const [activityFilter, setActivityFilter] = useState<
+    "ALL" | "CONTRIBUTIONS" | "REQUESTS"
+  >("ALL");
   const params = useParams();
   const currentMonth = new Date().toISOString().slice(0, 7);
   const [processingRequest, setProcessingRequest] = useState<{
@@ -33,23 +42,26 @@ export default function GroupPage() {
   } | null>(null);
   const groupCode = params.groupCode as string;
   const router = useRouter();
+
   const {
     data: groupDetails,
     isPending: isGroupDetailsPending,
     isError: isGroupDetailsError,
-    error: errorGroupDetails
-
+    error: errorGroupDetails,
   } = useGroupContribution(groupCode);
 
   const availableGroupBalance = Number(groupDetails?.totalAmount ?? 0);
   const enteredRequestAmount = Number(amount);
-  const requestExceedsBalance = amount !== "" && Number.isFinite(enteredRequestAmount) && enteredRequestAmount > availableGroupBalance;
+  const requestExceedsBalance =
+    amount !== "" &&
+    Number.isFinite(enteredRequestAmount) &&
+    enteredRequestAmount > availableGroupBalance;
 
   const {
     data: contributionDetails,
     isPending: isContributionPending,
     isError: isContributionError,
-    error: errorContribution
+    error: errorContribution,
   } = useContributionDetail(groupCode);
 
   const {
@@ -58,7 +70,6 @@ export default function GroupPage() {
     isError: isRequestsError,
     error: errorRequests,
   } = useGroupRequests(groupCode);
-
 
   const queryClient = useQueryClient();
   const { data: financialSummary } = useQuery<{
@@ -73,9 +84,13 @@ export default function GroupPage() {
   }>({
     queryKey: ["group-financial-summary", groupCode],
     queryFn: async () => {
-      const response = await fetch(`/api/group/${encodeURIComponent(groupCode)}/financial-dashboard`, { cache: "no-store" });
+      const response = await fetch(
+        `/api/group/${encodeURIComponent(groupCode)}/financial-dashboard`,
+        { cache: "no-store" }
+      );
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Unable to load group finances");
+      if (!response.ok)
+        throw new Error(result.error || "Unable to load group finances");
       return result.summary;
     },
     enabled: !!groupCode,
@@ -84,8 +99,7 @@ export default function GroupPage() {
     refetchIntervalInBackground: false,
   });
 
-  const money = (value: number) =>
-    Number(value || 0).toLocaleString("en-IN");
+  const money = (value: number) => Number(value || 0).toLocaleString("en-IN");
 
   const mutation = useMutation({
     mutationFn: contribution,
@@ -110,10 +124,15 @@ export default function GroupPage() {
 
         if (!window.Cashfree) {
           await new Promise<void>((resolve, reject) => {
-            const existing = document.querySelector<HTMLScriptElement>("#cashfree-sdk");
+            const existing =
+              document.querySelector<HTMLScriptElement>("#cashfree-sdk");
             const script = existing || document.createElement("script");
-            const onLoad = () => window.Cashfree ? resolve() : reject(new Error("Cashfree SDK failed to initialize."));
-            const onError = () => reject(new Error("Unable to load Cashfree SDK."));
+            const onLoad = () =>
+              window.Cashfree
+                ? resolve()
+                : reject(new Error("Cashfree SDK failed to initialize."));
+            const onError = () =>
+              reject(new Error("Unable to load Cashfree SDK."));
             script.addEventListener("load", onLoad, { once: true });
             script.addEventListener("error", onError, { once: true });
             if (!existing) {
@@ -127,7 +146,10 @@ export default function GroupPage() {
 
         if (!window.Cashfree) throw new Error("Cashfree SDK is unavailable.");
         const cashfree = window.Cashfree({
-          mode: process.env.NEXT_PUBLIC_CASHFREE_ENV === "production" ? "production" : "sandbox",
+          mode:
+            process.env.NEXT_PUBLIC_CASHFREE_ENV === "production"
+              ? "production"
+              : "sandbox",
         });
         setOpenContri(false);
         await cashfree.checkout({
@@ -135,22 +157,30 @@ export default function GroupPage() {
           redirectTarget: "_self",
         });
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Unable to start Cashfree payment.");
+        toast.error(
+          error instanceof Error
+            ? error.message
+            : "Unable to start Cashfree payment."
+        );
       }
-      queryClient.invalidateQueries({
-        queryKey: ["group", groupCode],
-      })
+      queryClient.invalidateQueries({ queryKey: ["group", groupCode] });
       queryClient.invalidateQueries({ queryKey: ["contribution", groupCode] });
-      queryClient.invalidateQueries({ queryKey: ["group-financial-summary", groupCode] });
-      queryClient.invalidateQueries({ queryKey: ["group-financial-dashboard", groupCode] });
-      queryClient.invalidateQueries({ queryKey: ["group-transactions", groupCode] });
+      queryClient.invalidateQueries({
+        queryKey: ["group-financial-summary", groupCode],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["group-financial-dashboard", groupCode],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["group-transactions", groupCode],
+      });
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
-      setOpenContri(false)
+      setOpenContri(false);
     },
     onError: (error: Error) => {
-      toast.error(error.message)
-    }
-  })
+      toast.error(error.message);
+    },
+  });
 
   const requestMutation = useMutation({
     mutationFn: ({
@@ -163,14 +193,14 @@ export default function GroupPage() {
 
     onSuccess: (data) => {
       toast.success(data.message);
-
-      queryClient.invalidateQueries({
-        queryKey: ["group", groupCode],
-      });
+      queryClient.invalidateQueries({ queryKey: ["group", groupCode] });
       queryClient.invalidateQueries({ queryKey: ["requests", groupCode] });
-      queryClient.invalidateQueries({ queryKey: ["group-financial-summary", groupCode] });
-      queryClient.invalidateQueries({ queryKey: ["group-financial-dashboard", groupCode] });
-
+      queryClient.invalidateQueries({
+        queryKey: ["group-financial-summary", groupCode],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["group-financial-dashboard", groupCode],
+      });
       setOpenRequest(false);
     },
 
@@ -195,17 +225,18 @@ export default function GroupPage() {
 
     onSuccess: (data) => {
       toast.success(data.message);
-
       queryClient.invalidateQueries({ queryKey: ["requests", groupCode] });
-      queryClient.invalidateQueries({ queryKey: ["group-financial-summary", groupCode] });
-      queryClient.invalidateQueries({ queryKey: ["group-financial-dashboard", groupCode] });
-
+      queryClient.invalidateQueries({
+        queryKey: ["group-financial-summary", groupCode],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["group-financial-dashboard", groupCode],
+      });
       setProcessingRequest(null);
     },
 
     onError: (error: Error) => {
       toast.error(error.message);
-
       setProcessingRequest(null);
     },
   });
@@ -219,7 +250,9 @@ export default function GroupPage() {
       return;
     }
     if (requestedAmount > availableBalance) {
-      toast.error(`You can request up to ₹${money(availableBalance)} from the group wallet.`);
+      toast.error(
+        `You can request up to ₹${money(availableBalance)} from the group wallet.`
+      );
       return;
     }
 
@@ -233,8 +266,6 @@ export default function GroupPage() {
     });
   };
 
-
-
   const handleContribution = (e: React.FormEvent) => {
     e.preventDefault();
     mutation.mutate({
@@ -244,382 +275,737 @@ export default function GroupPage() {
     });
   };
 
-
-  if (
-    isGroupDetailsPending ||
-    isContributionPending ||
-    isRequestsPending
-  ) {
-    return <p>Loading...</p>;
-  }
-
-
-  if (
-    isGroupDetailsError ||
-    isContributionError ||
-    isRequestsError
-  ) {
+  if (isGroupDetailsPending || isContributionPending || isRequestsPending) {
     return (
-      <p>
-        {errorGroupDetails?.message ||
-          errorContribution?.message ||
-          errorRequests?.message}
-      </p>
+      <div className="min-h-screen bg-[#fafafa] text-[#171717]">
+        <LoginNavbar />
+        <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
+          <div className="h-10 w-64 animate-pulse rounded-xl bg-black/5" />
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            {[1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="h-28 animate-pulse rounded-2xl bg-black/5"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
     );
   }
 
-
-
-
-
+  if (isGroupDetailsError || isContributionError || isRequestsError) {
+    return (
+      <div className="min-h-screen bg-[#fafafa] text-[#171717]">
+        <LoginNavbar />
+        <div className="mx-auto max-w-xl px-4 py-16 text-center">
+          <p className="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">
+            {errorGroupDetails?.message ||
+              errorContribution?.message ||
+              errorRequests?.message}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-white text-stone-950">
-      <div className="relative z-20"><LoginNavbar /></div>
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#fafafa] text-[#171717]">
+      <div className="relative z-20">
+        <LoginNavbar />
+      </div>
 
-      <main className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-12 pt-6 sm:px-6 lg:px-10 lg:pt-9">
-        <div className="mb-8 flex flex-col gap-5 border-b border-stone-200 pb-7 sm:flex-row sm:items-end sm:justify-between">
+      <main className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-10 lg:pt-9">
+        {/* Page Header */}
+        <div className="mb-8 flex flex-col gap-5 border-b border-black/10 pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-stone-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-black" />
-              ShareWallet <span className="text-stone-600">/</span> Savings group
+            <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#171717]/45">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D8CCFF]" />
+              ShareWallet <span className="text-[#171717]/30">/</span> Savings
+              group
             </div>
-            <h1 className="break-words font-serif text-4xl font-medium tracking-tight text-stone-950 sm:text-5xl">{groupDetails.groupName}</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-500 sm:text-base">A shared space to save together, stay on track and manage your group money.</p>
+            <h1 className="break-words font-anton text-4xl uppercase leading-none tracking-wide text-[#171717] sm:text-5xl">
+              {groupDetails.groupName}
+            </h1>
+            <p className="mt-2.5 max-w-2xl text-sm leading-6 text-[#171717]/60">
+              A shared space to save together, stay on track and manage your
+              group money.
+            </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-md border border-stone-200 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-black" /> Group active
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#171717] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#fafafa]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D8CCFF]" />
+              Group active
             </span>
-            <button type="button" onClick={async () => {
-              try { await navigator.clipboard.writeText(groupDetails.groupCode); toast.success("Group code copied"); }
-              catch { toast.error("Unable to copy group code"); }
-            }} className="rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 transition hover:border-zinc-400 hover:bg-stone-100">
-              Invite code · {groupDetails.groupCode} <span className="ml-2 text-black">Copy ↗</span>
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(groupDetails.groupCode);
+                  toast.success("Group code copied");
+                } catch {
+                  toast.error("Unable to copy group code");
+                }
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 text-xs font-semibold text-[#171717] transition hover:border-[#171717]"
+            >
+              <span className="font-mono">{groupDetails.groupCode}</span>
+              <Copy size={13} className="text-[#171717]/60" />
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
+          {/* Left Main Column */}
           <section className="min-w-0 space-y-6">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="border-y border-stone-200 bg-white p-5">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-stone-500">Monthly contribution</p>
-                <p className="mt-3 text-2xl font-bold tracking-tight">₹{money(groupDetails.monthlyContribution)}</p>
-                <p className="mt-1 text-xs text-stone-500">Per member · every month</p>
+            {/* Top KPI Row */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-[#D8CCFF]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#171717]/50">
+                  Monthly contribution
+                </p>
+                <p className="mt-3 font-anton text-3xl tracking-wide text-[#171717]">
+                  ₹{money(groupDetails.monthlyContribution)}
+                </p>
+                <p className="mt-1 text-xs text-[#171717]/50">
+                  Per member · every month
+                </p>
               </div>
-              <div className="border-y border-stone-200 bg-black p-5">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-white">Total group amount</p>
-                <p className="mt-3 text-2xl font-bold tracking-tight text-white">₹{money(groupDetails.totalAmount)}</p>
-                <p className="mt-1 text-xs text-white">Current group total</p>
+
+              <div className="rounded-2xl border border-[#171717] bg-[#171717] p-5 text-[#fafafa]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D8CCFF]">
+                  Total group amount
+                </p>
+                <p className="mt-3 font-anton text-3xl tracking-wide text-white">
+                  ₹{money(groupDetails.totalAmount)}
+                </p>
+                <p className="mt-1 text-xs text-white/60">
+                  Current group wallet
+                </p>
               </div>
-              <div className="border-y border-stone-200 bg-white p-5">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-stone-500">Group members</p>
-                <p className="mt-3 text-2xl font-bold tracking-tight">{groupDetails.groupmember.length}</p>
-                <p className="mt-1 text-xs text-stone-500">Saving together</p>
+
+              <div className="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-[#D8CCFF]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#171717]/50">
+                  Group members
+                </p>
+                <p className="mt-3 font-anton text-3xl tracking-wide text-[#171717]">
+                  {groupDetails.groupmember.length}
+                </p>
+                <p className="mt-1 text-xs text-[#171717]/50">
+                  Saving together
+                </p>
               </div>
             </div>
 
-            <div className="border-y border-stone-200 bg-white p-5 sm:p-6">
-              <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-black">Group workspace</p>
-                  <h2 className="mt-1 text-xl font-bold tracking-tight">What would you like to do?</h2>
-                  <p className="mt-1 text-sm text-stone-500">Make a contribution, coordinate with members or request funds.</p>
-                </div>
+            {/* Quick Actions Workspace */}
+            <div className="rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
+              <div className="mb-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171717]/45">
+                  Group workspace
+                </p>
+                <h2 className="mt-1 font-anton text-2xl uppercase tracking-wide text-[#171717]">
+                  What would you like to do?
+                </h2>
+                <p className="mt-1 text-xs text-[#171717]/60">
+                  Make a contribution, coordinate with members or request funds.
+                </p>
               </div>
+
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <button type="button" onClick={() => setOpenContri(true)} className="group flex min-h-[112px] flex-col items-start justify-between rounded-md border border-stone-300 bg-white p-4 text-left text-black transition hover:-translate-y-0.5 hover:bg-stone-100">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-stone-100 text-lg text-black">＋</span>
-                  <span><span className="block font-semibold text-black">Contribute</span><span className="mt-1 block text-xs text-stone-500">Add this month’s savings</span></span>
+                <button
+                  type="button"
+                  onClick={() => setOpenContri(true)}
+                  className="group flex min-h-[116px] flex-col items-start justify-between rounded-xl border border-black/10 bg-[#fafafa] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#D8CCFF] hover:bg-white"
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D8CCFF] text-[#171717]">
+                    <Plus size={18} />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-[#171717]">
+                      Contribute
+                    </span>
+                    <span className="mt-0.5 block text-xs text-[#171717]/55">
+                      Add this month’s savings
+                    </span>
+                  </span>
                 </button>
-                <button type="button" onClick={() => router.push(`/group/${groupCode}/message`)} className="group flex min-h-[112px] flex-col items-start justify-between rounded-md border border-stone-300 bg-white p-4 text-left transition hover:-translate-y-0.5 hover:border-gray-500 hover:bg-stone-100">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-stone-100 text-lg text-stone-800">↗</span>
-                  <span><span className="block font-semibold text-black">Group chat</span><span className="mt-1 block text-xs text-stone-600">Talk with your members</span></span>
+
+                <button
+                  type="button"
+                  onClick={() => router.push(`/group/${groupCode}/message`)}
+                  className="group flex min-h-[116px] flex-col items-start justify-between rounded-xl border border-black/10 bg-[#fafafa] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#D8CCFF] hover:bg-white"
+                >
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D8CCFF]/60 text-[#171717]">
+                    <MessageCircle size={17} />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-[#171717]">
+                      Group chat
+                    </span>
+                    <span className="mt-0.5 block text-xs text-[#171717]/55">
+                      Talk with your members
+                    </span>
+                  </span>
                 </button>
-                <button type="button" onClick={() => setOpenRequest(true)} className="group flex min-h-[112px] flex-col items-start justify-between rounded-md border border-black bg-black p-4 text-left text-white transition hover:bg-stone-800">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 text-lg text-black">₹</span>
-                  <span><span className="block font-semibold text-white">Request Money</span><span className="mt-1 block text-xs text-stone-300">Ask the group for support</span></span>
+
+                <button
+                  type="button"
+                  onClick={() => setOpenRequest(true)}
+                  className="group/btn relative isolate flex min-h-[116px] flex-col items-start justify-between overflow-hidden rounded-xl bg-[#171717] p-4 text-left text-[#fafafa] transition-all duration-500 ease-out hover:text-[#171717]"
+                >
+                  <span className="absolute inset-0 -z-10 translate-y-full bg-[#D8CCFF] transition-transform duration-500 ease-out group-hover/btn:translate-y-0" />
+                  <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-[#D8CCFF] transition-colors duration-500 group-hover/btn:bg-[#171717] group-hover/btn:text-white">
+                    <IndianRupee size={17} />
+                  </span>
+                  <span className="relative z-10">
+                    <span className="block text-sm font-semibold">
+                      Request Money
+                    </span>
+                    <span className="mt-0.5 block text-xs text-white/60 transition-colors duration-500 group-hover/btn:text-[#171717]/70">
+                      Ask the group for support
+                    </span>
+                  </span>
                 </button>
               </div>
             </div>
 
-            <div className="border-y border-stone-200 bg-white p-5 sm:p-6">
+            {/* Financial Health Overview */}
+            <div className="rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
               <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-black">Financial health</p>
-                  <h2 className="mt-1 text-xl font-bold tracking-tight">Group financial overview</h2>
-                  <p className="mt-1 text-xs text-stone-500">Only confirmed payments are included in received and wallet totals.</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171717]/45">
+                    Financial health
+                  </p>
+                  <h2 className="mt-1 font-anton text-2xl uppercase tracking-wide text-[#171717]">
+                    Group Financial Overview
+                  </h2>
+                  <p className="mt-1 text-xs text-[#171717]/55">
+                    Only confirmed payments are included in received and wallet
+                    totals.
+                  </p>
                 </div>
-                <button type="button" onClick={() => router.push(`/group/${groupCode}/transactions`)} className="w-full rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 transition hover:border-zinc-400 hover:text-black sm:w-auto">View transactions ↗</button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    router.push(`/group/${groupCode}/transactions`)
+                  }
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-black/10 bg-[#fafafa] px-4 py-2.5 text-xs font-semibold text-[#171717] transition hover:border-[#171717] hover:bg-white sm:w-auto"
+                >
+                  View transactions <ArrowUpRight size={14} />
+                </button>
               </div>
+
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3">
-                <div className="rounded-md border border-stone-200 bg-white p-4"><p className="text-[10px] font-semibold tracking-[0.14em] text-stone-500">CONTRIBUTIONS RECEIVED</p><p className="mt-2 text-2xl font-bold text-black">₹{money(financialSummary?.totalContributions ?? groupDetails.totalAmount)}</p><p className="mt-1 text-xs text-stone-500">{financialSummary?.contributionCount ?? 0} successful payments</p></div>
-                <div className="rounded-md border border-stone-200 bg-white p-4"><p className="text-[10px] font-semibold tracking-[0.14em] text-stone-500">WALLET BALANCE</p><p className="mt-2 text-2xl font-bold">₹{money(financialSummary?.netFlow ?? groupDetails.totalAmount)}</p><p className="mt-1 text-xs text-stone-500">Received less payouts and refunds</p></div>
-                <div className="rounded-md border border-stone-200 bg-white p-4"><p className="text-[10px] font-semibold tracking-[0.14em] text-stone-500">TOTAL PAYOUTS</p><p className="mt-2 text-2xl font-bold text-stone-800">₹{money(financialSummary?.totalPayouts ?? 0)}</p><p className="mt-1 text-xs text-stone-500">Successfully paid out</p></div>
-                <div className="rounded-md border border-stone-200 bg-white p-4"><p className="text-[10px] font-semibold tracking-[0.14em] text-stone-500">TOTAL REFUNDS</p><p className="mt-2 text-2xl font-bold text-stone-800">₹{money(financialSummary?.totalRefunds ?? 0)}</p><p className="mt-1 text-xs text-stone-500">Successfully refunded</p></div>
-                <div className="rounded-md border border-stone-200 bg-white p-4"><p className="text-[10px] font-semibold tracking-[0.14em] text-stone-500">PENDING CONTRIBUTIONS</p><p className="mt-2 text-2xl font-bold text-stone-800">₹{money(financialSummary?.pendingContributionAmount ?? 0)}</p><p className="mt-1 text-xs text-stone-500">{financialSummary?.pendingContributionCount ?? 0} awaiting confirmation</p></div>
-                <div className="rounded-md border border-stone-200 bg-white p-4"><p className="text-[10px] font-semibold tracking-[0.14em] text-stone-500">MONEY REQUESTS</p><p className="mt-2 text-2xl font-bold">{financialSummary?.totalRequests ?? groupRequests?.sentrequestDetails.length ?? 0}</p><p className="mt-1 text-xs text-stone-500">Total requests created</p></div>
+                {[
+                  {
+                    label: "Contributions received",
+                    value: `₹${money(financialSummary?.totalContributions ?? groupDetails.totalAmount)}`,
+                    detail: `${financialSummary?.contributionCount ?? 0} successful payments`,
+                  },
+                  {
+                    label: "Wallet balance",
+                    value: `₹${money(financialSummary?.netFlow ?? groupDetails.totalAmount)}`,
+                    detail: "Received less payouts and refunds",
+                  },
+                  {
+                    label: "Total payouts",
+                    value: `₹${money(financialSummary?.totalPayouts ?? 0)}`,
+                    detail: "Successfully paid out",
+                  },
+                  {
+                    label: "Total refunds",
+                    value: `₹${money(financialSummary?.totalRefunds ?? 0)}`,
+                    detail: "Successfully refunded",
+                  },
+                  {
+                    label: "Pending contributions",
+                    value: `₹${money(financialSummary?.pendingContributionAmount ?? 0)}`,
+                    detail: `${financialSummary?.pendingContributionCount ?? 0} awaiting confirmation`,
+                  },
+                  {
+                    label: "Money requests",
+                    value: `${financialSummary?.totalRequests ?? groupRequests?.sentrequestDetails.length ?? 0}`,
+                    detail: "Total requests created",
+                  },
+                ].map((card) => (
+                  <div
+                    key={card.label}
+                    className="rounded-xl border border-black/8 bg-[#fafafa] p-4"
+                  >
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#171717]/45">
+                      {card.label}
+                    </p>
+                    <p className="mt-2 font-anton text-2xl tracking-wide text-[#171717]">
+                      {card.value}
+                    </p>
+                    <p className="mt-1 text-xs text-[#171717]/50">
+                      {card.detail}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="border-y border-stone-200 bg-white p-5 sm:p-6">
+            {/* Members */}
+            <div className="rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
               <div className="mb-5 flex items-center justify-between gap-3">
-                <div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-black">The people behind the goal</p><h2 className="mt-1 text-xl font-bold tracking-tight">Group members</h2></div>
-                <span className="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-xs text-stone-700">{groupDetails.groupmember.length} {groupDetails.groupmember.length === 1 ? "member" : "members"}</span>
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171717]/45">
+                    The people behind the goal
+                  </p>
+                  <h2 className="mt-1 font-anton text-2xl uppercase tracking-wide text-[#171717]">
+                    Group Members
+                  </h2>
+                </div>
+                <span className="rounded-full bg-[#fafafa] px-3 py-1.5 text-[11px] font-semibold text-[#171717]/70 ring-1 ring-black/8">
+                  {groupDetails.groupmember.length}{" "}
+                  {groupDetails.groupmember.length === 1 ? "member" : "members"}
+                </span>
               </div>
+
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {groupDetails.groupmember.map((member) => (
-                  <div key={member.id} className="flex min-w-0 items-center gap-3 rounded-md border border-stone-200 bg-white p-4 transition hover:border-stone-300">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-stone-100 text-sm font-bold text-black">{(member.user.userdetails.name || "M").charAt(0).toUpperCase()}</div>
-                    <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-black">{member.user.userdetails.name}</p><p className="mt-0.5 truncate text-xs text-stone-500">{member.user.coustumerId}</p></div>
-                    <span className="rounded-full bg-stone-100 px-2.5 py-1 text-[10px] font-semibold text-black">Member</span>
+                  <div
+                    key={member.id}
+                    className="flex min-w-0 items-center gap-3 rounded-xl border border-black/8 bg-[#fafafa] p-3.5 transition hover:border-[#D8CCFF] hover:bg-white"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#D8CCFF] font-anton text-base text-[#171717]">
+                      {(member.user.userdetails.name || "M")
+                        .charAt(0)
+                        .toUpperCase()}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-[#171717]">
+                        {member.user.userdetails.name}
+                      </p>
+                      <p className="mt-0.5 truncate font-mono text-xs text-[#171717]/50">
+                        {member.user.coustumerId}
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#171717]/70 ring-1 ring-black/8">
+                      Member
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
           </section>
 
+          {/* Right Activity Sidebar */}
           <aside className="min-w-0">
-            <div className="border-y border-stone-200 bg-white p-5 sm:p-6 xl:sticky xl:top-24">
+            <div className="rounded-2xl border border-black/10 bg-white p-5 sm:p-6 xl:sticky xl:top-24">
               <div className="mb-5 flex items-center justify-between gap-3">
-                <div><p className="text-[11px] font-bold uppercase tracking-[0.2em] text-black">Stay in the loop</p><h2 className="mt-1 text-xl font-bold tracking-tight">Recent activity</h2><p className="mt-1 text-xs text-stone-500">Contributions and group requests</p></div>
-                <span className="rounded-md border border-stone-200 bg-white px-2.5 py-1 text-[10px] font-bold tracking-wider text-stone-700">ACTIVITY</span>
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171717]/45">
+                    Stay in the loop
+                  </p>
+                  <h2 className="mt-1 font-anton text-2xl uppercase tracking-wide text-[#171717]">
+                    Recent Activity
+                  </h2>
+                  <p className="mt-1 text-xs text-[#171717]/55">
+                    Contributions and group requests
+                  </p>
+                </div>
               </div>
-              <div className="mb-5 grid grid-cols-3 rounded-xl border border-stone-200 bg-white p-1">
-                {([
-                  { key: "ALL", label: "All" },
-                  { key: "CONTRIBUTIONS", label: "Contributions" },
-                  { key: "REQUESTS", label: "Requests" },
-                ] as const).map((tab) => (
+
+              {/* Filter Tabs */}
+              <div className="mb-5 grid grid-cols-3 rounded-xl bg-[#fafafa] p-1 ring-1 ring-black/8">
+                {(
+                  [
+                    { key: "ALL", label: "All" },
+                    { key: "CONTRIBUTIONS", label: "Contri." },
+                    { key: "REQUESTS", label: "Requests" },
+                  ] as const
+                ).map((tab) => (
                   <button
                     key={tab.key}
                     type="button"
                     onClick={() => setActivityFilter(tab.key)}
-                    className={`rounded-md px-2 py-2 text-xs font-semibold transition ${activityFilter === tab.key ? "bg-black text-white" : "text-stone-600 hover:bg-stone-100 hover:text-black"}`}
+                    className={`rounded-lg px-2 py-2 text-[11px] font-semibold transition ${
+                      activityFilter === tab.key
+                        ? "bg-[#171717] text-[#fafafa]"
+                        : "text-[#171717]/60 hover:text-[#171717]"
+                    }`}
                   >
                     {tab.label}
                   </button>
                 ))}
               </div>
-              {activityFilter === "ALL" && contributionDetails.length === 0 && (!groupRequests?.sentrequestDetails || groupRequests.sentrequestDetails.length === 0) && (
 
-                <div className="rounded-xl border border-dashed border-stone-300 bg-white px-5 py-8 text-center">
-                  <p className="text-sm font-semibold text-black">No activity yet</p>
-                  <p className="mt-1 text-xs leading-5 text-stone-500">Contributions and money requests will appear here.</p>
-                </div>
-              )}
+              {activityFilter === "ALL" &&
+                contributionDetails.length === 0 &&
+                (!groupRequests?.sentrequestDetails ||
+                  groupRequests.sentrequestDetails.length === 0) && (
+                  <div className="rounded-xl border border-dashed border-black/15 bg-[#fafafa] px-5 py-10 text-center">
+                    <p className="text-sm font-semibold text-[#171717]">
+                      No activity yet
+                    </p>
+                    <p className="mt-1 text-xs leading-5 text-[#171717]/55">
+                      Contributions and money requests will appear here.
+                    </p>
+                  </div>
+                )}
 
-              {activityFilter !== "REQUESTS" && contributionDetails.length > 0 && (
-                <section>
-                  <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-600">Contributions</h3>
-                    <span className="text-xs text-stone-500">{contributionDetails.length}</span>
-                  </div>
-                  <div className="divide-y divide-zinc-200 border-y border-stone-200">
-                    {contributionDetails.map((item) => (
-                      <div key={item.id} className="flex items-center justify-between gap-3 py-4">
-                        <div className="min-w-0">
-                          <p className="text-sm leading-6 text-stone-700"><span className="font-semibold text-black">{item.user?.userdetails?.name || "ShareWallet member"}</span> contributed</p>
-                          <p className="mt-1 text-xs text-stone-500">{item.month}</p>
-                        </div>
-                        <p className="shrink-0 text-sm font-semibold tabular-nums text-black">₹{money(Number(item.amount))}</p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              {activityFilter !== "CONTRIBUTIONS" && (groupRequests?.sentrequestDetails?.length ?? 0) > 0 && (
-                <section className="mt-6">
-                  <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-600">Money requests</h3>
-                    <span className="text-xs text-stone-500">{groupRequests?.sentrequestDetails.length}</span>
-                  </div>
-                  <div className="divide-y divide-zinc-200 border-y border-stone-200">
-                    {groupRequests?.sentrequestDetails.map((item) => (
-                      <div key={item.id} className="py-4">
-                        <div className="flex items-start justify-between gap-3">
+              {activityFilter !== "REQUESTS" &&
+                contributionDetails.length > 0 && (
+                  <section>
+                    <div className="mb-2 flex items-center justify-between">
+                      <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#171717]/50">
+                        Contributions
+                      </h3>
+                      <span className="text-xs font-semibold text-[#171717]/50">
+                        {contributionDetails.length}
+                      </span>
+                    </div>
+                    <div className="divide-y divide-black/8 border-y border-black/8">
+                      {contributionDetails.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-center justify-between gap-3 py-3.5"
+                        >
                           <div className="min-w-0">
-                            <p className="text-sm leading-6 text-stone-700"><span className="font-semibold text-black">{item.user?.userdetails?.name || "ShareWallet member"}</span> requested</p>
-                            <p className="mt-1 text-xs text-stone-500">{item.month} · {item.reason}</p>
+                            <p className="text-sm leading-5 text-[#171717]/75">
+                              <span className="font-semibold text-[#171717]">
+                                {item.user?.userdetails?.name ||
+                                  "ShareWallet member"}
+                              </span>{" "}
+                              contributed
+                            </p>
+                            <p className="mt-0.5 text-xs text-[#171717]/45">
+                              {item.month}
+                            </p>
                           </div>
-                          <p className="shrink-0 text-sm font-semibold tabular-nums text-black">₹{money(Number(item.amount))}</p>
+                          <p className="shrink-0 font-anton text-base tracking-wide text-[#171717]">
+                            ₹{money(Number(item.amount))}
+                          </p>
                         </div>
-                        <span className={`mt-2 inline-flex rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 text-[10px] font-bold text-stone-700`}>{item.status}</span>
-                        {item.status === "ACCEPTED" && item.user.id === groupRequests?.currentUserId && (
-                          <div className="mt-2">
-                            {(item.repaidAmount ?? 0) > 0 && (
-                              <p className="text-xs font-medium text-emerald-700">
-                                Repaid ₹{money(item.repaidAmount ?? 0)} of ₹{money(Number(item.amount))}
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+              {activityFilter !== "CONTRIBUTIONS" &&
+                (groupRequests?.sentrequestDetails?.length ?? 0) > 0 && (
+                  <section className="mt-6">
+                    <div className="mb-2 flex items-center justify-between">
+                      <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#171717]/50">
+                        Money requests
+                      </h3>
+                      <span className="text-xs font-semibold text-[#171717]/50">
+                        {groupRequests?.sentrequestDetails.length}
+                      </span>
+                    </div>
+                    <div className="divide-y divide-black/8 border-y border-black/8">
+                      {groupRequests?.sentrequestDetails.map((item) => (
+                        <div key={item.id} className="py-4">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="text-sm leading-5 text-[#171717]/75">
+                                <span className="font-semibold text-[#171717]">
+                                  {item.user?.userdetails?.name ||
+                                    "ShareWallet member"}
+                                </span>{" "}
+                                requested
                               </p>
-                            )}
-                            {(item.pendingRepaymentAmount ?? 0) > 0 && (
-                              <p className="mt-1 text-xs text-amber-700">
-                                ₹{money(item.pendingRepaymentAmount ?? 0)} repayment awaiting confirmation
+                              <p className="mt-0.5 text-xs text-[#171717]/50">
+                                {item.month} · {item.reason}
                               </p>
-                            )}
-                            {(item.outstandingAmount ?? 0) > 0 && (item.pendingRepaymentAmount ?? 0) === 0 && (
-                              <button
-                                type="button"
-                                onClick={() => router.push(`/group/${groupCode}/repay/${item.id}`)}
-                                className="mt-3 rounded-lg bg-black px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800"
-                              >
-                                {(item.repaidAmount ?? 0) > 0 ? "Repay Remaining →" : "Repay Now →"}
-                              </button>
-                            )}
-                            {(item.outstandingAmount ?? 0) === 0 && (item.pendingRepaymentAmount ?? 0) === 0 && (
-                              <span className="mt-3 inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
-                                FULLY REPAID
-                              </span>
-                            )}
+                            </div>
+                            <p className="shrink-0 font-anton text-base tracking-wide text-[#171717]">
+                              ₹{money(Number(item.amount))}
+                            </p>
                           </div>
-                        )}
-                        {item.status === "PENDING" && item.approvals?.[0]?.status === "PENDING" && (
-                          <div className="mt-3 flex gap-2">
-                            <button type="button" disabled={updateRequestMutation.isPending} onClick={() => { setProcessingRequest({ id: item.id, status: "ACCEPTED" }); updateRequestMutation.mutate({ groupCode, requestId: item.id, status: "ACCEPTED" }); }} className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black transition hover:bg-zinc-200 disabled:opacity-50">{processingRequest?.id === item.id && processingRequest.status === "ACCEPTED" ? "Processing..." : "Approve"}</button>
-                            <button type="button" disabled={updateRequestMutation.isPending} onClick={() => { setProcessingRequest({ id: item.id, status: "REJECTED" }); updateRequestMutation.mutate({ groupCode, requestId: item.id, status: "REJECTED" }); }} className="rounded-lg border border-stone-300 bg-stone-100 px-3 py-2 text-xs font-semibold text-stone-800 transition hover:bg-stone-100 disabled:opacity-50">{processingRequest?.id === item.id && processingRequest.status === "REJECTED" ? "Processing..." : "Reject"}</button>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
+
+                          <span
+                            className={`mt-2.5 inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${
+                              item.status === "ACCEPTED"
+                                ? "bg-[#171717] text-[#fafafa]"
+                                : item.status === "REJECTED"
+                                ? "bg-red-50 text-red-600 ring-1 ring-red-200"
+                                : "bg-[#D8CCFF]/60 text-[#171717]"
+                            }`}
+                          >
+                            {item.status}
+                          </span>
+
+                          {item.status === "ACCEPTED" &&
+                            item.user.id === groupRequests?.currentUserId && (
+                              <div className="mt-2.5">
+                                {(item.repaidAmount ?? 0) > 0 && (
+                                  <p className="text-xs font-medium text-[#171717]/75">
+                                    Repaid ₹{money(item.repaidAmount ?? 0)} of ₹
+                                    {money(Number(item.amount))}
+                                  </p>
+                                )}
+                                {(item.pendingRepaymentAmount ?? 0) > 0 && (
+                                  <p className="mt-1 text-xs text-[#171717]/55">
+                                    ₹{money(item.pendingRepaymentAmount ?? 0)}{" "}
+                                    repayment awaiting confirmation
+                                  </p>
+                                )}
+                                {(item.outstandingAmount ?? 0) > 0 &&
+                                  (item.pendingRepaymentAmount ?? 0) === 0 && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        router.push(
+                                          `/group/${groupCode}/repay/${item.id}`
+                                        )
+                                      }
+                                      className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#171717] px-4 py-2 text-xs font-semibold text-[#fafafa] transition hover:bg-[#171717]/85"
+                                    >
+                                      {(item.repaidAmount ?? 0) > 0
+                                        ? "Repay Remaining"
+                                        : "Repay Now"}
+                                      <ArrowUpRight size={13} />
+                                    </button>
+                                  )}
+                                {(item.outstandingAmount ?? 0) === 0 &&
+                                  (item.pendingRepaymentAmount ?? 0) === 0 && (
+                                    <span className="mt-3 inline-flex rounded-full bg-[#D8CCFF] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#171717]">
+                                      Fully Repaid
+                                    </span>
+                                  )}
+                              </div>
+                            )}
+
+                          {item.status === "PENDING" &&
+                            item.approvals?.[0]?.status === "PENDING" && (
+                              <div className="mt-3 flex gap-2">
+                                <button
+                                  type="button"
+                                  disabled={updateRequestMutation.isPending}
+                                  onClick={() => {
+                                    setProcessingRequest({
+                                      id: item.id,
+                                      status: "ACCEPTED",
+                                    });
+                                    updateRequestMutation.mutate({
+                                      groupCode,
+                                      requestId: item.id,
+                                      status: "ACCEPTED",
+                                    });
+                                  }}
+                                  className="rounded-xl bg-[#171717] px-3.5 py-2 text-xs font-semibold text-[#fafafa] transition hover:bg-[#171717]/85 disabled:opacity-50"
+                                >
+                                  {processingRequest?.id === item.id &&
+                                  processingRequest.status === "ACCEPTED"
+                                    ? "Processing..."
+                                    : "Approve"}
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={updateRequestMutation.isPending}
+                                  onClick={() => {
+                                    setProcessingRequest({
+                                      id: item.id,
+                                      status: "REJECTED",
+                                    });
+                                    updateRequestMutation.mutate({
+                                      groupCode,
+                                      requestId: item.id,
+                                      status: "REJECTED",
+                                    });
+                                  }}
+                                  className="rounded-xl border border-black/15 bg-white px-3.5 py-2 text-xs font-semibold text-[#171717] transition hover:bg-[#fafafa] disabled:opacity-50"
+                                >
+                                  {processingRequest?.id === item.id &&
+                                  processingRequest.status === "REJECTED"
+                                    ? "Processing..."
+                                    : "Reject"}
+                                </button>
+                              </div>
+                            )}
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
             </div>
           </aside>
         </div>
       </main>
 
-      {openContri && portalMounted && createPortal((
-        <div className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-black/80 p-3 sm:p-4">
-          <div className="relative z-10 max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-5 text-black shadow-2xl sm:max-h-[calc(100dvh-2rem)] sm:p-7">
-
-            <div className="mb-4">
-              <h2 className="text-2xl font-bold text-black">
-                Monthly Contribution
-              </h2>
-              <p className="mt-2 text-sm text-black">
-                Enter your contribution details for this month.
-              </p>
-            </div>
-
-            <form onSubmit={handleContribution} className="space-y-5">
-
-              <div>
-                <label className="mb-2 block text-sm font-medium text-black">
-                  Contribution Amount
-                </label>
-
-                <div className="w-full rounded border border-[#2c2c2c] bg-white px-3 py-2 text-black">
-                  ₹ {groupDetails.monthlyContribution}
+      {/* Contribution Modal */}
+      {openContri &&
+        portalMounted &&
+        createPortal(
+          <div className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-black/70 p-4 backdrop-blur-xs">
+            <div className="relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-black/10 bg-white p-6 text-[#171717] shadow-2xl sm:p-7">
+              <div className="mb-5 flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171717]/45">
+                    ShareWallet
+                  </p>
+                  <h2 className="mt-1 font-anton text-2xl uppercase tracking-wide text-[#171717]">
+                    Monthly Contribution
+                  </h2>
+                  <p className="mt-1 text-xs text-[#171717]/60">
+                    Confirm your contribution details for this month.
+                  </p>
                 </div>
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-medium text-black">
-                  Month
-                </label>
-                <input
-                  type="month"
-                  value={month}
-                  onChange={(e) => setMonth(e.target.value)}
-                  className="w-full rounded border border-[#2c2c2c] bg-white px-3 py-2 text-black placeholder:text-gray-500 outline-none transition-all duration-200 focus:border-[#dadada] focus:ring-2 focus:ring-[#6D4DFE]/30"
-                />
-              </div>
-
-              <div className="flex gap-3 pt-2">
-                <button
-                  disabled={mutation.isPending}
-                  type="submit"
-                  className="flex-1 text-white border bg-black px-2 py-2 rounded-lg text-[15px] font-medium cursor-pointer"
-                >
-                  {mutation.isPending ? "Contributing..." : "Contribute"}
-                </button>
-                <button
-                  className="flex-1 text-black border border-stone-300 px-2 py-2 rounded-lg text-[15px] font-medium cursor-pointer"
-                  onClick={() => setOpenContri(false)}>Close</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      ), document.body)}
-
-      {openRequest && portalMounted && createPortal((
-        <div className="fixed inset-0 z-50 flex items-center justify-center h-screen overflow-hidden bg-black/80 p-4">
-          <div className="relative z-10 my-auto max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-gray-200 bg-white p-5 text-black shadow-2xl sm:p-8">
-
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold text-black">
-                Send Request
-              </h2>
-              <p className="mt-2 text-sm text-black">
-                Enter your amount and reason in details.
-              </p>
-            </div>
-
-            <form onSubmit={handleSendRequest} className="space-y-4">
-
-              <div>
-                <label className="mb-2 block text-sm font-medium text-black">
-                  Withdraw Amount
-                </label>
-                <input
-                  placeholder="Enter the amount"
-                  type="number"
-                  min={1}
-                  max={availableGroupBalance}
-                  step={1}
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  aria-invalid={requestExceedsBalance}
-                  className={`w-full rounded border bg-white px-3 py-2 text-black ${requestExceedsBalance ? "border-red-500 focus:ring-2 focus:ring-red-200" : "border-[#2c2c2c]"}`} />
-                <p className="mt-2 text-xs text-stone-600">Available group wallet balance: ₹{money(availableGroupBalance)}</p>
-                {requestExceedsBalance && <p className="mt-1 text-xs font-medium text-red-600">Amount exceeds the available group balance. Maximum request: ₹{money(availableGroupBalance)}.</p>}
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-medium text-black">
-                  Month
-                </label>
-                <input
-                  type="month"
-                  readOnly
-                  defaultValue={currentMonth}
-                  placeholder="July"
-                  onChange={(e) => setMonth(e.target.value)}
-                  className="w-full rounded border border-[#2c2c2c] bg-white px-3 py-2 text-black placeholder:text-gray-500 outline-none transition-all duration-200 focus:border-[#dadada] focus:ring-2 focus:ring-[#6D4DFE]/30"
-                />
-              </div>
-              <div>
-                <label className="mb-2 block text-sm font-medium text-black">
-                  Reason
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter Reason"
-                  onChange={(e) => setReason(e.target.value)}
-                  className="w-full rounded border border-[#2c2c2c] bg-white px-3 py-2 text-black placeholder:text-gray-500 outline-none transition-all duration-200 focus:border-[#dadada] focus:ring-2 focus:ring-[#6D4DFE]/30"
-                />
-              </div>
-
-              <div className="flex gap-3 pt-2">
-                <button
-                  disabled={requestMutation.isPending || requestExceedsBalance || isGroupDetailsPending}
-                  type="submit"
-                  className="flex-1 text-white border bg-black px-2 py-2 rounded-lg text-[15px] font-medium cursor-pointer"
-                >
-                  {requestMutation.isPending ? "Sending..." : "Send Request"}
-                </button>
                 <button
                   type="button"
-                  className="flex-1 text-black border border-stone-300 px-2 py-2 rounded-lg text-[15px] font-medium cursor-pointer"
-                  onClick={() => setOpenRequest(false)}>Close</button>
+                  onClick={() => setOpenContri(false)}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/10 text-[#171717]/60 transition hover:border-[#171717] hover:text-[#171717]"
+                >
+                  <X size={16} />
+                </button>
               </div>
-            </form>
-          </div>
-        </div>
-      ), document.body)}
+
+              <form onSubmit={handleContribution} className="space-y-4">
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-[#171717]/70">
+                    Contribution Amount
+                  </label>
+                  <div className="w-full rounded-xl border border-black/10 bg-[#fafafa] px-4 py-3 font-anton text-xl tracking-wide text-[#171717]">
+                    ₹ {money(groupDetails.monthlyContribution)}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-[#171717]/70">
+                    Month
+                  </label>
+                  <input
+                    type="month"
+                    value={month}
+                    onChange={(e) => setMonth(e.target.value)}
+                    className="w-full rounded-xl border border-black/10 bg-[#fafafa] px-4 py-3 text-sm text-[#171717] outline-none transition focus:border-[#171717] focus:bg-white"
+                  />
+                </div>
+
+                <div className="flex gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setOpenContri(false)}
+                    className="flex-1 rounded-xl border border-black/15 bg-white px-4 py-3 text-sm font-semibold text-[#171717] transition hover:bg-[#fafafa]"
+                  >
+                    Close
+                  </button>
+                  <button
+                    disabled={mutation.isPending}
+                    type="submit"
+                    className="flex-1 rounded-xl bg-[#171717] px-4 py-3 text-sm font-semibold text-[#fafafa] transition hover:bg-[#171717]/85 disabled:opacity-40"
+                  >
+                    {mutation.isPending ? "Contributing..." : "Contribute"}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* Request Money Modal */}
+      {openRequest &&
+        portalMounted &&
+        createPortal(
+          <div className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-black/70 p-4 backdrop-blur-xs">
+            <div className="relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-black/10 bg-white p-6 text-[#171717] shadow-2xl sm:p-7">
+              <div className="mb-5 flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171717]/45">
+                    ShareWallet
+                  </p>
+                  <h2 className="mt-1 font-anton text-2xl uppercase tracking-wide text-[#171717]">
+                    Send Request
+                  </h2>
+                  <p className="mt-1 text-xs text-[#171717]/60">
+                    Enter your withdrawal amount and reason in detail.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpenRequest(false)}
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-black/10 text-[#171717]/60 transition hover:border-[#171717] hover:text-[#171717]"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+
+              <form onSubmit={handleSendRequest} className="space-y-4">
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-[#171717]/70">
+                    Withdraw Amount (₹)
+                  </label>
+                  <input
+                    placeholder="Enter the amount"
+                    type="number"
+                    min={1}
+                    max={availableGroupBalance}
+                    step={1}
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    aria-invalid={requestExceedsBalance}
+                    className={`w-full rounded-xl border bg-[#fafafa] px-4 py-3 text-sm text-[#171717] outline-none transition focus:bg-white ${
+                      requestExceedsBalance
+                        ? "border-red-500 focus:border-red-500"
+                        : "border-black/10 focus:border-[#171717]"
+                    }`}
+                  />
+                  <p className="mt-1.5 text-xs text-[#171717]/50">
+                    Available group balance: ₹{money(availableGroupBalance)}
+                  </p>
+                  {requestExceedsBalance && (
+                    <p className="mt-1 text-xs font-medium text-red-600">
+                      Amount exceeds available balance. Max: ₹
+                      {money(availableGroupBalance)}.
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-[#171717]/70">
+                    Month
+                  </label>
+                  <input
+                    type="month"
+                    readOnly
+                    defaultValue={currentMonth}
+                    onChange={(e) => setMonth(e.target.value)}
+                    className="w-full rounded-xl border border-black/10 bg-[#fafafa] px-4 py-3 text-sm text-[#171717]/70 outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-[#171717]/70">
+                    Reason
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Enter reason"
+                    onChange={(e) => setReason(e.target.value)}
+                    className="w-full rounded-xl border border-black/10 bg-[#fafafa] px-4 py-3 text-sm text-[#171717] outline-none transition placeholder:text-[#171717]/40 focus:border-[#171717] focus:bg-white"
+                  />
+                </div>
+
+                <div className="flex gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setOpenRequest(false)}
+                    className="flex-1 rounded-xl border border-black/15 bg-white px-4 py-3 text-sm font-semibold text-[#171717] transition hover:bg-[#fafafa]"
+                  >
+                    Close
+                  </button>
+                  <button
+                    disabled={
+                      requestMutation.isPending ||
+                      requestExceedsBalance ||
+                      isGroupDetailsPending
+                    }
+                    type="submit"
+                    className="flex-1 rounded-xl bg-[#171717] px-4 py-3 text-sm font-semibold text-[#fafafa] transition hover:bg-[#171717]/85 disabled:opacity-40"
+                  >
+                    {requestMutation.isPending ? "Sending..." : "Send Request"}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

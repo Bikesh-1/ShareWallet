@@ -17,7 +17,11 @@ export default function LoginNavbar() {
   const [name, setName] = useState("");
   const [dateOfbirth, setDateOfbirth] = useState("");
   const [mobileNumber, setMobileNumber] = useState("");
-  const { data: userDetails, isPending: isUserDetailsPending, isError: isUserDetailsError } = useUserDetails();
+  const { 
+    data: userDetails, 
+    isPending: isUserDetailsPending, 
+    isError: isUserDetailsError 
+  } = useUserDetails();
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -69,7 +73,7 @@ export default function LoginNavbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex h-[68px] w-full shrink-0 items-center justify-between border-b border-stone-200 bg-[#FAF9F6] px-3 sm:px-5 lg:px-7">
+      <header className="sticky top-0 z-40 flex h-17 w-full shrink-0 items-center justify-between border-b border-stone-200 bg-[#fafafa] px-3 sm:px-5 lg:px-7">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
@@ -86,7 +90,7 @@ export default function LoginNavbar() {
             className="hidden items-center gap-2 lg:flex"
             aria-label="ShareWallet dashboard"
           >
-            <Image src="/logo.png" alt="ShareWallet" width={44} height={44} className="rounded-lg  p-1 w-28" />
+            <Image src="/logo.png" alt="ShareWallet" width={44} height={44} className="  w-32" />
           </button>
           <span className="truncate text-base font-bold text-[#171717] lg:hidden">ShareWallet</span>
         </div>
@@ -96,19 +100,30 @@ export default function LoginNavbar() {
             type="button"
             onClick={() => setPopup(true)}
             disabled={!!userDetails?.isprofileCompleted}
-            className={`hidden rounded-xl border px-3 py-2 text-sm font-medium transition sm:inline-flex ${userDetails?.isprofileCompleted
-              ? "cursor-not-allowed border-[#E5E7EB] bg-[#FFFFFF] text-[#A3A3A3]"
-              : "border-[#E5E7EB] bg-[#FFFFFF] text-[#171717] hover:bg-zinc-50"
+            className={`group relative isolate overflow-hidden border px-4 sm:px-5 py-2 text-sm sm:text-base font-medium transition-all duration-500 ease-out active:scale-[0.97] ${userDetails?.isprofileCompleted
+              ? "cursor-not-allowed border-[#E5E7EB] bg-white text-[#A3A3A3]"
+              : "border-[#121212] bg-black text-white hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)]"
               }`}
           >
-            {userDetails?.isprofileCompleted ? "Details Added" : "Add Details"}
+            {!userDetails?.isprofileCompleted && (
+              <span className="absolute inset-0 -z-10 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />
+            )}
+
+            <span
+              className={`relative z-10 inline-flex items-center gap-2 transition-colors duration-500 ${!userDetails?.isprofileCompleted
+                ? "group-hover:text-[#171717]"
+                : ""
+                }`}
+            >
+              {userDetails?.isprofileCompleted ? "Details Added" : "Add Details"}
+            </span>
           </button>
           <button
             type="button"
             onClick={() => router.push("/group-draft")}
-            className="group relative isolate overflow-hidden bg-black text-white px-4 sm:px-5 py-2 text-sm sm:text-base font-medium transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97] border border-[#121212]"
+            className="group relative isolate overflow-hidden bg-black text-white px-4 sm:px-5 py-2 text-sm sm:text-base font-medium transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97] "
           >
-            <span className="absolute inset-0 -z-10 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />
+            <span className="absolute inset-0 z-0 translate-y-full bg-[#D8CCFF] transition-transform duration-500 ease-out group-hover:translate-y-0" />
             <span className="relative z-10 inline-flex items-center gap-2 transition-colors duration-500 group-hover:text-[#171717]">
               <MessageCircle size={16} />
               Discussions
@@ -118,21 +133,21 @@ export default function LoginNavbar() {
           <button
             type="button"
             onClick={() => router.push("/creategroup")}
-            className="group relative isolate overflow-hidden bg-black text-[#fafafa] px-4 sm:px-5 py-2 text-sm sm:text-base font-medium transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97] border border-[#121212]"
+            className="group relative isolate overflow-hidden  bg-black px-4 sm:px-5 py-2 text-sm sm:text-base font-medium text-white transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97]"
           >
-            <span className="absolute inset-0 -z-10 translate-y-full bg-white transition-transform duration-500 ease-out group-hover:translate-y-0" />
-            <span className="relative z-10 inline-flex items-center gap-2 transition-colors duration-500 group-hover:text-[#171717]">
+            <span className="absolute inset-0 z-0 translate-y-full bg-[#D8CCFF] transition-transform duration-500 ease-out group-hover:translate-y-0" />
+
+            <span className="relative z-10 inline-flex items-center gap-2 text-white transition-colors duration-500 group-hover:text-[#171717]">
               <Plus size={16} />
               <span className="hidden xs:inline sm:inline">Create Group</span>
               <span className="sm:hidden">Create</span>
             </span>
-
           </button>
           <button
             type="button"
             onClick={openNotifications}
             aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
-            className="relative inline-flex h-10 w-10 items-center justify-center border border-[#E5E7EB] bg-[#FFFFFF] text-[#171717] transition hover:bg-zinc-50"
+            className="relative inline-flex h-10 w-10 items-center justify-center border sm:text-base border-[#E5E7EB] bg-[#FFFFFF] text-[#171717] transition hover:bg-zinc-50"
           >
             <Bell size={18} />
             {unreadCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-[#171717]">{unreadCount > 99 ? "99+" : unreadCount}</span>}
@@ -140,9 +155,9 @@ export default function LoginNavbar() {
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: "/signin" })}
-            className="group relative isolate overflow-hidden border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#171717] transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97] sm:px-4"
+            className="group relative isolate overflow-hidden border border-[#E5E7EB] bg-white px-3 py-2 text-sm font-medium text-[#171717] sm:text-base transition-all duration-500 ease-out hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] active:scale-[0.97] sm:px-4"
           >
-            <span className="absolute inset-0 -z-10 translate-y-full bg-[#121212] transition-transform duration-500 ease-out group-hover:translate-y-0" />
+            <span className="absolute inset-0 -z-10 translate-y-full bg-[#FF8A65] transition-transform duration-500 ease-out group-hover:translate-y-0" />
 
             <span className="relative z-10 transition-colors duration-500 group-hover:text-white">
               Logout

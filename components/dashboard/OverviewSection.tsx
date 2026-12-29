@@ -195,51 +195,137 @@ export default function OverviewSection({
           </div>
           <div className="border-t border-white/20 pt-4 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">Your customer ID</p>
-            <p className="mt-2 font-mono text-sm font-semibold tracking-wide text-white">{customerId}</p>
+            <p className="mt-2 font-anton text-lg font-semibold tracking-wide text-white">{customerId}</p>
             <button type="button" onClick={copyCustomerId} className="mt-2 text-xs font-semibold text-white underline underline-offset-4 hover:text-white/70">Copy ID</button>
           </div>
         </div>
       </section>
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="My groups" value={String(safeGroups.length)} detail="Savings groups you belong to" icon={Users} />
-        <StatCard label="Connected friends" value={String(safeFriends.length)} detail="People in your ShareWallet network" icon={Users} />
-        <StatCard label="Total contributions" value={money(totals.contributions)} detail="Successfully paid contributions" icon={ArrowUpRight} />
-        <StatCard label="Pending payments" value={String(totals.pendingCount)} detail={`${money(totals.pendingAmount)} awaiting confirmation`} icon={Clock3} />
+        <StatCard label="My groups" bgColor="bg-[#D8CCFF]" value={String(safeGroups.length)} detail="Savings groups you belong to" icon={Users} />
+        <StatCard label="Connected friends" bgColor="bg-[#D8CCFF]" value={String(safeFriends.length)} detail="People in your ShareWallet network" icon={Users} />
+        <StatCard label="Total contributions" bgColor="bg-[#D8CCFF]" value={money(totals.contributions)} detail="Successfully paid contributions" icon={ArrowUpRight} />
+        <StatCard label="Pending payments" bgColor="bg-[#D8CCFF]" value={String(totals.pendingCount)} detail={`${money(totals.pendingAmount)} awaiting confirmation`} icon={Clock3} />
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)]">
-        <div className="min-w-0 rounded-xl border border-stone-200 bg-white px-4 py-5 sm:px-5">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <div><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Shared plans</p><h2 className="mt-1 text-xl font-semibold text-zinc-950">Your groups</h2></div>
-            <button onClick={() => onNavigate("group")} className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-black">View all <ChevronRight size={14} /></button>
+
+      <section className="grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)]">
+
+        {/* Your Groups */}
+        <div className="min-w-0 overflow-hidden border border-stone-200 bg-white p-5 sm:p-6">
+
+          <div className="mb-5 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                Shared plans
+              </p>
+              <h2 className="mt-1 text-xl font-anton font-semibold text-zinc-950">
+                Your groups
+              </h2>
+            </div>
+
+            <button
+              onClick={() => onNavigate("group")}
+              className="group inline-flex items-center gap-1 text-xs font-semibold text-zinc-600 transition-colors hover:text-black"
+            >
+              View all
+              <ChevronRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
           </div>
-          {loading ? <div className="space-y-3 py-3"><div className="h-14 animate-pulse rounded-lg bg-zinc-100" /><div className="h-14 animate-pulse rounded-lg bg-zinc-100" /></div> : safeGroups.length ? (
-            <div className="divide-y divide-zinc-100">
+
+          {loading ? (
+            <div className="space-y-3 py-3">
+              <div className="h-16 animate-pulse bg-zinc-100" />
+              <div className="h-16 animate-pulse bg-zinc-100" />
+            </div>
+          ) : safeGroups.length ? (
+            <div className="space-y-2">
               {safeGroups.slice(0, 4).map((group) => (
-                <div key={group.id} className="flex items-center gap-3 py-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-stone-100 text-zinc-800"><Users size={17} /></span>
+                <div
+                  key={group.id}
+                  className="group flex min-w-0 items-center gap-3 border border-transparent px-3 py-3 transition-all duration-300 hover:border-stone-200 hover:bg-[#FAFAFA]"
+                >
+                  <span className="flex h-11 w-11 shrink-0 rounded-full items-center justify-center bg-[#D8CCFF] text-zinc-900 transition-transform duration-300 group-hover:scale-105">
+                    <Users size={19} strokeWidth={1.7} />
+                  </span>
+
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-zinc-900">{group.groupName}</p>
-                    <p className="mt-0.5 text-xs text-zinc-500">{group.groupmember?.length || 0} members · {money(Number(group.monthlyContribution || 0))}/month</p>
+                    <p className="truncate text-sm font-semibold text-zinc-950">
+                      {group.groupName}
+                    </p>
+                    <p className="mt-1 truncate text-xs text-zinc-500">
+                      {group.groupmember?.length || 0} members
+                      <span className="mx-1.5 text-zinc-300">·</span>
+                      {money(Number(group.monthlyContribution || 0))}/month
+                    </p>
                   </div>
-                  <button onClick={() => router.push(`/group/${group.groupCode}`)} className="rounded-lg border border-stone-200 px-3 py-2 text-xs font-semibold text-zinc-900 transition hover:border-black hover:bg-stone-50">Open</button>
+
+                  <button
+                    onClick={() => router.push(`/group/${group.groupCode}`)}
+                    className="group relative isolate overflow-hidden border border-[#121212] bg-black px-4 py-2 text-xs font-medium text-white transition-all duration-500 ease-out hover:shadow-[0_6px_18px_rgba(0,0,0,0.12)] active:scale-[0.97]"
+                  >
+                    <span className="absolute inset-0 z-0 translate-y-full bg-[#D8CCFF] transition-transform duration-500 ease-out group-hover:translate-y-0" />
+
+                    <span className="relative z-10 transition-colors duration-500 group-hover:text-[#171717]">
+                      Open
+                    </span>
+                  </button>
                 </div>
               ))}
             </div>
-          ) : <EmptyState title="No groups yet" detail="Create a group for a shared goal or monthly savings plan." />}
+          ) : (
+            <EmptyState
+              title="No groups yet"
+              detail="Create a group for a shared goal or monthly savings plan."
+            />
+          )}
         </div>
 
-        <div className="min-w-0 border-y border-zinc-200 bg-white px-4 py-5 sm:px-5">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <div><p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Money movement</p><h2 className="mt-1 text-xl font-semibold text-zinc-950">Recent activity</h2></div>
-            <button onClick={() => onNavigate("activity")} className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 hover:text-black">All activity <ChevronRight size={14} /></button>
+        {/* Recent Activity */}
+        <div className="min-w-0 overflow-hidden border border-stone-200 bg-white p-5 sm:p-6">
+
+          <div className="mb-5 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+                Money movement
+              </p>
+              <h2 className="mt-1 text-xl font-anton font-semibold text-zinc-950">
+                Recent activity
+              </h2>
+            </div>
+
+            <button
+              onClick={() => onNavigate("activity")}
+              className="group inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-zinc-600 transition-colors hover:text-black"
+            >
+              All activity
+              <ChevronRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
           </div>
-          {loading ? <div className="space-y-4 py-3"><div className="h-12 animate-pulse bg-zinc-100" /><div className="h-12 animate-pulse bg-zinc-100" /></div> : safeTransactions.length ? (
-            <div>{safeTransactions.slice(0, 5).map((item) => <TransactionRow key={item.id} item={item} />)}</div>
-          ) : <EmptyState title="No activity yet" detail="Your successful and pending transactions will show up here." />}
+
+          {loading ? (
+            <div className="space-y-4 py-3">
+              <div className="h-12 animate-pulse bg-zinc-100" />
+              <div className="h-12 animate-pulse bg-zinc-100" />
+            </div>
+          ) : safeTransactions.length ? (
+            <div className="divide-y divide-stone-100">
+              {safeTransactions.slice(0, 5).map((item) => (
+                <TransactionRow key={item.id} item={item} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState
+              title="No activity yet"
+              detail="Your successful and pending transactions will show up here."
+            />
+          )}
         </div>
+
       </section>
+
+
+      {/* idhar tak */}
 
       <section className="grid gap-3 sm:grid-cols-3">
         <button onClick={() => onNavigate("payout")} className="flex items-center justify-between rounded-lg border border-stone-200 bg-white p-4 text-left transition hover:border-black hover:bg-stone-50">

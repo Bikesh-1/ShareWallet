@@ -80,7 +80,7 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
-@media (hover: hover) and (pointer: fine) {
+/* @media (hover: hover) and (pointer: fine) {
   button:not(:disabled):hover,
   [role="button"]:not([aria-disabled="true"]):hover {
     filter: brightness(0.92) saturate(1.15);
@@ -89,7 +89,7 @@ textarea:focus-visible {
   a:hover {
     text-decoration-thickness: 1.5px;
   }
-}
+} */
 
 /* Native dialogs, popovers and common headless UI surfaces */
 dialog[open],
