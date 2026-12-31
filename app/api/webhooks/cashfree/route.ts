@@ -27,44 +27,111 @@ export async function POST(req: Request) {
     }
 
     if (orderId.startsWith("SW_REPAYMENT_")) {
+
       const transaction = await prisma.transaction.findFirst({
-        where: { providerReference: orderId, type: "LOAN_REPAYMENT", provider: "CASHFREE" },
+        where: { 
+          providerReference: orderId, 
+          type: "LOAN_REPAYMENT", 
+          provider: "CASHFREE" 
+        },
       });
       if (!transaction || !transaction.requestId || !transaction.groupId || !transaction.senderId) {
         return NextResponse.json({ error: "Matching repayment not found" }, { status: 404 });
       }
+
       const request = await prisma.sentrequest.findFirst({
-        where: { id: transaction.requestId, userId: transaction.senderId, groupId: transaction.groupId },
+        where: { 
+          id: transaction.requestId, 
+          userId: transaction.senderId, 
+          groupId: transaction.groupId
+         },
       });
+
       const amountMatches = Number(order?.order_amount) === transaction.amount;
+
       const currencyMatches = order?.order_currency === "INR";
+
       if (!request || !amountMatches || !currencyMatches) {
         console.error("CASHFREE REPAYMENT MISMATCH", { orderId, transactionId: transaction.id });
         return NextResponse.json({ error: "Repayment details did not match" }, { status: 409 });
       }
+
       if (paymentStatus === "SUCCESS") {
         await prisma.$transaction(async (tx) => {
           const claimed = await tx.transaction.updateMany({
-            where: { id: transaction.id, status: { in: ["PENDING", "FAILED"] }, requestId: request.id, groupId: request.groupId, senderId: request.userId, amount: transaction.amount },
-            data: { status: "SUCCESS" },
+            where: { 
+              id: transaction.id, 
+              status: { 
+                in: ["PENDING", "FAILED"] 
+              }, 
+              requestId: request.id, 
+              groupId: request.groupId, 
+              senderId: request.userId, 
+              amount: transaction.amount },
+            data: { 
+              status: "SUCCESS" 
+            },
           });
+
           if (claimed.count !== 1) return;
+
           const payout = await tx.transaction.findFirst({
-            where: { requestId: request.id, groupId: request.groupId, receiverId: request.userId, type: "PAYOUT", status: "SUCCESS" },
+            where: { 
+              requestId: request.id, 
+              groupId: request.groupId, 
+              receiverId: request.userId, 
+              type: "PAYOUT", 
+              status: "SUCCESS" 
+            },
           });
+
           if (!payout) throw new Error("Original payout not found for repayment.");
+
           const totals = await tx.transaction.aggregate({
-            where: { requestId: request.id, type: "LOAN_REPAYMENT", status: "SUCCESS" },
+            where: { 
+              requestId: request.id, 
+              type: "LOAN_REPAYMENT", 
+              status: "SUCCESS" 
+            },
             _sum: { amount: true },
           });
           if ((totals._sum.amount || 0) > payout.amount) throw new Error("Repayment total exceeds original payout.");
-          await tx.group.update({ where: { id: request.groupId }, data: { totalAmount: { increment: transaction.amount } } });
+
+          await tx.group.update({ 
+            where: { 
+              id: request.groupId 
+            }, 
+            data: { 
+              totalAmount: { 
+                increment: transaction.amount 
+              } ,
+              escrowBalance: { 
+                increment: transaction.amount 
+              },
+            } 
+          });
           await tx.notification.create({
-            data: { userId: request.userId, groupId: request.groupId, requestId: request.id, type: "PAYMENT_SUCCESS", title: "Loan repayment received", message: `Your Cashfree repayment of ₹${transaction.amount} has been received by the group.` },
+            data: { 
+              userId: request.userId, 
+              groupId: request.groupId, 
+              requestId: request.id, 
+              type: "PAYMENT_SUCCESS", 
+              title: "Loan repayment received", 
+              message: `Your Cashfree repayment of ₹${transaction.amount} has been received by the group.` 
+            },
           });
         }, { isolationLevel: "Serializable" });
+
       } else if (paymentStatus === "FAILED" || paymentStatus === "USER_DROPPED") {
-        await prisma.transaction.updateMany({ where: { id: transaction.id, status: "PENDING" }, data: { status: "FAILED" } });
+        await prisma.transaction.updateMany({ 
+          where: { 
+            id: transaction.id, 
+            status: "PENDING" 
+          }, 
+          data: { 
+            status: "FAILED" 
+          } 
+        });
       }
       return NextResponse.json({ received: true }, { status: 200 });
     }
@@ -76,9 +143,19 @@ export async function POST(req: Request) {
 
     const contributionId = orderId.slice("SW_CONTRIBUTION_".length).replace(/_\d+$/, "");
     const [contribution, transaction] = await Promise.all([
-      prisma.contribution.findUnique({ where: { id: contributionId } }),
+
+      prisma.contribution.findUnique({ 
+        where: { 
+          id: contributionId 
+        } 
+      }),
+
       prisma.transaction.findFirst({
-        where: { providerReference: orderId, type: "CONTRIBUTION", provider: "CASHFREE" },
+        where: { 
+          providerReference: orderId, 
+          type: "CONTRIBUTION", 
+          provider: "CASHFREE" 
+        },
       }),
     ]);
 
@@ -86,8 +163,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Matching contribution payment not found" }, { status: 404 });
     }
 
-    const amountMatches = Number(order?.order_amount) === transaction.amount &&
-      transaction.amount === contribution.amount;
+    const amountMatches = Number(order?.order_amount) === transaction.amount && transaction.amount === contribution.amount;
     const currencyMatches = order?.order_currency === "INR";
     const ownershipMatches = transaction.senderId === contribution.userId &&
       transaction.groupId === contribution.groupId;
@@ -106,8 +182,13 @@ export async function POST(req: Request) {
     if (paymentStatus === "SUCCESS") {
       await prisma.$transaction(async (tx) => {
         const claimed = await tx.transaction.updateMany({
-          // An earlier failed attempt on this order must not block a later success.
-          where: { id: transaction.id, status: { in: ["PENDING", "FAILED"] } },
+
+          where: { 
+            id: transaction.id, 
+            status: { 
+              in: ["PENDING", "FAILED"] 
+            } 
+          },
           data: { status: "SUCCESS" },
         });
         if (claimed.count !== 1) return;
@@ -127,8 +208,18 @@ export async function POST(req: Request) {
         }
 
         await tx.group.update({
-          where: { id: contribution.groupId },
-          data: { totalAmount: { increment: contribution.amount } },
+          where: { 
+            id: contribution.groupId 
+          },
+          data: { 
+            totalAmount: { 
+              increment: contribution.amount 
+            },
+            escrowBalance: { 
+              increment: contribution.amount 
+            },
+          },
+
         });
         await tx.notification.create({
           data: {

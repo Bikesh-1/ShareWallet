@@ -80,6 +80,13 @@ model Group {
   dueDate             String
   repaymentDueDate    String?
   repaymentTerms      String?
+  virtualAccountId     String?  @unique
+  virtualAccountNumber String?  @unique
+  virtualIfsc          String?
+  virtualUpiId         String?
+  escrowBalance        Decimal  @default(0) @db.Decimal(12, 2)
+  escrowStatus         String   @default("PENDING")
+  escrowCreatedAt      DateTime?
   interestFree        Boolean        @default(true)
   notifications Notification[]
   groupmember         Groupmember[]

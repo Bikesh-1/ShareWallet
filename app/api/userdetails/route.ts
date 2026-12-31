@@ -189,6 +189,7 @@ export async function GET(req: Request) {
                         id: true,
                         email: true,
                         coustumerId: true,
+                        walletBalance: true,
                         isVerfied: true,
                         isCompleteProfile: true,
                     },

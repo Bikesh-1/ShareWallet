@@ -58,7 +58,13 @@ export async function GET(req: Request) {
               _sum: { amount: true },
             });
             if ((totals._sum.amount || 0) > payout.amount) throw new Error("Repayment total exceeds original payout.");
-            await tx.group.update({ where: { id: loan.groupId }, data: { totalAmount: { increment: repayment.amount } } });
+            await tx.group.update({
+              where: { id: loan.groupId },
+              data: {
+                totalAmount: { increment: repayment.amount },
+                escrowBalance: { increment: repayment.amount },
+              },
+            });
             await tx.notification.create({
               data: { userId: user.id, groupId: loan.groupId, requestId: loan.id, type: "PAYMENT_SUCCESS", title: "Loan repayment received", message: `Your Cashfree repayment of ₹${repayment.amount} has been received by the group.` },
             });
@@ -153,7 +159,10 @@ export async function GET(req: Request) {
 
           await tx.group.update({
             where: { id: contribution.groupId },
-            data: { totalAmount: { increment: contribution.amount } },
+            data: {
+              totalAmount: { increment: contribution.amount },
+              escrowBalance: { increment: contribution.amount },
+            },
           });
           await tx.notification.create({
             data: {

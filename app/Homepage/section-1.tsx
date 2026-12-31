@@ -60,11 +60,11 @@ export default function Section1() {
   const heading2 = "Bigger possibilities";
 
   const tickerItems = [
-    { emoji: "💰", text: "Save Together" },
-    { emoji: "🎯", text: "Shared Goals" },
-    { emoji: "🚨", text: "Emergency Funds" },
-    { emoji: "📊", text: "Track Contributions" },
-    { emoji: "🤝", text: "Built on Trust" },
+    { emoji: "", text: "Save Together" },
+    { emoji: "", text: "Shared Goals" },
+    { emoji: "", text: "Emergency Funds" },
+    { emoji: "", text: "Track Contributions" },
+    { emoji: "", text: "Built on Trust" },
   ];
 
   return (

@@ -6,8 +6,7 @@ import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
     try {
-        const session =
-            await getServerSession(authOptions);
+        const session = await getServerSession(authOptions);
 
         if (!session?.user?.email) {
             return NextResponse.json(
@@ -16,8 +15,7 @@ export async function POST(req: Request) {
             );
         }
 
-        const { contributionId } =
-            await req.json();
+        const { contributionId } = await req.json();
 
         if (!contributionId) {
             return NextResponse.json(
@@ -29,8 +27,7 @@ export async function POST(req: Request) {
             );
         }
 
-        const user =
-            await prisma.user.findUnique({
+        const user = await prisma.user.findUnique({
                 where: {
                     email: session.user.email,
                 },
@@ -48,45 +45,38 @@ export async function POST(req: Request) {
             );
         }
 
-        const contribution =
-            await prisma.contribution.findUnique({
+        const contribution = await prisma.contribution.findUnique({
                 where: {
                     id: contributionId,
                 },
+                include:{
+                    group:{
+                        select:{
+                            groupCode: true,
+                            virtualAccountId: true,
+                            virtualAccountNumber: true
+                        }
+                    }
+                }
             });
 
         if (!contribution) {
             return NextResponse.json(
-                {
-                    error:
-                        "Contribution not found",
-                },
+                {error:"Contribution not found"},
                 { status: 404 }
             );
         }
 
-        if (
-            contribution.userId !==
-            user.id
-        ) {
+        if (contribution.userId !== user.id) {
             return NextResponse.json(
-                {
-                    error:
-                        "You cannot pay this contribution",
-                },
+                {error: "You cannot pay this contribution"},
                 { status: 403 }
             );
         }
 
-        if (
-            contribution.status ===
-            "PAID"
-        ) {
+        if (contribution.status ==="PAID") {
             return NextResponse.json(
-                {
-                    error:
-                        "Contribution already paid",
-                },
+                {error:"Contribution already paid"},
                 { status: 400 }
             );
         }
@@ -127,16 +117,10 @@ export async function POST(req: Request) {
             });
         }
 
-        const order =
-            await createCashfreeOrder({
+        const order = await createCashfreeOrder({
                 orderId,
-
-                amount:
-                    contribution.amount,
-
-                customerId:
-                    user.id,
-
+                amount:contribution.amount,
+                customerId:user.id,
                 customerPhone,
             });
 
@@ -144,26 +128,18 @@ export async function POST(req: Request) {
             {
                 success: true,
                 orderId,
-
-                paymentSessionId:
-                    order.payment_session_id,
-
-                transactionId:
-                    transaction.id,
+                paymentSessionId:order.payment_session_id,
+                transactionId:transaction.id,
+                groupCode: contribution.group?.groupCode ?? null,
+                virtualAccountId: contribution.group?.virtualAccountId ?? null,
             },
             { status: 200 }
         );
     } catch (error) {
-        console.error(
-            "CREATE ORDER ERROR:",
-            error
-        );
+        console.error("CREATE ORDER ERROR:",error);
 
         return NextResponse.json(
-            {
-                error:
-                    "Failed to create payment order",
-            },
+            {error:"Failed to create payment order",},
             { status: 500 }
         );
     }

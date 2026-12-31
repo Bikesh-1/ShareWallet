@@ -31,9 +31,7 @@ export default function GroupPage() {
   const [openRequest, setOpenRequest] = useState(false);
   const [portalMounted, setPortalMounted] = useState(false);
   useEffect(() => setPortalMounted(true), []);
-  const [activityFilter, setActivityFilter] = useState<
-    "ALL" | "CONTRIBUTIONS" | "REQUESTS"
-  >("ALL");
+  const [activityFilter, setActivityFilter] = useState<"ALL" | "CONTRIBUTIONS" | "REQUESTS">("ALL");
   const params = useParams();
   const currentMonth = new Date().toISOString().slice(0, 7);
   const [processingRequest, setProcessingRequest] = useState<{
@@ -279,7 +277,7 @@ export default function GroupPage() {
     return (
       <div className="min-h-screen bg-[#fafafa] text-[#171717]">
         <LoginNavbar />
-        <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-360 px-4 py-10 sm:px-6 lg:px-10">
           <div className="h-10 w-64 animate-pulse rounded-xl bg-black/5" />
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {[1, 2, 3].map((i) => (
@@ -315,7 +313,7 @@ export default function GroupPage() {
         <LoginNavbar />
       </div>
 
-      <main className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-10 lg:pt-9">
+      <main className="relative z-10 mx-auto w-full max-w-360 px-4 pb-16 pt-6 sm:px-6 lg:px-10 lg:pt-9">
         {/* Page Header */}
         <div className="mb-8 flex flex-col gap-5 border-b border-black/10 pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
@@ -324,7 +322,7 @@ export default function GroupPage() {
               ShareWallet <span className="text-[#171717]/30">/</span> Savings
               group
             </div>
-            <h1 className="break-words font-anton text-4xl uppercase leading-none tracking-wide text-[#171717] sm:text-5xl">
+            <h1 className="wrap-break-word font-anton text-4xl uppercase leading-none tracking-wide text-[#171717] sm:text-5xl">
               {groupDetails.groupName}
             </h1>
             <p className="mt-2.5 max-w-2xl text-sm leading-6 text-[#171717]/60">
@@ -360,6 +358,114 @@ export default function GroupPage() {
           {/* Left Main Column */}
           <section className="min-w-0 space-y-6">
             {/* Top KPI Row */}
+            {/* Group Pool Account (Virtual Account / Escrow) */}
+            <div className="rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#171717]/45">
+                    Escrow Pool Account
+                  </p>
+                  <h2 className="mt-1 font-anton text-2xl uppercase tracking-wide text-[#171717]">
+                    Group Virtual Account (VAN)
+                  </h2>
+                  <p className="mt-1 text-xs text-[#171717]/60">
+                    ShareWallet’s dedicated virtual account for this group’s pooled funds.
+                  </p>
+                </div>
+
+                <span
+                  className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                    groupDetails.escrowStatus === "ACTIVE"
+                      ? "bg-[#171717] text-[#fafafa]"
+                      : groupDetails.escrowStatus === "FAILED"
+                      ? "bg-red-50 text-red-600 ring-1 ring-red-200"
+                      : "bg-[#D8CCFF]/60 text-[#171717]"
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      groupDetails.escrowStatus === "ACTIVE"
+                        ? "bg-[#D8CCFF]"
+                        : groupDetails.escrowStatus === "FAILED"
+                        ? "bg-red-500"
+                        : "bg-[#171717]"
+                    }`}
+                  />
+                  {groupDetails.escrowStatus || "PENDING"}
+                </span>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-black/8 bg-[#fafafa] p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#171717]/45">
+                    Virtual Account Number
+                  </p>
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <p className="truncate font-mono text-sm font-semibold text-[#171717]">
+                      {groupDetails.virtualAccountNumber || "Not generated"}
+                    </p>
+                    {groupDetails.virtualAccountNumber && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(
+                              groupDetails.virtualAccountNumber!
+                            );
+                            toast.success("Virtual account number copied");
+                          } catch {
+                            toast.error("Unable to copy account number");
+                          }
+                        }}
+                        className="rounded-lg border border-black/10 bg-white p-1.5 text-[#171717]/70 transition hover:border-[#171717] hover:text-[#171717]"
+                        aria-label="Copy Virtual Account Number"
+                      >
+                        <Copy size={13} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-black/8 bg-[#fafafa] p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#171717]/45">
+                    IFSC Code
+                  </p>
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <p className="truncate font-mono text-sm font-semibold text-[#171717]">
+                      {groupDetails.virtualIfsc || "—"}
+                    </p>
+                    {groupDetails.virtualIfsc && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(
+                              groupDetails.virtualIfsc!
+                            );
+                            toast.success("IFSC code copied");
+                          } catch {
+                            toast.error("Unable to copy IFSC");
+                          }
+                        }}
+                        className="rounded-lg border border-black/10 bg-white p-1.5 text-[#171717]/70 transition hover:border-[#171717] hover:text-[#171717]"
+                        aria-label="Copy IFSC Code"
+                      >
+                        <Copy size={13} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-[#171717] bg-[#171717] p-4 text-[#fafafa]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D8CCFF]">
+                    Escrow Balance
+                  </p>
+                  <p className="mt-1.5 font-anton text-2xl tracking-wide text-white">
+                    ₹{money(Number(groupDetails.escrowBalance ?? groupDetails.totalAmount))}
+                  </p>
+                </div>
+              </div>
+            </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-[#D8CCFF]">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#171717]/50">
@@ -416,7 +522,7 @@ export default function GroupPage() {
                 <button
                   type="button"
                   onClick={() => setOpenContri(true)}
-                  className="group flex min-h-[116px] flex-col items-start justify-between rounded-xl border border-black/10 bg-[#fafafa] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#D8CCFF] hover:bg-white"
+                  className="group flex min-h-29 flex-col items-start justify-between rounded-xl border border-black/10 bg-[#fafafa] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#D8CCFF] hover:bg-white"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D8CCFF] text-[#171717]">
                     <Plus size={18} />
@@ -434,7 +540,7 @@ export default function GroupPage() {
                 <button
                   type="button"
                   onClick={() => router.push(`/group/${groupCode}/message`)}
-                  className="group flex min-h-[116px] flex-col items-start justify-between rounded-xl border border-black/10 bg-[#fafafa] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#D8CCFF] hover:bg-white"
+                  className="group flex min-h-29 flex-col items-start justify-between rounded-xl border border-black/10 bg-[#fafafa] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#D8CCFF] hover:bg-white"
                 >
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D8CCFF]/60 text-[#171717]">
                     <MessageCircle size={17} />
@@ -452,7 +558,7 @@ export default function GroupPage() {
                 <button
                   type="button"
                   onClick={() => setOpenRequest(true)}
-                  className="group/btn relative isolate flex min-h-[116px] flex-col items-start justify-between overflow-hidden rounded-xl bg-[#171717] p-4 text-left text-[#fafafa] transition-all duration-500 ease-out hover:text-[#171717]"
+                  className="group/btn relative isolate flex min-h-29 flex-col items-start justify-between overflow-hidden rounded-xl bg-[#171717] p-4 text-left text-[#fafafa] transition-all duration-500 ease-out hover:text-[#171717]"
                 >
                   <span className="absolute inset-0 -z-10 translate-y-full bg-[#D8CCFF] transition-transform duration-500 ease-out group-hover/btn:translate-y-0" />
                   <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-[#D8CCFF] transition-colors duration-500 group-hover/btn:bg-[#171717] group-hover/btn:text-white">
@@ -718,7 +824,7 @@ export default function GroupPage() {
                           </div>
 
                           <span
-                            className={`mt-2.5 inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${
+                            className={`mt-2.5 inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest ${
                               item.status === "ACCEPTED"
                                 ? "bg-[#171717] text-[#fafafa]"
                                 : item.status === "REJECTED"
@@ -831,7 +937,7 @@ export default function GroupPage() {
       {openContri &&
         portalMounted &&
         createPortal(
-          <div className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-black/70 p-4 backdrop-blur-xs">
+          <div className="fixed inset-0 z-100 grid place-items-center overflow-hidden bg-black/70 p-4 backdrop-blur-xs">
             <div className="relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-black/10 bg-white p-6 text-[#171717] shadow-2xl sm:p-7">
               <div className="mb-5 flex items-start justify-between gap-3">
                 <div>
@@ -902,7 +1008,7 @@ export default function GroupPage() {
       {openRequest &&
         portalMounted &&
         createPortal(
-          <div className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-black/70 p-4 backdrop-blur-xs">
+          <div className="fixed inset-0 z-100 grid place-items-center overflow-hidden bg-black/70 p-4 backdrop-blur-xs">
             <div className="relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-black/10 bg-white p-6 text-[#171717] shadow-2xl sm:p-7">
               <div className="mb-5 flex items-start justify-between gap-3">
                 <div>

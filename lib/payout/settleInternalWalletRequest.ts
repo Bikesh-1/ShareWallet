@@ -1,10 +1,5 @@
 import prisma from "@/lib/prisma";
 
-/**
- * Settles an approved emergency-fund request into the requester's ShareWallet
- * balance only after the request's contributions have been collected.
- * The request claim, group debit, wallet credit and ledger entry are atomic.
- */
 export async function settleInternalWalletRequest(requestId: string) {
   return prisma.$transaction(async (tx) => {
     const request = await tx.sentrequest.findUnique({
@@ -51,8 +46,15 @@ export async function settleInternalWalletRequest(requestId: string) {
     if (claimed.count !== 1) return { settled: false };
 
     const debited = await tx.group.updateMany({
-      where: { id: request.groupId, totalAmount: { gte: amount } },
-      data: { totalAmount: { decrement: amount } },
+      where: { 
+        id: request.groupId, 
+        totalAmount: { gte: amount },
+        escrowBalance: { gte: amount },
+      },
+      data: { 
+        totalAmount: { decrement: amount },
+        escrowBalance: { decrement: amount }, 
+      },
     });
     if (debited.count !== 1) {
       throw new Error("Insufficient group balance to settle this request");

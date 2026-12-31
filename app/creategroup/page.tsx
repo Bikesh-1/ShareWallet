@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import LoginNavbar from "../../components/loginNavbar";
 import { toast } from "sonner";
 import { useFriendList } from "@/hooks/useFriendList";
 import { Search, Check, ArrowUpRight } from "lucide-react";
@@ -56,12 +55,10 @@ export default function Creategroup() {
   }
 
   return (
-    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#fafafa] text-[#121212]">
-      <LoginNavbar />
-
-      <div className="grid min-h-0 flex-1 w-full lg:grid-cols-2">
-        {/* Left Section — Fixed full-height Grainient Panel */}
-        <aside className="relative hidden min-h-0 overflow-hidden bg-[#121212] lg:flex">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-[#fafafa] p-3 text-[#121212] sm:p-4 md:p-5">
+      <div className="grid min-h-0 flex-1 w-full overflow-hidden rounded-3xl bg-[#fafafa] sm:rounded-4xl lg:grid-cols-2">
+        {/* Left Section — Rounded Full-Height Grainient Panel */}
+        <aside className="relative hidden min-h-0 overflow-hidden rounded-3xl bg-[#121212] sm:rounded-4xl lg:flex">
           <Grainient
             dpr={1}
             style={{ width: "100%", height: "100%" }}
@@ -134,8 +131,8 @@ export default function Creategroup() {
           </div>
         </aside>
 
-        {/* Right Section — Zero-scroll flex layout */}
-        <main className="flex min-h-0 w-full flex-col justify-between px-5 py-6 sm:px-8 lg:px-12 lg:py-8">
+        {/* Right Section — Zero-Scroll Flex Layout */}
+        <main className="flex min-h-0 w-full flex-col justify-between px-4 py-6 sm:px-8 lg:px-12 lg:py-8">
           <div className="mx-auto flex min-h-0 w-full max-w-[520px] flex-1 flex-col">
             {/* Fixed Heading */}
             <div className="flex shrink-0 items-start justify-between gap-4">
